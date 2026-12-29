@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-29T07:32:45-08:00",
+ "fetched": "2026-12-29T08:02:04-08:00",
  "resort": {
   "RESORT-NEWSNOW": "1 in",
   "RESORT-STORM": "1 in",
@@ -22,17 +22,17 @@
   "ROAD-I80-WB-CHAINS": "R2: Truckee to Drum",
   "ROAD-267-CHAINS": "R2 chain controls",
   "ROAD-89-CHAINS": "R2 chain controls",
-  "ROAD-I80-SUMMARY": "As of Tue 7:31 AM PT, I-80 over Donner Pass is open with R2 chain controls in effect — R2 eastbound from Drum to Boca, R2 westbound from Truckee to Drum (Caltrans).",
+  "ROAD-I80-SUMMARY": "As of Tue 7:57 AM PT, I-80 over Donner Pass is open with R2 chain controls in effect — R2 eastbound from Drum to Boca, R2 westbound from Truckee to Drum (Caltrans).",
   "ROAD-I80-NOTICE1": "Truck chain requirements are maximum for all trucks using Donner Summit. (Truckee, eastbound)",
   "ROAD-I80-NOTICE2": "All single axle drive trucks pulling a set of doubles are being turned around at the chain control camper due to traction problems over Donner Summit. (Truckee, westbound)",
-  "ROAD-I80-NOTICE3": "For Eastbound Traffic: Chains are required on all vehicles except 4-wheel-drive vehicles with snow tires on all 4 wheels from 2.1 mi east of Baxter (Placer Co) to Hirschdale Rd /in Truckee/ (Nevada Co)",
+  "ROAD-I80-NOTICE3": "For Eastbound Traffic: Chains are required on all vehicles except 4-wheel-drive vehicles with snow tires on all 4 wheels from Nyack (Placer Co) to Hirschdale Rd /in Truckee/ (Nevada Co)",
   "ROAD-I80-NOTICE4": "Is closed to eastbound single drive axle tractor-semitrailers towing double trailers at Applegate (Placer Co) - Due to snow - Single drive axle tractor-semitrailers towing double trailers are advised to use an alternate route",
   "ROAD-I80-NOTICE5": "Eastbound trucks are being screened at Applegate (Placer Co) - Drivers must have maximum chains in their possession in order to proceed - Permit loads are prohibited",
-  "ROAD-I80-NOTICE6": "For Westbound Traffic: Chains are required on all vehicles except 4-wheel-drive vehicles with snow tires on all 4 wheels from Truckee (Nevada Co) to 2.1 mi east of Baxter (Placer Co)",
+  "ROAD-I80-NOTICE6": "For Westbound Traffic: Chains are required on all vehicles except 4-wheel-drive vehicles with snow tires on all 4 wheels from Truckee (Nevada Co) to Nyack (Placer Co)",
   "ROAD-I80-NOTICE7": "Is closed to westbound single drive axle tractor-semitrailers towing double trailers at Mogul (Washoe Co) - Due to snow - Single drive axle tractor-semitrailers towing double trailers are advised to use an alternate route",
   "ROAD-I80-NOTICE8": "Westbound trucks are being screened 5 mi west of Reno /at Mogul/ (Washoe Co) - Drivers must have maximum chains in their possession in order to proceed - Permit loads are prohibited",
   "ROAD-I80-NOTICE9": "All westbound trucks are required to stop at the brake check area 0.5 mi west of Nyack (Placer Co) - To reduced the risk of brake fires",
-  "ROAD-I80-WIND": "No Caltrans high-wind advisory is in effect on I-80 over Donner Summit as of 7:31 AM PT.",
+  "ROAD-I80-WIND": "No Caltrans high-wind advisory is in effect on I-80 over Donner Summit as of 7:57 AM PT.",
   "ROAD-OLD40": "none listed when we last checked, September 8, 2026",
   "ROAD-431": "Unknown"
  },
@@ -161,15 +161,15 @@
   "OBS-LODGE": {
    "station": "SLIDE MOUNTAIN (SLIDE), 9,650 ft",
    "temp": "15°F",
-   "wind": "SSW 15 mph",
-   "read_at": "Tue Dec 29 7:00 am",
+   "wind": "SSW 13 mph",
+   "read_at": "Tue Dec 29 7:20 am",
    "flag": "Station is 1,786 ft above the forecast point"
   },
   "OBS-ROSE": {
    "station": "SLIDE MOUNTAIN (SLIDE), 9,650 ft",
    "temp": "15°F",
-   "wind": "SSW 15 mph",
-   "read_at": "Tue Dec 29 7:00 am",
+   "wind": "SSW 13 mph",
+   "read_at": "Tue Dec 29 7:20 am",
    "flag": "None"
   },
   "OBS-SUMMIT": {
@@ -181,16 +181,16 @@
   },
   "OBS-BLUE": {
    "station": "Emigrant Gap, Blue Canyon Nyack Airport (KBLU), 5,282 ft",
-   "temp": "30°F",
-   "wind": "S 11 mph",
-   "read_at": "Tue Dec 29 7:15 am",
+   "temp": "31°F",
+   "wind": "SSE 12 mph",
+   "read_at": "Tue Dec 29 7:52 am",
    "flag": "None"
   },
   "OBS-DONNER": {
    "station": "TAHOE DONNER (TADC1), 7,399 ft",
    "temp": "24°F",
-   "wind": "SSE 13 mph",
-   "read_at": "Tue Dec 29 6:33 am",
+   "wind": "S 13 mph",
+   "read_at": "Tue Dec 29 7:33 am",
    "flag": "Station is 962 ft above the forecast point"
   },
   "OBS-SF": {
@@ -504,7 +504,7 @@
    "weather": "Not given"
   },
   "BLUE-TUE29-DAY": {
-   "high_or_low": "High 38",
+   "high_or_low": "High 33",
    "new": "Not given",
    "weather": "Snow Likely then Heavy Snow"
   },
@@ -759,7 +759,7 @@
   "BLUE-THU31-DAY",
   "BLUE-THU31-NIGHT",
   "BLUE-TUE05-DAY",
-  "BLUE-TUE29-07H",
+  "BLUE-TUE29-08H",
   "BLUE-TUE29-10H",
   "BLUE-TUE29-16H",
   "BLUE-TUE29-22H",
@@ -784,7 +784,7 @@
   "DONNER-THU31-DAY",
   "DONNER-THU31-NIGHT",
   "DONNER-TUE05-DAY",
-  "DONNER-TUE29-07H",
+  "DONNER-TUE29-08H",
   "DONNER-TUE29-10H",
   "DONNER-TUE29-16H",
   "DONNER-TUE29-22H",
@@ -810,7 +810,7 @@
   "LODGE-THU31-DAY",
   "LODGE-THU31-NIGHT",
   "LODGE-TUE05-DAY",
-  "LODGE-TUE29-07H",
+  "LODGE-TUE29-08H",
   "LODGE-TUE29-10H",
   "LODGE-TUE29-16H",
   "LODGE-TUE29-22H",
@@ -842,7 +842,7 @@
   "RENO-THU31-DAY",
   "RENO-THU31-NIGHT",
   "RENO-TUE05-DAY",
-  "RENO-TUE29-07H",
+  "RENO-TUE29-08H",
   "RENO-TUE29-10H",
   "RENO-TUE29-16H",
   "RENO-TUE29-22H",
@@ -901,7 +901,7 @@
   "ROSE-THU31-DAY",
   "ROSE-THU31-NIGHT",
   "ROSE-TUE05-DAY",
-  "ROSE-TUE29-07H",
+  "ROSE-TUE29-08H",
   "ROSE-TUE29-10H",
   "ROSE-TUE29-16H",
   "ROSE-TUE29-22H",
@@ -927,7 +927,7 @@
   "SF-THU31-DAY",
   "SF-THU31-NIGHT",
   "SF-TUE05-DAY",
-  "SF-TUE29-07H",
+  "SF-TUE29-08H",
   "SF-TUE29-10H",
   "SF-TUE29-16H",
   "SF-TUE29-22H",
@@ -952,7 +952,7 @@
   "SUMMIT-THU31-DAY",
   "SUMMIT-THU31-NIGHT",
   "SUMMIT-TUE05-DAY",
-  "SUMMIT-TUE29-07H",
+  "SUMMIT-TUE29-08H",
   "SUMMIT-TUE29-10H",
   "SUMMIT-TUE29-16H",
   "SUMMIT-TUE29-22H",

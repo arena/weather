@@ -1,5 +1,5 @@
 {
- "facts_fetched": "2026-12-29T07:32:45-08:00",
+ "facts_fetched": "2026-12-29T08:02:04-08:00",
  "places": {
   "reno": {
    "days": [
@@ -7,27 +7,6 @@
      "date": "2026-12-29",
      "label": "Tuesday, December 29",
      "hours": [
-      {
-       "hour": 7,
-       "color": "green",
-       "parts": {
-        "snow": "green",
-        "ice": "green",
-        "rain": "green",
-        "wind": "green",
-        "gusts": "green"
-       },
-       "why": [],
-       "temp": 30,
-       "chill": 23,
-       "wind": 7,
-       "gust": null,
-       "clouds": 61,
-       "precip": 4,
-       "liquid": 0.0,
-       "weather": "",
-       "wet": 0.0
-      },
       {
        "hour": 8,
        "color": "green",
@@ -47,7 +26,8 @@
        "precip": 4,
        "liquid": 0.0,
        "weather": "",
-       "wet": 0.0
+       "wet": 0.0,
+       "frozen": false
       },
       {
        "hour": 9,
@@ -68,7 +48,8 @@
        "precip": 4,
        "liquid": 0.0,
        "weather": "",
-       "wet": 0.0
+       "wet": 0.0,
+       "frozen": false
       },
       {
        "hour": 10,
@@ -89,7 +70,8 @@
        "precip": 7,
        "liquid": 0.0,
        "weather": "",
-       "wet": 0.0
+       "wet": 0.0,
+       "frozen": false
       },
       {
        "hour": 11,
@@ -110,7 +92,8 @@
        "precip": 7,
        "liquid": 0.0,
        "weather": "",
-       "wet": 0.0
+       "wet": 0.0,
+       "frozen": false
       },
       {
        "hour": 12,
@@ -131,7 +114,8 @@
        "precip": 7,
        "liquid": 0.0,
        "weather": "",
-       "wet": 0.0
+       "wet": 0.0,
+       "frozen": false
       },
       {
        "hour": 13,
@@ -152,7 +136,8 @@
        "precip": 20,
        "liquid": 0.0,
        "weather": "slight chance of rain; slight chance of snow",
-       "wet": 0.0
+       "wet": 0.0,
+       "frozen": false
       },
       {
        "hour": 14,
@@ -173,7 +158,8 @@
        "precip": 20,
        "liquid": 0.0,
        "weather": "slight chance of rain; slight chance of snow",
-       "wet": 0.0
+       "wet": 0.0,
+       "frozen": false
       },
       {
        "hour": 15,
@@ -194,7 +180,8 @@
        "precip": 20,
        "liquid": 0.0,
        "weather": "slight chance of rain; slight chance of snow",
-       "wet": 0.0
+       "wet": 0.0,
+       "frozen": false
       },
       {
        "hour": 16,
@@ -215,7 +202,8 @@
        "precip": 38,
        "liquid": 0.015,
        "weather": "chance of rain; chance of snow",
-       "wet": 0.015
+       "wet": 0.015,
+       "frozen": false
       },
       {
        "hour": 17,
@@ -236,7 +224,8 @@
        "precip": 38,
        "liquid": 0.015,
        "weather": "chance of rain; chance of snow",
-       "wet": 0.03
+       "wet": 0.03,
+       "frozen": false
       },
       {
        "hour": 18,
@@ -257,7 +246,8 @@
        "precip": 38,
        "liquid": 0.015,
        "weather": "chance of rain; chance of snow",
-       "wet": 0.045
+       "wet": 0.045,
+       "frozen": false
       },
       {
        "hour": 19,
@@ -280,7 +270,8 @@
        "precip": 83,
        "liquid": 0.015,
        "weather": "rain; snow",
-       "wet": 0.06
+       "wet": 0.06,
+       "frozen": false
       },
       {
        "hour": 20,
@@ -303,7 +294,8 @@
        "precip": 83,
        "liquid": 0.015,
        "weather": "rain; snow",
-       "wet": 0.075
+       "wet": 0.075,
+       "frozen": false
       },
       {
        "hour": 21,
@@ -326,7 +318,8 @@
        "precip": 83,
        "liquid": 0.015,
        "weather": "rain; snow",
-       "wet": 0.09
+       "wet": 0.09,
+       "frozen": false
       },
       {
        "hour": 22,
@@ -349,7 +342,8 @@
        "precip": 100,
        "liquid": 0.105,
        "weather": "rain; snow",
-       "wet": 0.195
+       "wet": 0.195,
+       "frozen": false
       },
       {
        "hour": 23,
@@ -372,7 +366,8 @@
        "precip": 100,
        "liquid": 0.105,
        "weather": "rain; snow",
-       "wet": 0.3
+       "wet": 0.3,
+       "frozen": false
       }
      ],
      "color": "green",
@@ -404,7 +399,8 @@
        "precip": 100,
        "liquid": 0.105,
        "weather": "rain; snow",
-       "wet": 0.405
+       "wet": 0.405,
+       "frozen": false
       },
       {
        "hour": 1,
@@ -428,7 +424,8 @@
        "precip": 100,
        "liquid": 0.105,
        "weather": "rain; snow",
-       "wet": 0.51
+       "wet": 0.51,
+       "frozen": false
       },
       {
        "hour": 2,
@@ -451,7 +448,8 @@
        "precip": 100,
        "liquid": 0.105,
        "weather": "rain; snow",
-       "wet": 0.615
+       "wet": 0.615,
+       "frozen": false
       },
       {
        "hour": 3,
@@ -475,7 +473,8 @@
        "precip": 100,
        "liquid": 0.105,
        "weather": "rain; snow",
-       "wet": 0.72
+       "wet": 0.72,
+       "frozen": false
       },
       {
        "hour": 4,
@@ -499,7 +498,8 @@
        "precip": 99,
        "liquid": 0.0667,
        "weather": "rain; snow",
-       "wet": 0.787
+       "wet": 0.787,
+       "frozen": false
       },
       {
        "hour": 5,
@@ -522,7 +522,8 @@
        "precip": 99,
        "liquid": 0.0667,
        "weather": "rain; snow",
-       "wet": 0.838
+       "wet": 0.838,
+       "frozen": false
       },
       {
        "hour": 6,
@@ -545,7 +546,8 @@
        "precip": 99,
        "liquid": 0.0667,
        "weather": "rain; snow",
-       "wet": 0.89
+       "wet": 0.89,
+       "frozen": false
       },
       {
        "hour": 7,
@@ -568,7 +570,8 @@
        "precip": 94,
        "liquid": 0.0667,
        "weather": "rain; snow",
-       "wet": 0.942
+       "wet": 0.942,
+       "frozen": false
       },
       {
        "hour": 8,
@@ -591,7 +594,8 @@
        "precip": 94,
        "liquid": 0.0667,
        "weather": "rain; snow",
-       "wet": 0.993
+       "wet": 0.993,
+       "frozen": false
       },
       {
        "hour": 9,
@@ -614,7 +618,8 @@
        "precip": 94,
        "liquid": 0.0667,
        "weather": "rain; snow",
-       "wet": 1.045
+       "wet": 1.045,
+       "frozen": false
       },
       {
        "hour": 10,
@@ -637,7 +642,8 @@
        "precip": 99,
        "liquid": 0.08,
        "weather": "rain; snow",
-       "wet": 1.11
+       "wet": 1.11,
+       "frozen": false
       },
       {
        "hour": 11,
@@ -660,7 +666,8 @@
        "precip": 99,
        "liquid": 0.08,
        "weather": "rain; snow",
-       "wet": 1.085
+       "wet": 1.085,
+       "frozen": false
       },
       {
        "hour": 12,
@@ -683,7 +690,8 @@
        "precip": 99,
        "liquid": 0.08,
        "weather": "rain; snow",
-       "wet": 1.06
+       "wet": 1.06,
+       "frozen": false
       },
       {
        "hour": 13,
@@ -706,7 +714,8 @@
        "precip": 100,
        "liquid": 0.08,
        "weather": "rain; snow",
-       "wet": 1.035
+       "wet": 1.035,
+       "frozen": false
       },
       {
        "hour": 14,
@@ -729,7 +738,8 @@
        "precip": 100,
        "liquid": 0.08,
        "weather": "rain; snow",
-       "wet": 1.01
+       "wet": 1.01,
+       "frozen": false
       },
       {
        "hour": 15,
@@ -752,7 +762,8 @@
        "precip": 100,
        "liquid": 0.08,
        "weather": "rain; snow",
-       "wet": 0.985
+       "wet": 0.985,
+       "frozen": false
       },
       {
        "hour": 16,
@@ -775,7 +786,8 @@
        "precip": 96,
        "liquid": 0.0267,
        "weather": "snow",
-       "wet": 0.907
+       "wet": 0.907,
+       "frozen": false
       },
       {
        "hour": 17,
@@ -798,7 +810,8 @@
        "precip": 96,
        "liquid": 0.0267,
        "weather": "snow",
-       "wet": 0.867
+       "wet": 0.867,
+       "frozen": false
       },
       {
        "hour": 18,
@@ -821,7 +834,8 @@
        "precip": 96,
        "liquid": 0.0267,
        "weather": "snow",
-       "wet": 0.827
+       "wet": 0.827,
+       "frozen": false
       },
       {
        "hour": 19,
@@ -844,7 +858,8 @@
        "precip": 96,
        "liquid": 0.0267,
        "weather": "snow",
-       "wet": 0.787
+       "wet": 0.787,
+       "frozen": false
       },
       {
        "hour": 20,
@@ -867,7 +882,8 @@
        "precip": 96,
        "liquid": 0.0267,
        "weather": "snow",
-       "wet": 0.747
+       "wet": 0.747,
+       "frozen": false
       },
       {
        "hour": 21,
@@ -890,7 +906,8 @@
        "precip": 96,
        "liquid": 0.0267,
        "weather": "snow",
-       "wet": 0.707
+       "wet": 0.707,
+       "frozen": false
       },
       {
        "hour": 22,
@@ -913,7 +930,8 @@
        "precip": 89,
        "liquid": 0.035,
        "weather": "snow",
-       "wet": 0.675
+       "wet": 0.675,
+       "frozen": false
       },
       {
        "hour": 23,
@@ -937,7 +955,8 @@
        "precip": 89,
        "liquid": 0.035,
        "weather": "snow",
-       "wet": 0.63
+       "wet": 0.63,
+       "frozen": false
       }
      ],
      "color": "yellow",
@@ -970,7 +989,8 @@
        "precip": 89,
        "liquid": 0.035,
        "weather": "snow",
-       "wet": 0.585
+       "wet": 0.585,
+       "frozen": false
       },
       {
        "hour": 1,
@@ -994,7 +1014,8 @@
        "precip": 89,
        "liquid": 0.035,
        "weather": "snow",
-       "wet": 0.54
+       "wet": 0.54,
+       "frozen": false
       },
       {
        "hour": 2,
@@ -1018,7 +1039,8 @@
        "precip": 89,
        "liquid": 0.035,
        "weather": "snow",
-       "wet": 0.495
+       "wet": 0.495,
+       "frozen": false
       },
       {
        "hour": 3,
@@ -1041,7 +1063,8 @@
        "precip": 89,
        "liquid": 0.035,
        "weather": "snow",
-       "wet": 0.45
+       "wet": 0.45,
+       "frozen": true
       },
       {
        "hour": 4,
@@ -1064,7 +1087,8 @@
        "precip": 93,
        "liquid": 0.0233,
        "weather": "snow",
-       "wet": 0.394
+       "wet": 0.394,
+       "frozen": true
       },
       {
        "hour": 5,
@@ -1087,7 +1111,8 @@
        "precip": 93,
        "liquid": 0.0233,
        "weather": "snow",
-       "wet": 0.39
+       "wet": 0.39,
+       "frozen": true
       },
       {
        "hour": 6,
@@ -1110,7 +1135,8 @@
        "precip": 93,
        "liquid": 0.0233,
        "weather": "snow",
-       "wet": 0.387
+       "wet": 0.387,
+       "frozen": true
       },
       {
        "hour": 7,
@@ -1133,7 +1159,8 @@
        "precip": 93,
        "liquid": 0.0233,
        "weather": "snow",
-       "wet": 0.383
+       "wet": 0.383,
+       "frozen": true
       },
       {
        "hour": 8,
@@ -1157,7 +1184,8 @@
        "precip": 93,
        "liquid": 0.0233,
        "weather": "snow",
-       "wet": 0.38
+       "wet": 0.38,
+       "frozen": false
       },
       {
        "hour": 9,
@@ -1181,7 +1209,8 @@
        "precip": 93,
        "liquid": 0.0233,
        "weather": "snow",
-       "wet": 0.377
+       "wet": 0.377,
+       "frozen": false
       },
       {
        "hour": 10,
@@ -1204,7 +1233,8 @@
        "precip": 83,
        "liquid": 0.015,
        "weather": "snow",
-       "wet": 0.365
+       "wet": 0.365,
+       "frozen": false
       },
       {
        "hour": 11,
@@ -1227,7 +1257,8 @@
        "precip": 83,
        "liquid": 0.015,
        "weather": "snow",
-       "wet": 0.345
+       "wet": 0.345,
+       "frozen": false
       },
       {
        "hour": 12,
@@ -1250,7 +1281,8 @@
        "precip": 83,
        "liquid": 0.015,
        "weather": "snow",
-       "wet": 0.325
+       "wet": 0.325,
+       "frozen": false
       },
       {
        "hour": 13,
@@ -1273,7 +1305,8 @@
        "precip": 83,
        "liquid": 0.015,
        "weather": "rain; snow",
-       "wet": 0.305
+       "wet": 0.305,
+       "frozen": false
       },
       {
        "hour": 14,
@@ -1296,7 +1329,8 @@
        "precip": 83,
        "liquid": 0.015,
        "weather": "rain; snow",
-       "wet": 0.285
+       "wet": 0.285,
+       "frozen": false
       },
       {
        "hour": 15,
@@ -1319,7 +1353,8 @@
        "precip": 83,
        "liquid": 0.015,
        "weather": "rain; snow",
-       "wet": 0.265
+       "wet": 0.265,
+       "frozen": false
       },
       {
        "hour": 16,
@@ -1342,7 +1377,8 @@
        "precip": 65,
        "liquid": 0.005,
        "weather": "rain likely; snow likely",
-       "wet": 0.235
+       "wet": 0.235,
+       "frozen": false
       },
       {
        "hour": 17,
@@ -1365,7 +1401,8 @@
        "precip": 65,
        "liquid": 0.005,
        "weather": "rain likely; snow likely",
-       "wet": 0.216
+       "wet": 0.216,
+       "frozen": false
       },
       {
        "hour": 18,
@@ -1388,7 +1425,8 @@
        "precip": 65,
        "liquid": 0.005,
        "weather": "rain likely; snow likely",
-       "wet": 0.198
+       "wet": 0.198,
+       "frozen": false
       },
       {
        "hour": 19,
@@ -1412,7 +1450,8 @@
        "precip": 65,
        "liquid": 0.005,
        "weather": "rain likely; snow likely",
-       "wet": 0.18
+       "wet": 0.18,
+       "frozen": false
       },
       {
        "hour": 20,
@@ -1436,7 +1475,8 @@
        "precip": 65,
        "liquid": 0.005,
        "weather": "rain likely; snow likely",
-       "wet": 0.162
+       "wet": 0.162,
+       "frozen": false
       },
       {
        "hour": 21,
@@ -1460,7 +1500,8 @@
        "precip": 65,
        "liquid": 0.005,
        "weather": "rain likely; snow likely",
-       "wet": 0.143
+       "wet": 0.143,
+       "frozen": false
       },
       {
        "hour": 22,
@@ -1483,7 +1524,8 @@
        "precip": 77,
        "liquid": 0.0083,
        "weather": "rain; snow",
-       "wet": 0.128
+       "wet": 0.128,
+       "frozen": true
       },
       {
        "hour": 23,
@@ -1506,7 +1548,8 @@
        "precip": 77,
        "liquid": 0.0083,
        "weather": "rain; snow",
-       "wet": 0.122
+       "wet": 0.122,
+       "frozen": true
       }
      ],
      "color": "yellow",
@@ -1539,7 +1582,8 @@
        "precip": 77,
        "liquid": 0.0083,
        "weather": "rain; snow",
-       "wet": 0.115
+       "wet": 0.115,
+       "frozen": true
       },
       {
        "hour": 1,
@@ -1563,7 +1607,8 @@
        "precip": 77,
        "liquid": 0.0083,
        "weather": "snow",
-       "wet": 0.108
+       "wet": 0.108,
+       "frozen": true
       },
       {
        "hour": 2,
@@ -1587,7 +1632,8 @@
        "precip": 77,
        "liquid": 0.0083,
        "weather": "snow",
-       "wet": 0.102
+       "wet": 0.102,
+       "frozen": true
       },
       {
        "hour": 3,
@@ -1611,7 +1657,8 @@
        "precip": 77,
        "liquid": 0.0083,
        "weather": "snow",
-       "wet": 0.095
+       "wet": 0.095,
+       "frozen": true
       },
       {
        "hour": 4,
@@ -1635,7 +1682,8 @@
        "precip": 89,
        "liquid": 0.02,
        "weather": "snow",
-       "wet": 0.1
+       "wet": 0.1,
+       "frozen": true
       },
       {
        "hour": 5,
@@ -1659,7 +1707,8 @@
        "precip": 89,
        "liquid": 0.02,
        "weather": "snow",
-       "wet": 0.115
+       "wet": 0.115,
+       "frozen": true
       },
       {
        "hour": 6,
@@ -1683,7 +1732,8 @@
        "precip": 89,
        "liquid": 0.02,
        "weather": "snow",
-       "wet": 0.13
+       "wet": 0.13,
+       "frozen": true
       },
       {
        "hour": 7,
@@ -1707,7 +1757,8 @@
        "precip": 89,
        "liquid": 0.02,
        "weather": "snow",
-       "wet": 0.145
+       "wet": 0.145,
+       "frozen": true
       },
       {
        "hour": 8,
@@ -1730,7 +1781,8 @@
        "precip": 89,
        "liquid": 0.02,
        "weather": "snow",
-       "wet": 0.16
+       "wet": 0.16,
+       "frozen": true
       },
       {
        "hour": 9,
@@ -1753,7 +1805,8 @@
        "precip": 89,
        "liquid": 0.02,
        "weather": "snow",
-       "wet": 0.175
+       "wet": 0.175,
+       "frozen": true
       },
       {
        "hour": 10,
@@ -1777,7 +1830,8 @@
        "precip": 79,
        "liquid": 0.01,
        "weather": "rain; snow",
-       "wet": 0.18
+       "wet": 0.18,
+       "frozen": false
       },
       {
        "hour": 11,
@@ -1800,7 +1854,8 @@
        "precip": 79,
        "liquid": 0.01,
        "weather": "rain; snow",
-       "wet": 0.181
+       "wet": 0.181,
+       "frozen": false
       },
       {
        "hour": 12,
@@ -1823,7 +1878,8 @@
        "precip": 79,
        "liquid": 0.01,
        "weather": "rain; snow",
-       "wet": 0.183
+       "wet": 0.183,
+       "frozen": false
       },
       {
        "hour": 13,
@@ -1846,7 +1902,8 @@
        "precip": 79,
        "liquid": 0.01,
        "weather": "rain; snow",
-       "wet": 0.185
+       "wet": 0.185,
+       "frozen": false
       },
       {
        "hour": 14,
@@ -1869,7 +1926,8 @@
        "precip": 79,
        "liquid": 0.01,
        "weather": "rain; snow",
-       "wet": 0.187
+       "wet": 0.187,
+       "frozen": false
       },
       {
        "hour": 15,
@@ -1892,7 +1950,8 @@
        "precip": 79,
        "liquid": 0.01,
        "weather": "rain; snow",
-       "wet": 0.188
+       "wet": 0.188,
+       "frozen": false
       },
       {
        "hour": 16,
@@ -1915,7 +1974,8 @@
        "precip": 62,
        "liquid": 0.0017,
        "weather": "rain likely; snow likely",
-       "wet": 0.182
+       "wet": 0.182,
+       "frozen": false
       },
       {
        "hour": 17,
@@ -1938,7 +1998,8 @@
        "precip": 62,
        "liquid": 0.0017,
        "weather": "rain likely; snow likely",
-       "wet": 0.163
+       "wet": 0.163,
+       "frozen": false
       },
       {
        "hour": 18,
@@ -1961,7 +2022,8 @@
        "precip": 62,
        "liquid": 0.0017,
        "weather": "rain likely; snow likely",
-       "wet": 0.145
+       "wet": 0.145,
+       "frozen": false
       },
       {
        "hour": 19,
@@ -1985,7 +2047,8 @@
        "precip": 62,
        "liquid": 0.0017,
        "weather": "snow likely",
-       "wet": 0.127
+       "wet": 0.127,
+       "frozen": false
       },
       {
        "hour": 20,
@@ -2009,7 +2072,8 @@
        "precip": 62,
        "liquid": 0.0017,
        "weather": "snow likely",
-       "wet": 0.108
+       "wet": 0.108,
+       "frozen": false
       },
       {
        "hour": 21,
@@ -2033,7 +2097,8 @@
        "precip": 62,
        "liquid": 0.0017,
        "weather": "snow likely",
-       "wet": 0.09
+       "wet": 0.09,
+       "frozen": false
       },
       {
        "hour": 22,
@@ -2056,7 +2121,8 @@
        "precip": 27,
        "liquid": 0.0,
        "weather": "chance of snow",
-       "wet": 0.07
+       "wet": 0.07,
+       "frozen": true
       },
       {
        "hour": 23,
@@ -2079,7 +2145,8 @@
        "precip": 27,
        "liquid": 0.0,
        "weather": "chance of snow",
-       "wet": 0.06
+       "wet": 0.06,
+       "frozen": true
       }
      ],
      "color": "yellow",
@@ -2111,19 +2178,22 @@
        "precip": 27,
        "liquid": 0.0,
        "weather": "chance of snow",
-       "wet": 0.05
+       "wet": 0.05,
+       "frozen": true
       },
       {
        "hour": 1,
-       "color": "green",
+       "color": "red",
        "parts": {
         "snow": "green",
-        "ice": "green",
+        "ice": "red",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
        },
-       "why": [],
+       "why": [
+        "ice likely, no thaw since the storm"
+       ],
        "temp": 28,
        "chill": 28,
        "wind": 2,
@@ -2132,19 +2202,22 @@
        "precip": 27,
        "liquid": 0.0,
        "weather": "chance of snow",
-       "wet": 0.04
+       "wet": 0.04,
+       "frozen": true
       },
       {
        "hour": 2,
-       "color": "green",
+       "color": "red",
        "parts": {
         "snow": "green",
-        "ice": "green",
+        "ice": "red",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
        },
-       "why": [],
+       "why": [
+        "ice likely, no thaw since the storm"
+       ],
        "temp": 27,
        "chill": 27,
        "wind": 2,
@@ -2153,19 +2226,22 @@
        "precip": 27,
        "liquid": 0.0,
        "weather": "chance of snow",
-       "wet": 0.03
+       "wet": 0.03,
+       "frozen": true
       },
       {
        "hour": 3,
-       "color": "green",
+       "color": "red",
        "parts": {
         "snow": "green",
-        "ice": "green",
+        "ice": "red",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
        },
-       "why": [],
+       "why": [
+        "ice likely, no thaw since the storm"
+       ],
        "temp": 27,
        "chill": 27,
        "wind": 2,
@@ -2174,19 +2250,22 @@
        "precip": 27,
        "liquid": 0.0,
        "weather": "chance of snow",
-       "wet": 0.02
+       "wet": 0.02,
+       "frozen": true
       },
       {
        "hour": 4,
-       "color": "green",
+       "color": "red",
        "parts": {
         "snow": "green",
-        "ice": "green",
+        "ice": "red",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
        },
-       "why": [],
+       "why": [
+        "ice likely, no thaw since the storm"
+       ],
        "temp": 27,
        "chill": 27,
        "wind": 2,
@@ -2195,19 +2274,22 @@
        "precip": 11,
        "liquid": 0.0,
        "weather": "",
-       "wet": 0.01
+       "wet": 0.01,
+       "frozen": true
       },
       {
        "hour": 5,
-       "color": "green",
+       "color": "red",
        "parts": {
         "snow": "green",
-        "ice": "green",
+        "ice": "red",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
        },
-       "why": [],
+       "why": [
+        "ice likely, no thaw since the storm"
+       ],
        "temp": 26,
        "chill": 26,
        "wind": 2,
@@ -2216,19 +2298,22 @@
        "precip": 11,
        "liquid": 0.0,
        "weather": "",
-       "wet": 0.008
+       "wet": 0.008,
+       "frozen": true
       },
       {
        "hour": 6,
-       "color": "green",
+       "color": "red",
        "parts": {
         "snow": "green",
-        "ice": "green",
+        "ice": "red",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
        },
-       "why": [],
+       "why": [
+        "ice likely, no thaw since the storm"
+       ],
        "temp": 26,
        "chill": 26,
        "wind": 2,
@@ -2237,19 +2322,22 @@
        "precip": 11,
        "liquid": 0.0,
        "weather": "",
-       "wet": 0.007
+       "wet": 0.007,
+       "frozen": true
       },
       {
        "hour": 7,
-       "color": "green",
+       "color": "red",
        "parts": {
         "snow": "green",
-        "ice": "green",
+        "ice": "red",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
        },
-       "why": [],
+       "why": [
+        "ice likely, no thaw since the storm"
+       ],
        "temp": 26,
        "chill": 26,
        "wind": 2,
@@ -2258,19 +2346,22 @@
        "precip": 11,
        "liquid": 0.0,
        "weather": "",
-       "wet": 0.005
+       "wet": 0.005,
+       "frozen": true
       },
       {
        "hour": 8,
-       "color": "green",
+       "color": "red",
        "parts": {
         "snow": "green",
-        "ice": "green",
+        "ice": "red",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
        },
-       "why": [],
+       "why": [
+        "ice likely, no thaw since the storm"
+       ],
        "temp": 28,
        "chill": 28,
        "wind": 2,
@@ -2279,19 +2370,22 @@
        "precip": 11,
        "liquid": 0.0,
        "weather": "",
-       "wet": 0.003
+       "wet": 0.003,
+       "frozen": true
       },
       {
        "hour": 9,
-       "color": "green",
+       "color": "red",
        "parts": {
         "snow": "green",
-        "ice": "green",
+        "ice": "red",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
        },
-       "why": [],
+       "why": [
+        "ice likely, no thaw since the storm"
+       ],
        "temp": 30,
        "chill": 30,
        "wind": 2,
@@ -2300,7 +2394,8 @@
        "precip": 11,
        "liquid": 0.0,
        "weather": "",
-       "wet": 0.002
+       "wet": 0.002,
+       "frozen": true
       },
       {
        "hour": 10,
@@ -2321,7 +2416,8 @@
        "precip": 2,
        "liquid": 0.0,
        "weather": "",
-       "wet": 0.0
+       "wet": 0.0,
+       "frozen": false
       },
       {
        "hour": 11,
@@ -2342,7 +2438,8 @@
        "precip": 2,
        "liquid": 0.0,
        "weather": "",
-       "wet": 0.0
+       "wet": 0.0,
+       "frozen": false
       },
       {
        "hour": 12,
@@ -2363,7 +2460,8 @@
        "precip": 2,
        "liquid": 0.0,
        "weather": "",
-       "wet": 0.0
+       "wet": 0.0,
+       "frozen": false
       },
       {
        "hour": 13,
@@ -2384,7 +2482,8 @@
        "precip": 2,
        "liquid": 0.0,
        "weather": "",
-       "wet": 0.0
+       "wet": 0.0,
+       "frozen": false
       },
       {
        "hour": 14,
@@ -2405,7 +2504,8 @@
        "precip": 2,
        "liquid": 0.0,
        "weather": "",
-       "wet": 0.0
+       "wet": 0.0,
+       "frozen": false
       },
       {
        "hour": 15,
@@ -2426,7 +2526,8 @@
        "precip": 2,
        "liquid": 0.0,
        "weather": "",
-       "wet": 0.0
+       "wet": 0.0,
+       "frozen": false
       },
       {
        "hour": 16,
@@ -2447,7 +2548,8 @@
        "precip": 1,
        "liquid": 0.0,
        "weather": "",
-       "wet": 0.0
+       "wet": 0.0,
+       "frozen": false
       },
       {
        "hour": 17,
@@ -2468,7 +2570,8 @@
        "precip": 1,
        "liquid": 0.0,
        "weather": "",
-       "wet": 0.0
+       "wet": 0.0,
+       "frozen": false
       },
       {
        "hour": 18,
@@ -2489,7 +2592,8 @@
        "precip": 1,
        "liquid": 0.0,
        "weather": "",
-       "wet": 0.0
+       "wet": 0.0,
+       "frozen": false
       },
       {
        "hour": 19,
@@ -2510,7 +2614,8 @@
        "precip": 1,
        "liquid": 0.0,
        "weather": "",
-       "wet": 0.0
+       "wet": 0.0,
+       "frozen": false
       },
       {
        "hour": 20,
@@ -2531,7 +2636,8 @@
        "precip": 1,
        "liquid": 0.0,
        "weather": "",
-       "wet": 0.0
+       "wet": 0.0,
+       "frozen": false
       },
       {
        "hour": 21,
@@ -2552,7 +2658,8 @@
        "precip": 1,
        "liquid": 0.0,
        "weather": "",
-       "wet": 0.0
+       "wet": 0.0,
+       "frozen": false
       },
       {
        "hour": 22,
@@ -2573,7 +2680,8 @@
        "precip": 4,
        "liquid": 0.0,
        "weather": "",
-       "wet": 0.0
+       "wet": 0.0,
+       "frozen": false
       },
       {
        "hour": 23,
@@ -2594,7 +2702,8 @@
        "precip": 4,
        "liquid": 0.0,
        "weather": "",
-       "wet": 0.0
+       "wet": 0.0,
+       "frozen": false
       }
      ],
      "color": "green",
@@ -2624,7 +2733,8 @@
        "precip": 4,
        "liquid": 0.0,
        "weather": "",
-       "wet": 0.0
+       "wet": 0.0,
+       "frozen": false
       },
       {
        "hour": 1,
@@ -2645,7 +2755,8 @@
        "precip": 4,
        "liquid": 0.0,
        "weather": "",
-       "wet": 0.0
+       "wet": 0.0,
+       "frozen": false
       },
       {
        "hour": 2,
@@ -2666,7 +2777,8 @@
        "precip": 4,
        "liquid": 0.0,
        "weather": "",
-       "wet": 0.0
+       "wet": 0.0,
+       "frozen": false
       },
       {
        "hour": 3,
@@ -2687,7 +2799,8 @@
        "precip": 4,
        "liquid": 0.0,
        "weather": "",
-       "wet": 0.0
+       "wet": 0.0,
+       "frozen": false
       },
       {
        "hour": 4,
@@ -2708,7 +2821,8 @@
        "precip": 15,
        "liquid": 0.0,
        "weather": "slight chance of snow",
-       "wet": 0.0
+       "wet": 0.0,
+       "frozen": false
       },
       {
        "hour": 5,
@@ -2729,7 +2843,8 @@
        "precip": 15,
        "liquid": 0.0,
        "weather": "slight chance of snow",
-       "wet": 0.0
+       "wet": 0.0,
+       "frozen": false
       },
       {
        "hour": 6,
@@ -2750,7 +2865,8 @@
        "precip": 15,
        "liquid": 0.0,
        "weather": "slight chance of snow",
-       "wet": 0.0
+       "wet": 0.0,
+       "frozen": false
       },
       {
        "hour": 7,
@@ -2771,7 +2887,8 @@
        "precip": 15,
        "liquid": 0.0,
        "weather": "slight chance of snow",
-       "wet": 0.0
+       "wet": 0.0,
+       "frozen": false
       },
       {
        "hour": 8,
@@ -2792,7 +2909,8 @@
        "precip": 15,
        "liquid": 0.0,
        "weather": "slight chance of snow",
-       "wet": 0.0
+       "wet": 0.0,
+       "frozen": false
       },
       {
        "hour": 9,
@@ -2813,7 +2931,8 @@
        "precip": 15,
        "liquid": 0.0,
        "weather": "slight chance of snow",
-       "wet": 0.0
+       "wet": 0.0,
+       "frozen": false
       },
       {
        "hour": 10,
@@ -2836,7 +2955,8 @@
        "precip": 52,
        "liquid": 0.015,
        "weather": "chance of snow",
-       "wet": 0.015
+       "wet": 0.015,
+       "frozen": false
       },
       {
        "hour": 11,
@@ -2859,7 +2979,8 @@
        "precip": 52,
        "liquid": 0.015,
        "weather": "chance of snow",
-       "wet": 0.03
+       "wet": 0.03,
+       "frozen": false
       },
       {
        "hour": 12,
@@ -2882,7 +3003,8 @@
        "precip": 52,
        "liquid": 0.015,
        "weather": "chance of snow",
-       "wet": 0.045
+       "wet": 0.045,
+       "frozen": false
       },
       {
        "hour": 13,
@@ -2905,7 +3027,8 @@
        "precip": 52,
        "liquid": 0.015,
        "weather": "chance of rain; chance of snow",
-       "wet": 0.06
+       "wet": 0.06,
+       "frozen": false
       },
       {
        "hour": 14,
@@ -2928,7 +3051,8 @@
        "precip": 52,
        "liquid": 0.015,
        "weather": "chance of rain; chance of snow",
-       "wet": 0.075
+       "wet": 0.075,
+       "frozen": false
       },
       {
        "hour": 15,
@@ -2951,7 +3075,8 @@
        "precip": 52,
        "liquid": 0.015,
        "weather": "chance of rain; chance of snow",
-       "wet": 0.09
+       "wet": 0.09,
+       "frozen": false
       },
       {
        "hour": 16,
@@ -2974,7 +3099,8 @@
        "precip": 82,
        "liquid": 0.025,
        "weather": "rain; snow",
-       "wet": 0.115
+       "wet": 0.115,
+       "frozen": false
       },
       {
        "hour": 17,
@@ -2997,7 +3123,8 @@
        "precip": 82,
        "liquid": 0.025,
        "weather": "rain; snow",
-       "wet": 0.14
+       "wet": 0.14,
+       "frozen": false
       },
       {
        "hour": 18,
@@ -3020,7 +3147,8 @@
        "precip": 82,
        "liquid": 0.025,
        "weather": "rain; snow",
-       "wet": 0.165
+       "wet": 0.165,
+       "frozen": false
       },
       {
        "hour": 19,
@@ -3043,7 +3171,8 @@
        "precip": 82,
        "liquid": 0.025,
        "weather": "rain; snow",
-       "wet": 0.19
+       "wet": 0.19,
+       "frozen": false
       },
       {
        "hour": 20,
@@ -3067,7 +3196,8 @@
        "precip": 82,
        "liquid": 0.025,
        "weather": "rain; snow",
-       "wet": 0.215
+       "wet": 0.215,
+       "frozen": false
       },
       {
        "hour": 21,
@@ -3091,7 +3221,8 @@
        "precip": 82,
        "liquid": 0.025,
        "weather": "rain; snow",
-       "wet": 0.24
+       "wet": 0.24,
+       "frozen": false
       },
       {
        "hour": 22,
@@ -3115,7 +3246,8 @@
        "precip": 83,
        "liquid": 0.0233,
        "weather": "rain; snow",
-       "wet": 0.263
+       "wet": 0.263,
+       "frozen": false
       },
       {
        "hour": 23,
@@ -3139,7 +3271,8 @@
        "precip": 83,
        "liquid": 0.0233,
        "weather": "rain; snow",
-       "wet": 0.272
+       "wet": 0.272,
+       "frozen": false
       }
      ],
      "color": "yellow",
@@ -3171,7 +3304,8 @@
        "precip": 83,
        "liquid": 0.0233,
        "weather": "rain; snow",
-       "wet": 0.28
+       "wet": 0.28,
+       "frozen": true
       },
       {
        "hour": 1,
@@ -3194,7 +3328,8 @@
        "precip": 83,
        "liquid": 0.0233,
        "weather": "rain; snow",
-       "wet": 0.288
+       "wet": 0.288,
+       "frozen": true
       },
       {
        "hour": 2,
@@ -3218,7 +3353,8 @@
        "precip": 83,
        "liquid": 0.0233,
        "weather": "rain; snow",
-       "wet": 0.296
+       "wet": 0.296,
+       "frozen": true
       },
       {
        "hour": 3,
@@ -3242,7 +3378,8 @@
        "precip": 83,
        "liquid": 0.0233,
        "weather": "rain; snow",
-       "wet": 0.305
+       "wet": 0.305,
+       "frozen": true
       },
       {
        "hour": 4,
@@ -3266,7 +3403,8 @@
        "precip": 55,
        "liquid": 0.0117,
        "weather": "snow likely",
-       "wet": 0.301
+       "wet": 0.301,
+       "frozen": true
       },
       {
        "hour": 5,
@@ -3290,7 +3428,8 @@
        "precip": 55,
        "liquid": 0.0117,
        "weather": "snow likely",
-       "wet": 0.288
+       "wet": 0.288,
+       "frozen": true
       },
       {
        "hour": 6,
@@ -3314,7 +3453,8 @@
        "precip": 55,
        "liquid": 0.0117,
        "weather": "snow likely",
-       "wet": 0.275
+       "wet": 0.275,
+       "frozen": true
       },
       {
        "hour": 7,
@@ -3338,7 +3478,8 @@
        "precip": 55,
        "liquid": 0.0117,
        "weather": "snow likely",
-       "wet": 0.262
+       "wet": 0.262,
+       "frozen": true
       },
       {
        "hour": 8,
@@ -3361,7 +3502,8 @@
        "precip": 55,
        "liquid": 0.0117,
        "weather": "snow likely",
-       "wet": 0.248
+       "wet": 0.248,
+       "frozen": true
       },
       {
        "hour": 9,
@@ -3385,7 +3527,8 @@
        "precip": 55,
        "liquid": 0.0117,
        "weather": "snow likely",
-       "wet": 0.235
+       "wet": 0.235,
+       "frozen": false
       },
       {
        "hour": 10,
@@ -3408,7 +3551,8 @@
        "precip": 27,
        "liquid": 0.0017,
        "weather": "chance of snow",
-       "wet": 0.212
+       "wet": 0.212,
+       "frozen": false
       },
       {
        "hour": 11,
@@ -3429,7 +3573,8 @@
        "precip": 27,
        "liquid": 0.0017,
        "weather": "chance of snow",
-       "wet": 0.19
+       "wet": 0.19,
+       "frozen": false
       },
       {
        "hour": 12,
@@ -3450,7 +3595,8 @@
        "precip": 27,
        "liquid": 0.0017,
        "weather": "chance of snow",
-       "wet": 0.169
+       "wet": 0.169,
+       "frozen": false
       },
       {
        "hour": 13,
@@ -3471,7 +3617,8 @@
        "precip": 27,
        "liquid": 0.0017,
        "weather": "chance of rain; chance of snow",
-       "wet": 0.147
+       "wet": 0.147,
+       "frozen": false
       },
       {
        "hour": 14,
@@ -3492,7 +3639,8 @@
        "precip": 27,
        "liquid": 0.0017,
        "weather": "chance of rain; chance of snow",
-       "wet": 0.125
+       "wet": 0.125,
+       "frozen": false
       },
       {
        "hour": 15,
@@ -3513,7 +3661,8 @@
        "precip": 27,
        "liquid": 0.0017,
        "weather": "chance of rain; chance of snow",
-       "wet": 0.104
+       "wet": 0.104,
+       "frozen": false
       },
       {
        "hour": 16,
@@ -3534,7 +3683,8 @@
        "precip": 19,
        "liquid": 0.0,
        "weather": "slight chance of snow",
-       "wet": 0.08
+       "wet": 0.08,
+       "frozen": false
       },
       {
        "hour": 17,
@@ -3555,7 +3705,8 @@
        "precip": 19,
        "liquid": 0.0,
        "weather": "slight chance of snow",
-       "wet": 0.069
+       "wet": 0.069,
+       "frozen": false
       },
       {
        "hour": 18,
@@ -3578,7 +3729,8 @@
        "precip": 19,
        "liquid": 0.0,
        "weather": "slight chance of snow",
-       "wet": 0.057
+       "wet": 0.057,
+       "frozen": false
       },
       {
        "hour": 19,
@@ -3599,7 +3751,8 @@
        "precip": 19,
        "liquid": 0.0,
        "weather": "slight chance of snow",
-       "wet": 0.045
+       "wet": 0.045,
+       "frozen": false
       },
       {
        "hour": 20,
@@ -3620,7 +3773,8 @@
        "precip": 19,
        "liquid": 0.0,
        "weather": "slight chance of snow",
-       "wet": 0.034
+       "wet": 0.034,
+       "frozen": false
       },
       {
        "hour": 21,
@@ -3641,7 +3795,8 @@
        "precip": 19,
        "liquid": 0.0,
        "weather": "slight chance of snow",
-       "wet": 0.022
+       "wet": 0.022,
+       "frozen": false
       },
       {
        "hour": 22,
@@ -3662,7 +3817,8 @@
        "precip": 14,
        "liquid": 0.0,
        "weather": "",
-       "wet": 0.01
+       "wet": 0.01,
+       "frozen": false
       },
       {
        "hour": 23,
@@ -3683,7 +3839,8 @@
        "precip": 14,
        "liquid": 0.0,
        "weather": "",
-       "wet": 0.008
+       "wet": 0.008,
+       "frozen": false
       }
      ],
      "color": "yellow",
@@ -3713,7 +3870,8 @@
        "precip": 14,
        "liquid": 0.0,
        "weather": "",
-       "wet": 0.007
+       "wet": 0.007,
+       "frozen": false
       },
       {
        "hour": 1,
@@ -3734,7 +3892,8 @@
        "precip": 14,
        "liquid": 0.0,
        "weather": "",
-       "wet": 0.005
+       "wet": 0.005,
+       "frozen": false
       },
       {
        "hour": 2,
@@ -3755,7 +3914,8 @@
        "precip": 14,
        "liquid": 0.0,
        "weather": "",
-       "wet": 0.003
+       "wet": 0.003,
+       "frozen": false
       },
       {
        "hour": 3,
@@ -3776,7 +3936,8 @@
        "precip": 14,
        "liquid": 0.0,
        "weather": "",
-       "wet": 0.002
+       "wet": 0.002,
+       "frozen": false
       },
       {
        "hour": 4,
@@ -3797,7 +3958,8 @@
        "precip": 12,
        "liquid": 0.0,
        "weather": "",
-       "wet": 0.0
+       "wet": 0.0,
+       "frozen": false
       },
       {
        "hour": 5,
@@ -3818,7 +3980,8 @@
        "precip": 12,
        "liquid": 0.0,
        "weather": "",
-       "wet": 0.0
+       "wet": 0.0,
+       "frozen": false
       },
       {
        "hour": 6,
@@ -3839,7 +4002,8 @@
        "precip": 12,
        "liquid": 0.0,
        "weather": "",
-       "wet": 0.0
+       "wet": 0.0,
+       "frozen": false
       }
      ],
      "color": "green",
@@ -5206,39 +5370,6 @@
      "label": "Tuesday, December 29",
      "hours": [
       {
-       "hour": 7,
-       "color": "red",
-       "parts": {
-        "alert": "red",
-        "precip": "yellow",
-        "ice": "red",
-        "wind": "green",
-        "gusts": "green",
-        "low_precip": "red",
-        "low_ice": "yellow",
-        "low_wind": "green",
-        "low_gusts": "green"
-       },
-       "why": [
-        "Caltrans now: R2 eastbound, R2 westbound",
-        "blizzard warning",
-        "ice likely from recent snow or rain"
-       ],
-       "temp": 26,
-       "chill": 13,
-       "wind": 16,
-       "gust": 39,
-       "clouds": 88,
-       "precip": 28,
-       "liquid": 0.0033,
-       "weather": "chance of snow",
-       "wet12": 0.133,
-       "wet24": null,
-       "low_temp": 34,
-       "low_precip": 35,
-       "low_liquid": 0.0183
-      },
-      {
        "hour": 8,
        "color": "red",
        "parts": {
@@ -5265,6 +5396,7 @@
        "precip": 31,
        "liquid": 0.0033,
        "weather": "chance of snow",
+       "frozen": true,
        "wet12": 0.137,
        "wet24": null,
        "low_temp": 32,
@@ -5298,6 +5430,7 @@
        "precip": 36,
        "liquid": 0.0033,
        "weather": "chance of snow",
+       "frozen": true,
        "wet12": 0.14,
        "wet24": null,
        "low_temp": 31,
@@ -5332,6 +5465,7 @@
        "precip": 32,
        "liquid": 0.0267,
        "weather": "chance of snow",
+       "frozen": true,
        "wet12": 0.167,
        "wet24": null,
        "low_temp": 30,
@@ -5366,6 +5500,7 @@
        "precip": 48,
        "liquid": 0.0267,
        "weather": "chance of snow",
+       "frozen": true,
        "wet12": 0.173,
        "wet24": null,
        "low_temp": 30,
@@ -5400,6 +5535,7 @@
        "precip": 69,
        "liquid": 0.0267,
        "weather": "snow likely",
+       "frozen": true,
        "wet12": 0.18,
        "wet24": null,
        "low_temp": 30,
@@ -5421,6 +5557,7 @@
         "low_gusts": "green"
        },
        "why": [
+        "Caltrans now: R2 eastbound, R2 westbound",
         "blizzard warning",
         "snow that could stick",
         "ice likely from recent snow or rain"
@@ -5433,6 +5570,7 @@
        "precip": 90,
        "liquid": 0.0267,
        "weather": "snow",
+       "frozen": true,
        "wet12": 0.187,
        "wet24": null,
        "low_temp": 31,
@@ -5466,6 +5604,7 @@
        "precip": 91,
        "liquid": 0.0267,
        "weather": "snow",
+       "frozen": true,
        "wet12": 0.193,
        "wet24": null,
        "low_temp": 32,
@@ -5499,6 +5638,7 @@
        "precip": 97,
        "liquid": 0.0267,
        "weather": "snow",
+       "frozen": true,
        "wet12": 0.2,
        "wet24": null,
        "low_temp": 32,
@@ -5533,6 +5673,7 @@
        "precip": 91,
        "liquid": 0.115,
        "weather": "snow",
+       "frozen": true,
        "wet12": 0.295,
        "wet24": 0.415,
        "low_temp": 35,
@@ -5567,6 +5708,7 @@
        "precip": 94,
        "liquid": 0.115,
        "weather": "snow",
+       "frozen": true,
        "wet12": 0.407,
        "wet24": 0.53,
        "low_temp": 33,
@@ -5601,6 +5743,7 @@
        "precip": 97,
        "liquid": 0.115,
        "weather": "snow",
+       "frozen": true,
        "wet12": 0.518,
        "wet24": 0.645,
        "low_temp": 34,
@@ -5635,6 +5778,7 @@
        "precip": 100,
        "liquid": 0.115,
        "weather": "snow",
+       "frozen": true,
        "wet12": 0.63,
        "wet24": 0.76,
        "low_temp": 36,
@@ -5669,6 +5813,7 @@
        "precip": 100,
        "liquid": 0.115,
        "weather": "snow",
+       "frozen": true,
        "wet12": 0.742,
        "wet24": 0.875,
        "low_temp": 37,
@@ -5703,6 +5848,7 @@
        "precip": 100,
        "liquid": 0.115,
        "weather": "snow",
+       "frozen": true,
        "wet12": 0.854,
        "wet24": 0.99,
        "low_temp": 37,
@@ -5737,6 +5883,7 @@
        "precip": 100,
        "liquid": 0.21,
        "weather": "snow",
+       "frozen": true,
        "wet12": 1.06,
        "wet24": 1.2,
        "low_temp": 38,
@@ -5771,6 +5918,7 @@
        "precip": 100,
        "liquid": 0.21,
        "weather": "snow",
+       "frozen": true,
        "wet12": 1.244,
        "wet24": 1.39,
        "low_temp": 39,
@@ -5814,6 +5962,7 @@
        "precip": 100,
        "liquid": 0.21,
        "weather": "snow",
+       "frozen": true,
        "wet12": 1.427,
        "wet24": 1.58,
        "low_temp": 38,
@@ -5848,6 +5997,7 @@
        "precip": 100,
        "liquid": 0.21,
        "weather": "snow",
+       "frozen": true,
        "wet12": 1.61,
        "wet24": 1.77,
        "low_temp": 38,
@@ -5882,6 +6032,7 @@
        "precip": 100,
        "liquid": 0.21,
        "weather": "snow",
+       "frozen": true,
        "wet12": 1.793,
        "wet24": 1.96,
        "low_temp": 38,
@@ -5916,6 +6067,7 @@
        "precip": 100,
        "liquid": 0.21,
        "weather": "snow",
+       "frozen": true,
        "wet12": 1.977,
        "wet24": 2.15,
        "low_temp": 35,
@@ -5950,6 +6102,7 @@
        "precip": 100,
        "liquid": 0.2133,
        "weather": "slight chance of thunderstorms; snow",
+       "frozen": true,
        "wet12": 2.163,
        "wet24": 2.343,
        "low_temp": 38,
@@ -5984,6 +6137,7 @@
        "precip": 100,
        "liquid": 0.2133,
        "weather": "slight chance of thunderstorms; snow",
+       "frozen": true,
        "wet12": 2.262,
        "wet24": 2.553,
        "low_temp": 39,
@@ -6018,6 +6172,7 @@
        "precip": 100,
        "liquid": 0.2133,
        "weather": "slight chance of thunderstorms; snow",
+       "frozen": true,
        "wet12": 2.36,
        "wet24": 2.763,
        "low_temp": 39,
@@ -6052,6 +6207,7 @@
        "precip": 100,
        "liquid": 0.2133,
        "weather": "slight chance of thunderstorms; snow",
+       "frozen": true,
        "wet12": 2.458,
        "wet24": 2.973,
        "low_temp": 40,
@@ -6086,6 +6242,7 @@
        "precip": 100,
        "liquid": 0.2133,
        "weather": "slight chance of thunderstorms; snow",
+       "frozen": true,
        "wet12": 2.556,
        "wet24": 3.183,
        "low_temp": 38,
@@ -6120,6 +6277,7 @@
        "precip": 100,
        "liquid": 0.2133,
        "weather": "slight chance of thunderstorms; snow",
+       "frozen": true,
        "wet12": 2.655,
        "wet24": 3.393,
        "low_temp": 37,
@@ -6154,6 +6312,7 @@
        "precip": 100,
        "liquid": 0.2267,
        "weather": "slight chance of thunderstorms; snow",
+       "frozen": true,
        "wet12": 2.766,
        "wet24": 3.617,
        "low_temp": 35,
@@ -6188,6 +6347,7 @@
        "precip": 100,
        "liquid": 0.2267,
        "weather": "slight chance of thunderstorms; snow",
+       "frozen": true,
        "wet12": 2.783,
        "wet24": 3.817,
        "low_temp": 38,
@@ -6222,6 +6382,7 @@
        "precip": 100,
        "liquid": 0.2267,
        "weather": "slight chance of thunderstorms; snow",
+       "frozen": true,
        "wet12": 2.8,
        "wet24": 4.017,
        "low_temp": 34,
@@ -6256,6 +6417,7 @@
        "precip": 100,
        "liquid": 0.2267,
        "weather": "snow",
+       "frozen": true,
        "wet12": 2.817,
        "wet24": 4.217,
        "low_temp": 34,
@@ -6290,6 +6452,7 @@
        "precip": 100,
        "liquid": 0.2267,
        "weather": "snow",
+       "frozen": true,
        "wet12": 2.833,
        "wet24": 4.417,
        "low_temp": 34,
@@ -6324,6 +6487,7 @@
        "precip": 100,
        "liquid": 0.2267,
        "weather": "snow",
+       "frozen": true,
        "wet12": 2.85,
        "wet24": 4.617,
        "low_temp": 31,
@@ -6358,6 +6522,7 @@
        "precip": 100,
        "liquid": 0.12,
        "weather": "snow",
+       "frozen": true,
        "wet12": 2.76,
        "wet24": 4.71,
        "low_temp": 32,
@@ -6392,6 +6557,7 @@
        "precip": 100,
        "liquid": 0.12,
        "weather": "snow",
+       "frozen": true,
        "wet12": 2.667,
        "wet24": 4.715,
        "low_temp": 32,
@@ -6426,6 +6592,7 @@
        "precip": 100,
        "liquid": 0.12,
        "weather": "snow",
+       "frozen": true,
        "wet12": 2.573,
        "wet24": 4.72,
        "low_temp": 33,
@@ -6460,6 +6627,7 @@
        "precip": 100,
        "liquid": 0.12,
        "weather": "snow",
+       "frozen": true,
        "wet12": 2.48,
        "wet24": 4.725,
        "low_temp": 35,
@@ -6494,6 +6662,7 @@
        "precip": 100,
        "liquid": 0.12,
        "weather": "snow",
+       "frozen": true,
        "wet12": 2.387,
        "wet24": 4.73,
        "low_temp": 36,
@@ -6528,6 +6697,7 @@
        "precip": 100,
        "liquid": 0.12,
        "weather": "snow",
+       "frozen": true,
        "wet12": 2.293,
        "wet24": 4.735,
        "low_temp": 36,
@@ -6562,6 +6732,7 @@
        "precip": 99,
        "liquid": 0.12,
        "weather": "snow",
+       "frozen": true,
        "wet12": 2.2,
        "wet24": 4.74,
        "low_temp": 36,
@@ -6596,6 +6767,7 @@
        "precip": 99,
        "liquid": 0.12,
        "weather": "snow",
+       "frozen": true,
        "wet12": 2.094,
        "wet24": 4.65,
        "low_temp": 36,
@@ -6639,6 +6811,7 @@
        "precip": 99,
        "liquid": 0.12,
        "weather": "snow",
+       "frozen": true,
        "wet12": 1.987,
        "wet24": 4.56,
        "low_temp": 35,
@@ -6673,6 +6846,7 @@
        "precip": 99,
        "liquid": 0.12,
        "weather": "snow",
+       "frozen": true,
        "wet12": 1.88,
        "wet24": 4.47,
        "low_temp": 35,
@@ -6707,6 +6881,7 @@
        "precip": 99,
        "liquid": 0.12,
        "weather": "snow",
+       "frozen": true,
        "wet12": 1.773,
        "wet24": 4.38,
        "low_temp": 34,
@@ -6741,6 +6916,7 @@
        "precip": 99,
        "liquid": 0.12,
        "weather": "snow",
+       "frozen": true,
        "wet12": 1.667,
        "wet24": 4.29,
        "low_temp": 33,
@@ -6775,6 +6951,7 @@
        "precip": 100,
        "liquid": 0.1,
        "weather": "snow",
+       "frozen": true,
        "wet12": 1.54,
        "wet24": 4.18,
        "low_temp": 32,
@@ -6809,6 +6986,7 @@
        "precip": 100,
        "liquid": 0.1,
        "weather": "snow",
+       "frozen": true,
        "wet12": 1.52,
        "wet24": 4.067,
        "low_temp": 33,
@@ -6843,6 +7021,7 @@
        "precip": 100,
        "liquid": 0.1,
        "weather": "snow",
+       "frozen": true,
        "wet12": 1.5,
        "wet24": 3.953,
        "low_temp": 34,
@@ -6877,6 +7056,7 @@
        "precip": 100,
        "liquid": 0.1,
        "weather": "snow",
+       "frozen": true,
        "wet12": 1.48,
        "wet24": 3.84,
        "low_temp": 34,
@@ -6911,6 +7091,7 @@
        "precip": 100,
        "liquid": 0.1,
        "weather": "snow",
+       "frozen": true,
        "wet12": 1.46,
        "wet24": 3.727,
        "low_temp": 33,
@@ -6945,6 +7126,7 @@
        "precip": 100,
        "liquid": 0.1,
        "weather": "snow",
+       "frozen": true,
        "wet12": 1.44,
        "wet24": 3.614,
        "low_temp": 31,
@@ -6978,6 +7160,7 @@
        "precip": 97,
        "liquid": 0.065,
        "weather": "snow",
+       "frozen": true,
        "wet12": 1.385,
        "wet24": 3.465,
        "low_temp": 30,
@@ -7011,6 +7194,7 @@
        "precip": 97,
        "liquid": 0.065,
        "weather": "snow",
+       "frozen": true,
        "wet12": 1.33,
        "wet24": 3.304,
        "low_temp": 30,
@@ -7044,6 +7228,7 @@
        "precip": 97,
        "liquid": 0.065,
        "weather": "snow",
+       "frozen": true,
        "wet12": 1.275,
        "wet24": 3.142,
        "low_temp": 31,
@@ -7077,6 +7262,7 @@
        "precip": 97,
        "liquid": 0.065,
        "weather": "snow",
+       "frozen": true,
        "wet12": 1.22,
        "wet24": 2.98,
        "low_temp": 32,
@@ -7110,6 +7296,7 @@
        "precip": 97,
        "liquid": 0.065,
        "weather": "snow",
+       "frozen": true,
        "wet12": 1.165,
        "wet24": 2.818,
        "low_temp": 32,
@@ -7143,6 +7330,7 @@
        "precip": 97,
        "liquid": 0.065,
        "weather": "snow",
+       "frozen": true,
        "wet12": 1.11,
        "wet24": 2.657,
        "low_temp": 32,
@@ -7176,6 +7364,7 @@
        "precip": 88,
        "liquid": 0.0283,
        "weather": "snow",
+       "frozen": true,
        "wet12": 1.018,
        "wet24": 2.458,
        "low_temp": 33,
@@ -7209,6 +7398,7 @@
        "precip": 88,
        "liquid": 0.0283,
        "weather": "snow",
+       "frozen": true,
        "wet12": 0.947,
        "wet24": 2.367,
        "low_temp": 33,
@@ -7242,6 +7432,7 @@
        "precip": 88,
        "liquid": 0.0283,
        "weather": "snow",
+       "frozen": true,
        "wet12": 0.875,
        "wet24": 2.275,
        "low_temp": 34,
@@ -7275,6 +7466,7 @@
        "precip": 88,
        "liquid": 0.0283,
        "weather": "snow",
+       "frozen": true,
        "wet12": 0.803,
        "wet24": 2.183,
        "low_temp": 35,
@@ -7308,6 +7500,7 @@
        "precip": 88,
        "liquid": 0.0283,
        "weather": "snow",
+       "frozen": true,
        "wet12": 0.732,
        "wet24": 2.091,
        "low_temp": 35,
@@ -7341,6 +7534,7 @@
        "precip": 88,
        "liquid": 0.0283,
        "weather": "snow",
+       "frozen": true,
        "wet12": 0.66,
        "wet24": 2.0,
        "low_temp": 35,
@@ -7374,6 +7568,7 @@
        "precip": 90,
        "liquid": 0.04,
        "weather": "snow",
+       "frozen": true,
        "wet12": 0.6,
        "wet24": 1.92,
        "low_temp": 35,
@@ -7407,6 +7602,7 @@
        "precip": 90,
        "liquid": 0.04,
        "weather": "snow",
+       "frozen": true,
        "wet12": 0.575,
        "wet24": 1.84,
        "low_temp": 35,
@@ -7449,6 +7645,7 @@
        "precip": 90,
        "liquid": 0.04,
        "weather": "snow",
+       "frozen": true,
        "wet12": 0.55,
        "wet24": 1.76,
        "low_temp": 35,
@@ -7482,6 +7679,7 @@
        "precip": 90,
        "liquid": 0.04,
        "weather": "snow",
+       "frozen": true,
        "wet12": 0.525,
        "wet24": 1.68,
        "low_temp": 35,
@@ -7515,6 +7713,7 @@
        "precip": 90,
        "liquid": 0.04,
        "weather": "snow",
+       "frozen": true,
        "wet12": 0.5,
        "wet24": 1.6,
        "low_temp": 35,
@@ -7548,6 +7747,7 @@
        "precip": 90,
        "liquid": 0.04,
        "weather": "snow",
+       "frozen": true,
        "wet12": 0.475,
        "wet24": 1.52,
        "low_temp": 34,
@@ -7581,6 +7781,7 @@
        "precip": 94,
        "liquid": 0.0617,
        "weather": "snow",
+       "frozen": true,
        "wet12": 0.471,
        "wet24": 1.462,
        "low_temp": 34,
@@ -7614,6 +7815,7 @@
        "precip": 94,
        "liquid": 0.0617,
        "weather": "snow",
+       "frozen": true,
        "wet12": 0.505,
        "wet24": 1.423,
        "low_temp": 35,
@@ -7647,6 +7849,7 @@
        "precip": 94,
        "liquid": 0.0617,
        "weather": "snow",
+       "frozen": true,
        "wet12": 0.538,
        "wet24": 1.385,
        "low_temp": 36,
@@ -7680,6 +7883,7 @@
        "precip": 94,
        "liquid": 0.0617,
        "weather": "snow",
+       "frozen": true,
        "wet12": 0.572,
        "wet24": 1.347,
        "low_temp": 37,
@@ -7713,6 +7917,7 @@
        "precip": 94,
        "liquid": 0.0617,
        "weather": "snow",
+       "frozen": true,
        "wet12": 0.605,
        "wet24": 1.308,
        "low_temp": 36,
@@ -7746,6 +7951,7 @@
        "precip": 94,
        "liquid": 0.0617,
        "weather": "snow",
+       "frozen": true,
        "wet12": 0.638,
        "wet24": 1.27,
        "low_temp": 34,
@@ -7779,6 +7985,7 @@
        "precip": 91,
        "liquid": 0.05,
        "weather": "snow",
+       "frozen": true,
        "wet12": 0.66,
        "wet24": 1.22,
        "low_temp": 32,
@@ -7812,6 +8019,7 @@
        "precip": 91,
        "liquid": 0.05,
        "weather": "snow",
+       "frozen": true,
        "wet12": 0.67,
        "wet24": 1.205,
        "low_temp": 32,
@@ -7845,6 +8053,7 @@
        "precip": 91,
        "liquid": 0.05,
        "weather": "snow",
+       "frozen": true,
        "wet12": 0.68,
        "wet24": 1.19,
        "low_temp": 32,
@@ -7878,6 +8087,7 @@
        "precip": 91,
        "liquid": 0.05,
        "weather": "snow",
+       "frozen": true,
        "wet12": 0.69,
        "wet24": 1.175,
        "low_temp": 33,
@@ -7911,6 +8121,7 @@
        "precip": 91,
        "liquid": 0.05,
        "weather": "snow",
+       "frozen": true,
        "wet12": 0.7,
        "wet24": 1.16,
        "low_temp": 33,
@@ -7944,6 +8155,7 @@
        "precip": 91,
        "liquid": 0.05,
        "weather": "snow",
+       "frozen": true,
        "wet12": 0.71,
        "wet24": 1.145,
        "low_temp": 34,
@@ -7977,6 +8189,7 @@
        "precip": 80,
        "liquid": 0.0217,
        "weather": "snow",
+       "frozen": true,
        "wet12": 0.692,
        "wet24": 1.102,
        "low_temp": 34,
@@ -8010,6 +8223,7 @@
        "precip": 80,
        "liquid": 0.0217,
        "weather": "snow",
+       "frozen": true,
        "wet12": 0.652,
        "wet24": 1.095,
        "low_temp": 34,
@@ -8043,6 +8257,7 @@
        "precip": 80,
        "liquid": 0.0217,
        "weather": "snow",
+       "frozen": true,
        "wet12": 0.612,
        "wet24": 1.089,
        "low_temp": 35,
@@ -8076,6 +8291,7 @@
        "precip": 80,
        "liquid": 0.0217,
        "weather": "snow",
+       "frozen": true,
        "wet12": 0.572,
        "wet24": 1.082,
        "low_temp": 35,
@@ -8109,6 +8325,7 @@
        "precip": 80,
        "liquid": 0.0217,
        "weather": "snow",
+       "frozen": true,
        "wet12": 0.532,
        "wet24": 1.075,
        "low_temp": 35,
@@ -8142,6 +8359,7 @@
        "precip": 80,
        "liquid": 0.0217,
        "weather": "snow",
+       "frozen": true,
        "wet12": 0.492,
        "wet24": 1.069,
        "low_temp": 35,
@@ -8175,6 +8393,7 @@
        "precip": 56,
        "liquid": 0.01,
        "weather": "snow likely",
+       "frozen": true,
        "wet12": 0.44,
        "wet24": 1.05,
        "low_temp": 35,
@@ -8208,6 +8427,7 @@
        "precip": 56,
        "liquid": 0.01,
        "weather": "snow likely",
+       "frozen": true,
        "wet12": 0.4,
        "wet24": 1.02,
        "low_temp": 34,
@@ -8250,6 +8470,7 @@
        "precip": 56,
        "liquid": 0.01,
        "weather": "snow likely",
+       "frozen": true,
        "wet12": 0.36,
        "wet24": 0.99,
        "low_temp": 34,
@@ -8283,6 +8504,7 @@
        "precip": 56,
        "liquid": 0.01,
        "weather": "snow likely",
+       "frozen": true,
        "wet12": 0.32,
        "wet24": 0.96,
        "low_temp": 33,
@@ -8316,6 +8538,7 @@
        "precip": 56,
        "liquid": 0.01,
        "weather": "snow likely",
+       "frozen": true,
        "wet12": 0.28,
        "wet24": 0.93,
        "low_temp": 33,
@@ -8349,6 +8572,7 @@
        "precip": 56,
        "liquid": 0.01,
        "weather": "snow likely",
+       "frozen": true,
        "wet12": 0.24,
        "wet24": 0.9,
        "low_temp": 33,
@@ -8380,6 +8604,7 @@
        "precip": 57,
        "liquid": 0.005,
        "weather": "snow likely",
+       "frozen": true,
        "wet12": 0.195,
        "wet24": 0.865,
        "low_temp": 33,
@@ -8411,6 +8636,7 @@
        "precip": 57,
        "liquid": 0.005,
        "weather": "snow likely",
+       "frozen": true,
        "wet12": 0.178,
        "wet24": 0.809,
        "low_temp": 33,
@@ -8442,6 +8668,7 @@
        "precip": 57,
        "liquid": 0.005,
        "weather": "snow likely",
+       "frozen": true,
        "wet12": 0.162,
        "wet24": 0.752,
        "low_temp": 32,
@@ -8473,6 +8700,7 @@
        "precip": 57,
        "liquid": 0.005,
        "weather": "snow likely",
+       "frozen": true,
        "wet12": 0.145,
        "wet24": 0.695,
        "low_temp": 32,
@@ -8504,6 +8732,7 @@
        "precip": 57,
        "liquid": 0.005,
        "weather": "snow likely",
+       "frozen": true,
        "wet12": 0.128,
        "wet24": 0.639,
        "low_temp": 32,
@@ -8535,6 +8764,7 @@
        "precip": 57,
        "liquid": 0.005,
        "weather": "snow likely",
+       "frozen": true,
        "wet12": 0.112,
        "wet24": 0.582,
        "low_temp": 31,
@@ -8565,6 +8795,7 @@
        "precip": 44,
        "liquid": 0.0017,
        "weather": "chance of snow",
+       "frozen": true,
        "wet12": 0.092,
        "wet24": 0.522,
        "low_temp": 31,
@@ -8595,6 +8826,7 @@
        "precip": 44,
        "liquid": 0.0017,
        "weather": "chance of snow",
+       "frozen": true,
        "wet12": 0.083,
        "wet24": 0.474,
        "low_temp": 32,
@@ -8625,6 +8857,7 @@
        "precip": 44,
        "liquid": 0.0017,
        "weather": "chance of snow",
+       "frozen": true,
        "wet12": 0.075,
        "wet24": 0.425,
        "low_temp": 32,
@@ -8655,6 +8888,7 @@
        "precip": 44,
        "liquid": 0.0017,
        "weather": "chance of snow",
+       "frozen": true,
        "wet12": 0.067,
        "wet24": 0.377,
        "low_temp": 33,
@@ -8685,6 +8919,7 @@
        "precip": 44,
        "liquid": 0.0017,
        "weather": "chance of snow",
+       "frozen": true,
        "wet12": 0.059,
        "wet24": 0.329,
        "low_temp": 33,
@@ -8715,6 +8950,7 @@
        "precip": 44,
        "liquid": 0.0017,
        "weather": "chance of snow",
+       "frozen": true,
        "wet12": 0.05,
        "wet24": 0.28,
        "low_temp": 32,
@@ -8726,7 +8962,7 @@
        "color": "red",
        "parts": {
         "precip": "yellow",
-        "ice": "yellow",
+        "ice": "red",
         "wind": "green",
         "gusts": "green",
         "low_precip": "yellow",
@@ -8735,7 +8971,7 @@
         "low_gusts": "green"
        },
        "why": [
-        "Blue Canyon: ice likely from recent snow or rain"
+        "ice likely, no thaw since the storm"
        ],
        "temp": 26,
        "chill": 18,
@@ -8745,6 +8981,7 @@
        "precip": 22,
        "liquid": 0.0,
        "weather": "slight chance of snow",
+       "frozen": true,
        "wet12": 0.04,
        "wet24": 0.23,
        "low_temp": 32,
@@ -8756,7 +8993,7 @@
        "color": "red",
        "parts": {
         "precip": "yellow",
-        "ice": "yellow",
+        "ice": "red",
         "wind": "green",
         "gusts": "green",
         "low_precip": "yellow",
@@ -8765,7 +9002,7 @@
         "low_gusts": "green"
        },
        "why": [
-        "Blue Canyon: ice likely from recent snow or rain"
+        "ice likely, no thaw since the storm"
        ],
        "temp": 25,
        "chill": 17,
@@ -8775,6 +9012,7 @@
        "precip": 22,
        "liquid": 0.0,
        "weather": "slight chance of snow",
+       "frozen": true,
        "wet12": 0.035,
        "wet24": 0.209,
        "low_temp": 32,
@@ -8786,7 +9024,7 @@
        "color": "red",
        "parts": {
         "precip": "yellow",
-        "ice": "yellow",
+        "ice": "red",
         "wind": "green",
         "gusts": "green",
         "low_precip": "yellow",
@@ -8795,7 +9033,7 @@
         "low_gusts": "green"
        },
        "why": [
-        "Blue Canyon: ice likely from recent snow or rain"
+        "ice likely, no thaw since the storm"
        ],
        "temp": 24,
        "chill": 16,
@@ -8805,6 +9043,7 @@
        "precip": 22,
        "liquid": 0.0,
        "weather": "slight chance of snow",
+       "frozen": true,
        "wet12": 0.03,
        "wet24": 0.187,
        "low_temp": 32,
@@ -8816,7 +9055,7 @@
        "color": "red",
        "parts": {
         "precip": "yellow",
-        "ice": "yellow",
+        "ice": "red",
         "wind": "green",
         "gusts": "green",
         "low_precip": "yellow",
@@ -8825,7 +9064,7 @@
         "low_gusts": "green"
        },
        "why": [
-        "Blue Canyon: ice likely from recent snow or rain"
+        "ice likely, no thaw since the storm"
        ],
        "temp": 23,
        "chill": 14,
@@ -8835,6 +9074,7 @@
        "precip": 22,
        "liquid": 0.0,
        "weather": "slight chance of snow",
+       "frozen": true,
        "wet12": 0.025,
        "wet24": 0.165,
        "low_temp": 32,
@@ -8846,7 +9086,7 @@
        "color": "red",
        "parts": {
         "precip": "yellow",
-        "ice": "yellow",
+        "ice": "red",
         "wind": "green",
         "gusts": "green",
         "low_precip": "yellow",
@@ -8855,7 +9095,7 @@
         "low_gusts": "green"
        },
        "why": [
-        "Blue Canyon: ice likely from recent snow or rain"
+        "ice likely, no thaw since the storm"
        ],
        "temp": 22,
        "chill": 13,
@@ -8865,6 +9105,7 @@
        "precip": 22,
        "liquid": 0.0,
        "weather": "slight chance of snow",
+       "frozen": true,
        "wet12": 0.02,
        "wet24": 0.144,
        "low_temp": 32,
@@ -8873,20 +9114,19 @@
       },
       {
        "hour": 21,
-       "color": "yellow",
+       "color": "red",
        "parts": {
         "precip": "yellow",
-        "ice": "yellow",
+        "ice": "red",
         "wind": "green",
         "gusts": "green",
         "low_precip": "yellow",
-        "low_ice": "yellow",
+        "low_ice": "red",
         "low_wind": "green",
         "low_gusts": "green"
        },
        "why": [
-        "flurries possible",
-        "road may still be wet"
+        "ice likely, no thaw since the storm"
        ],
        "temp": 21,
        "chill": 11,
@@ -8896,6 +9136,7 @@
        "precip": 22,
        "liquid": 0.0,
        "weather": "slight chance of snow",
+       "frozen": true,
        "wet12": 0.015,
        "wet24": 0.122,
        "low_temp": 31,
@@ -8904,20 +9145,19 @@
       },
       {
        "hour": 22,
-       "color": "yellow",
+       "color": "red",
        "parts": {
         "precip": "yellow",
-        "ice": "yellow",
+        "ice": "red",
         "wind": "green",
         "gusts": "green",
         "low_precip": "yellow",
-        "low_ice": "yellow",
+        "low_ice": "red",
         "low_wind": "green",
         "low_gusts": "green"
        },
        "why": [
-        "flurries possible",
-        "road may still be wet"
+        "ice likely, no thaw since the storm"
        ],
        "temp": 21,
        "chill": 12,
@@ -8927,6 +9167,7 @@
        "precip": 22,
        "liquid": 0.0,
        "weather": "slight chance of snow",
+       "frozen": true,
        "wet12": 0.01,
        "wet24": 0.1,
        "low_temp": 31,
@@ -8935,20 +9176,19 @@
       },
       {
        "hour": 23,
-       "color": "yellow",
+       "color": "red",
        "parts": {
         "precip": "yellow",
-        "ice": "yellow",
+        "ice": "red",
         "wind": "green",
         "gusts": "green",
         "low_precip": "yellow",
-        "low_ice": "yellow",
+        "low_ice": "red",
         "low_wind": "green",
         "low_gusts": "green"
        },
        "why": [
-        "flurries possible",
-        "cold, and not yet dry for a full day"
+        "ice likely, no thaw since the storm"
        ],
        "temp": 21,
        "chill": 12,
@@ -8958,6 +9198,7 @@
        "precip": 22,
        "liquid": 0.0,
        "weather": "slight chance of snow",
+       "frozen": true,
        "wet12": 0.008,
        "wet24": 0.09,
        "low_temp": 31,
@@ -8975,20 +9216,19 @@
      "hours": [
       {
        "hour": 0,
-       "color": "yellow",
+       "color": "red",
        "parts": {
         "precip": "yellow",
-        "ice": "yellow",
+        "ice": "red",
         "wind": "green",
         "gusts": "green",
         "low_precip": "yellow",
-        "low_ice": "yellow",
+        "low_ice": "red",
         "low_wind": "green",
         "low_gusts": "green"
        },
        "why": [
-        "flurries possible",
-        "cold, and not yet dry for a full day"
+        "ice likely, no thaw since the storm"
        ],
        "temp": 21,
        "chill": 12,
@@ -8998,6 +9238,7 @@
        "precip": 22,
        "liquid": 0.0,
        "weather": "slight chance of snow",
+       "frozen": true,
        "wet12": 0.007,
        "wet24": 0.08,
        "low_temp": 31,
@@ -9006,20 +9247,19 @@
       },
       {
        "hour": 1,
-       "color": "yellow",
+       "color": "red",
        "parts": {
         "precip": "yellow",
-        "ice": "yellow",
+        "ice": "red",
         "wind": "green",
         "gusts": "green",
         "low_precip": "yellow",
-        "low_ice": "yellow",
+        "low_ice": "red",
         "low_wind": "green",
         "low_gusts": "green"
        },
        "why": [
-        "flurries possible",
-        "cold, and not yet dry for a full day"
+        "ice likely, no thaw since the storm"
        ],
        "temp": 21,
        "chill": 12,
@@ -9029,6 +9269,7 @@
        "precip": 22,
        "liquid": 0.0,
        "weather": "slight chance of snow",
+       "frozen": true,
        "wet12": 0.005,
        "wet24": 0.07,
        "low_temp": 31,
@@ -9040,16 +9281,16 @@
        "color": "red",
        "parts": {
         "precip": "yellow",
-        "ice": "yellow",
+        "ice": "red",
         "wind": "green",
         "gusts": "green",
         "low_precip": "yellow",
-        "low_ice": "yellow",
+        "low_ice": "red",
         "low_wind": "green",
         "low_gusts": "green"
        },
        "why": [
-        "soon after: snow that could stick"
+        "ice likely, no thaw since the storm"
        ],
        "temp": 21,
        "chill": 12,
@@ -9059,6 +9300,7 @@
        "precip": 22,
        "liquid": 0.0,
        "weather": "slight chance of snow",
+       "frozen": true,
        "wet12": 0.003,
        "wet24": 0.06,
        "low_temp": 31,
@@ -9070,16 +9312,16 @@
        "color": "red",
        "parts": {
         "precip": "yellow",
-        "ice": "yellow",
+        "ice": "red",
         "wind": "green",
         "gusts": "green",
         "low_precip": "yellow",
-        "low_ice": "yellow",
+        "low_ice": "red",
         "low_wind": "green",
         "low_gusts": "green"
        },
        "why": [
-        "soon after: snow that could stick"
+        "ice likely, no thaw since the storm"
        ],
        "temp": 22,
        "chill": 14,
@@ -9089,6 +9331,7 @@
        "precip": 22,
        "liquid": 0.0,
        "weather": "slight chance of snow",
+       "frozen": true,
        "wet12": 0.002,
        "wet24": 0.05,
        "low_temp": 32,
@@ -9119,6 +9362,7 @@
        "precip": 55,
        "liquid": 0.0167,
        "weather": "snow likely",
+       "frozen": false,
        "wet12": 0.017,
        "wet24": 0.057,
        "low_temp": 32,
@@ -9149,6 +9393,7 @@
        "precip": 55,
        "liquid": 0.0167,
        "weather": "snow likely",
+       "frozen": false,
        "wet12": 0.033,
        "wet24": 0.069,
        "low_temp": 32,
@@ -9180,6 +9425,7 @@
        "precip": 55,
        "liquid": 0.0167,
        "weather": "snow likely",
+       "frozen": true,
        "wet12": 0.05,
        "wet24": 0.08,
        "low_temp": 31,
@@ -9211,6 +9457,7 @@
        "precip": 55,
        "liquid": 0.0167,
        "weather": "snow likely",
+       "frozen": true,
        "wet12": 0.067,
        "wet24": 0.092,
        "low_temp": 31,
@@ -9242,6 +9489,7 @@
        "precip": 55,
        "liquid": 0.0167,
        "weather": "snow likely",
+       "frozen": true,
        "wet12": 0.083,
        "wet24": 0.104,
        "low_temp": 31,
@@ -9273,6 +9521,7 @@
        "precip": 55,
        "liquid": 0.0167,
        "weather": "snow likely",
+       "frozen": true,
        "wet12": 0.1,
        "wet24": 0.115,
        "low_temp": 31,
@@ -9304,6 +9553,7 @@
        "precip": 75,
        "liquid": 0.0883,
        "weather": "snow",
+       "frozen": true,
        "wet12": 0.189,
        "wet24": 0.199,
        "low_temp": 32,
@@ -9335,6 +9585,7 @@
        "precip": 75,
        "liquid": 0.0883,
        "weather": "snow",
+       "frozen": true,
        "wet12": 0.277,
        "wet24": 0.285,
        "low_temp": 33,
@@ -9366,6 +9617,7 @@
        "precip": 75,
        "liquid": 0.0883,
        "weather": "snow",
+       "frozen": true,
        "wet12": 0.365,
        "wet24": 0.372,
        "low_temp": 35,
@@ -9397,6 +9649,7 @@
        "precip": 75,
        "liquid": 0.0883,
        "weather": "snow",
+       "frozen": true,
        "wet12": 0.453,
        "wet24": 0.459,
        "low_temp": 36,
@@ -9428,6 +9681,7 @@
        "precip": 75,
        "liquid": 0.0883,
        "weather": "snow",
+       "frozen": true,
        "wet12": 0.542,
        "wet24": 0.545,
        "low_temp": 35,
@@ -9459,6 +9713,7 @@
        "precip": 75,
        "liquid": 0.0883,
        "weather": "snow",
+       "frozen": true,
        "wet12": 0.63,
        "wet24": 0.632,
        "low_temp": 34,
@@ -9490,6 +9745,7 @@
        "precip": 99,
        "liquid": 0.1017,
        "weather": "snow",
+       "frozen": true,
        "wet12": 0.732,
        "wet24": 0.732,
        "low_temp": 33,
@@ -9521,6 +9777,7 @@
        "precip": 99,
        "liquid": 0.1017,
        "weather": "snow",
+       "frozen": true,
        "wet12": 0.817,
        "wet24": 0.833,
        "low_temp": 33,
@@ -9552,6 +9809,7 @@
        "precip": 99,
        "liquid": 0.1017,
        "weather": "snow",
+       "frozen": true,
        "wet12": 0.902,
        "wet24": 0.935,
        "low_temp": 33,
@@ -9584,6 +9842,7 @@
        "precip": 99,
        "liquid": 0.1017,
        "weather": "snow",
+       "frozen": true,
        "wet12": 0.987,
        "wet24": 1.037,
        "low_temp": 34,
@@ -9616,6 +9875,7 @@
        "precip": 99,
        "liquid": 0.1017,
        "weather": "snow",
+       "frozen": true,
        "wet12": 1.072,
        "wet24": 1.139,
        "low_temp": 35,
@@ -9648,6 +9908,7 @@
        "precip": 99,
        "liquid": 0.1017,
        "weather": "snow",
+       "frozen": true,
        "wet12": 1.157,
        "wet24": 1.24,
        "low_temp": 36,
@@ -9680,6 +9941,7 @@
        "precip": 99,
        "liquid": 0.1117,
        "weather": "snow",
+       "frozen": true,
        "wet12": 1.252,
        "wet24": 1.352,
        "low_temp": 37,
@@ -9712,6 +9974,7 @@
        "precip": 99,
        "liquid": 0.1117,
        "weather": "snow",
+       "frozen": true,
        "wet12": 1.275,
        "wet24": 1.464,
        "low_temp": 37,
@@ -9753,6 +10016,7 @@
        "precip": 99,
        "liquid": 0.1117,
        "weather": "snow",
+       "frozen": true,
        "wet12": 1.298,
        "wet24": 1.575,
        "low_temp": 36,
@@ -9785,6 +10049,7 @@
        "precip": 99,
        "liquid": 0.1117,
        "weather": "snow",
+       "frozen": true,
        "wet12": 1.322,
        "wet24": 1.687,
        "low_temp": 35,
@@ -9817,6 +10082,7 @@
        "precip": 99,
        "liquid": 0.1117,
        "weather": "snow",
+       "frozen": true,
        "wet12": 1.345,
        "wet24": 1.799,
        "low_temp": 35,
@@ -9849,6 +10115,7 @@
        "precip": 99,
        "liquid": 0.1117,
        "weather": "snow",
+       "frozen": true,
        "wet12": 1.369,
        "wet24": 1.91,
        "low_temp": 34,
@@ -9881,6 +10148,7 @@
        "precip": 83,
        "liquid": 0.075,
        "weather": "snow",
+       "frozen": true,
        "wet12": 1.355,
        "wet24": 1.985,
        "low_temp": 34,
@@ -9913,6 +10181,7 @@
        "precip": 83,
        "liquid": 0.075,
        "weather": "snow",
+       "frozen": true,
        "wet12": 1.329,
        "wet24": 2.044,
        "low_temp": 34,
@@ -9945,6 +10214,7 @@
        "precip": 83,
        "liquid": 0.075,
        "weather": "snow",
+       "frozen": true,
        "wet12": 1.302,
        "wet24": 2.102,
        "low_temp": 33,
@@ -9976,6 +10246,7 @@
        "precip": 83,
        "liquid": 0.075,
        "weather": "snow",
+       "frozen": true,
        "wet12": 1.275,
        "wet24": 2.16,
        "low_temp": 33,
@@ -10007,6 +10278,7 @@
        "precip": 83,
        "liquid": 0.075,
        "weather": "snow",
+       "frozen": true,
        "wet12": 1.249,
        "wet24": 2.219,
        "low_temp": 32,
@@ -10038,6 +10310,7 @@
        "precip": 83,
        "liquid": 0.075,
        "weather": "snow",
+       "frozen": true,
        "wet12": 1.222,
        "wet24": 2.277,
        "low_temp": 31,
@@ -10069,6 +10342,7 @@
        "precip": 71,
        "liquid": 0.0267,
        "weather": "snow likely",
+       "frozen": true,
        "wet12": 1.147,
        "wet24": 2.287,
        "low_temp": 31,
@@ -10100,6 +10374,7 @@
        "precip": 71,
        "liquid": 0.0267,
        "weather": "snow likely",
+       "frozen": true,
        "wet12": 1.062,
        "wet24": 2.225,
        "low_temp": 32,
@@ -10131,6 +10406,7 @@
        "precip": 71,
        "liquid": 0.0267,
        "weather": "snow likely",
+       "frozen": true,
        "wet12": 0.977,
        "wet24": 2.164,
        "low_temp": 33,
@@ -10162,6 +10438,7 @@
        "precip": 71,
        "liquid": 0.0267,
        "weather": "snow likely",
+       "frozen": true,
        "wet12": 0.892,
        "wet24": 2.102,
        "low_temp": 34,
@@ -10193,6 +10470,7 @@
        "precip": 71,
        "liquid": 0.0267,
        "weather": "snow likely",
+       "frozen": true,
        "wet12": 0.807,
        "wet24": 2.04,
        "low_temp": 34,
@@ -10224,6 +10502,7 @@
        "precip": 71,
        "liquid": 0.0267,
        "weather": "snow likely",
+       "frozen": true,
        "wet12": 0.722,
        "wet24": 1.979,
        "low_temp": 33,
@@ -10255,6 +10534,7 @@
        "precip": 61,
        "liquid": 0.0083,
        "weather": "snow likely",
+       "frozen": true,
        "wet12": 0.618,
        "wet24": 1.899,
        "low_temp": 32,
@@ -10286,6 +10566,7 @@
        "precip": 61,
        "liquid": 0.0083,
        "weather": "snow likely",
+       "frozen": true,
        "wet12": 0.552,
        "wet24": 1.805,
        "low_temp": 32,
@@ -10317,6 +10598,7 @@
        "precip": 61,
        "liquid": 0.0083,
        "weather": "snow likely",
+       "frozen": true,
        "wet12": 0.485,
        "wet24": 1.712,
        "low_temp": 33,
@@ -10348,6 +10630,7 @@
        "precip": 61,
        "liquid": 0.0083,
        "weather": "snow likely",
+       "frozen": true,
        "wet12": 0.418,
        "wet24": 1.619,
        "low_temp": 33,
@@ -10379,6 +10662,7 @@
        "precip": 61,
        "liquid": 0.0083,
        "weather": "snow likely",
+       "frozen": true,
        "wet12": 0.352,
        "wet24": 1.525,
        "low_temp": 33,
@@ -10410,6 +10694,7 @@
        "precip": 61,
        "liquid": 0.0083,
        "weather": "snow likely",
+       "frozen": true,
        "wet12": 0.285,
        "wet24": 1.432,
        "low_temp": 34,
@@ -10440,6 +10725,7 @@
        "precip": 46,
        "liquid": 0.0033,
        "weather": "chance of snow",
+       "frozen": true,
        "wet12": 0.213,
        "wet24": 1.333,
        "low_temp": 34,
@@ -10470,6 +10756,7 @@
        "precip": 46,
        "liquid": 0.0033,
        "weather": "chance of snow",
+       "frozen": true,
        "wet12": 0.19,
        "wet24": 1.225,
        "low_temp": 34,
@@ -10509,6 +10796,7 @@
        "precip": 46,
        "liquid": 0.0033,
        "weather": "chance of snow",
+       "frozen": true,
        "wet12": 0.167,
        "wet24": 1.117,
        "low_temp": 33,
@@ -10539,6 +10827,7 @@
        "precip": 46,
        "liquid": 0.0033,
        "weather": "chance of snow",
+       "frozen": true,
        "wet12": 0.143,
        "wet24": 1.008,
        "low_temp": 33,
@@ -10569,6 +10858,7 @@
        "precip": 46,
        "liquid": 0.0033,
        "weather": "chance of snow",
+       "frozen": true,
        "wet12": 0.12,
        "wet24": 0.9,
        "low_temp": 33,
@@ -10599,6 +10889,7 @@
        "precip": 46,
        "liquid": 0.0033,
        "weather": "chance of snow",
+       "frozen": true,
        "wet12": 0.096,
        "wet24": 0.791,
        "low_temp": 33,
@@ -10629,6 +10920,7 @@
        "precip": 36,
        "liquid": 0.0033,
        "weather": "chance of snow",
+       "frozen": true,
        "wet12": 0.073,
        "wet24": 0.683,
        "low_temp": 33,
@@ -10659,6 +10951,7 @@
        "precip": 36,
        "liquid": 0.0033,
        "weather": "chance of snow",
+       "frozen": true,
        "wet12": 0.068,
        "wet24": 0.611,
        "low_temp": 33,
@@ -10689,8 +10982,40 @@
        "precip": 36,
        "liquid": 0.0033,
        "weather": "chance of snow",
+       "frozen": true,
        "wet12": 0.063,
        "wet24": 0.54,
+       "low_temp": 32,
+       "low_precip": 45,
+       "low_liquid": 0.0067
+      },
+      {
+       "hour": 7,
+       "color": "red",
+       "parts": {
+        "precip": "yellow",
+        "ice": "red",
+        "wind": "green",
+        "gusts": "green",
+        "low_precip": "yellow",
+        "low_ice": "red",
+        "low_wind": "green",
+        "low_gusts": "green"
+       },
+       "why": [
+        "ice likely from recent snow or rain"
+       ],
+       "temp": 22,
+       "chill": 15,
+       "wind": 6,
+       "gust": null,
+       "clouds": 62,
+       "precip": 36,
+       "liquid": 0.0033,
+       "weather": "chance of snow",
+       "frozen": true,
+       "wet12": 0.058,
+       "wet24": 0.468,
        "low_temp": 32,
        "low_precip": 45,
        "low_liquid": 0.0067
@@ -10714,26 +11039,6 @@
      "label": "Tuesday, December 29",
      "hours": [
       {
-       "hour": 7,
-       "color": "green",
-       "parts": {
-        "snow": "green",
-        "rain": "green",
-        "wind": "green",
-        "gusts": "green"
-       },
-       "why": [],
-       "temp": 51,
-       "chill": null,
-       "wind": 9,
-       "gust": null,
-       "clouds": 87,
-       "precip": 29,
-       "liquid": 0.0133,
-       "weather": "chance of rain",
-       "wet": null
-      },
-      {
        "hour": 8,
        "color": "green",
        "parts": {
@@ -10751,7 +11056,8 @@
        "precip": 43,
        "liquid": 0.0133,
        "weather": "chance of rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 9,
@@ -10771,7 +11077,8 @@
        "precip": 67,
        "liquid": 0.0133,
        "weather": "rain likely",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 10,
@@ -10793,7 +11100,8 @@
        "precip": 75,
        "liquid": 0.0633,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 11,
@@ -10815,7 +11123,8 @@
        "precip": 78,
        "liquid": 0.0633,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 12,
@@ -10837,7 +11146,8 @@
        "precip": 89,
        "liquid": 0.0633,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 13,
@@ -10860,7 +11170,8 @@
        "precip": 92,
        "liquid": 0.0633,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 14,
@@ -10883,7 +11194,8 @@
        "precip": 99,
        "liquid": 0.0633,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 15,
@@ -10906,7 +11218,8 @@
        "precip": 100,
        "liquid": 0.0633,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 16,
@@ -10929,7 +11242,8 @@
        "precip": 99,
        "liquid": 0.205,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 17,
@@ -10952,7 +11266,8 @@
        "precip": 100,
        "liquid": 0.205,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 18,
@@ -10975,7 +11290,8 @@
        "precip": 100,
        "liquid": 0.205,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 19,
@@ -10998,7 +11314,8 @@
        "precip": 100,
        "liquid": 0.205,
        "weather": "slight chance of thunderstorms; rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 20,
@@ -11021,7 +11338,8 @@
        "precip": 100,
        "liquid": 0.205,
        "weather": "slight chance of thunderstorms; rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 21,
@@ -11044,7 +11362,8 @@
        "precip": 100,
        "liquid": 0.205,
        "weather": "slight chance of thunderstorms; rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 22,
@@ -11067,7 +11386,8 @@
        "precip": 93,
        "liquid": 0.0783,
        "weather": "slight chance of thunderstorms; rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 23,
@@ -11090,7 +11410,8 @@
        "precip": 66,
        "liquid": 0.0783,
        "weather": "slight chance of thunderstorms; rain likely",
-       "wet": null
+       "wet": null,
+       "frozen": false
       }
      ],
      "color": "red",
@@ -11122,7 +11443,8 @@
        "precip": 68,
        "liquid": 0.0783,
        "weather": "slight chance of thunderstorms; rain likely",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 1,
@@ -11144,7 +11466,8 @@
        "precip": 68,
        "liquid": 0.0783,
        "weather": "rain likely",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 2,
@@ -11166,7 +11489,8 @@
        "precip": 51,
        "liquid": 0.0783,
        "weather": "chance of rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 3,
@@ -11188,7 +11512,8 @@
        "precip": 57,
        "liquid": 0.0783,
        "weather": "rain likely",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 4,
@@ -11208,7 +11533,8 @@
        "precip": 44,
        "liquid": 0.0367,
        "weather": "chance of rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 5,
@@ -11228,7 +11554,8 @@
        "precip": 38,
        "liquid": 0.0367,
        "weather": "chance of rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 6,
@@ -11248,7 +11575,8 @@
        "precip": 39,
        "liquid": 0.0367,
        "weather": "chance of rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 7,
@@ -11268,7 +11596,8 @@
        "precip": 82,
        "liquid": 0.0367,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 8,
@@ -11288,7 +11617,8 @@
        "precip": 97,
        "liquid": 0.0367,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 9,
@@ -11308,7 +11638,8 @@
        "precip": 56,
        "liquid": 0.0367,
        "weather": "rain likely",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 10,
@@ -11328,7 +11659,8 @@
        "precip": 95,
        "liquid": 0.0267,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 11,
@@ -11348,7 +11680,8 @@
        "precip": 56,
        "liquid": 0.0267,
        "weather": "rain likely",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 12,
@@ -11368,7 +11701,8 @@
        "precip": 43,
        "liquid": 0.0267,
        "weather": "chance of rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 13,
@@ -11388,7 +11722,8 @@
        "precip": 22,
        "liquid": 0.0267,
        "weather": "slight chance of rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 14,
@@ -11408,7 +11743,8 @@
        "precip": 31,
        "liquid": 0.0267,
        "weather": "chance of rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 15,
@@ -11428,7 +11764,8 @@
        "precip": 37,
        "liquid": 0.0267,
        "weather": "chance of rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 16,
@@ -11448,7 +11785,8 @@
        "precip": 87,
        "liquid": 0.02,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 17,
@@ -11468,7 +11806,8 @@
        "precip": 87,
        "liquid": 0.02,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 18,
@@ -11488,7 +11827,8 @@
        "precip": 87,
        "liquid": 0.02,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 19,
@@ -11508,7 +11848,8 @@
        "precip": 87,
        "liquid": 0.02,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 20,
@@ -11528,7 +11869,8 @@
        "precip": 87,
        "liquid": 0.02,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 21,
@@ -11548,7 +11890,8 @@
        "precip": 87,
        "liquid": 0.02,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 22,
@@ -11568,7 +11911,8 @@
        "precip": 98,
        "liquid": 0.0283,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 23,
@@ -11588,7 +11932,8 @@
        "precip": 98,
        "liquid": 0.0283,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       }
      ],
      "color": "green",
@@ -11617,7 +11962,8 @@
        "precip": 98,
        "liquid": 0.0283,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 1,
@@ -11637,7 +11983,8 @@
        "precip": 98,
        "liquid": 0.0283,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 2,
@@ -11657,7 +12004,8 @@
        "precip": 98,
        "liquid": 0.0283,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 3,
@@ -11677,7 +12025,8 @@
        "precip": 98,
        "liquid": 0.0283,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 4,
@@ -11697,7 +12046,8 @@
        "precip": 96,
        "liquid": 0.035,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 5,
@@ -11717,7 +12067,8 @@
        "precip": 96,
        "liquid": 0.035,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 6,
@@ -11737,7 +12088,8 @@
        "precip": 96,
        "liquid": 0.035,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 7,
@@ -11757,7 +12109,8 @@
        "precip": 96,
        "liquid": 0.035,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 8,
@@ -11777,7 +12130,8 @@
        "precip": 96,
        "liquid": 0.035,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 9,
@@ -11797,7 +12151,8 @@
        "precip": 96,
        "liquid": 0.035,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 10,
@@ -11817,7 +12172,8 @@
        "precip": 74,
        "liquid": 0.0217,
        "weather": "rain likely",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 11,
@@ -11837,7 +12193,8 @@
        "precip": 74,
        "liquid": 0.0217,
        "weather": "rain likely",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 12,
@@ -11857,7 +12214,8 @@
        "precip": 74,
        "liquid": 0.0217,
        "weather": "rain likely",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 13,
@@ -11877,7 +12235,8 @@
        "precip": 74,
        "liquid": 0.0217,
        "weather": "rain likely",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 14,
@@ -11897,7 +12256,8 @@
        "precip": 74,
        "liquid": 0.0217,
        "weather": "rain likely",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 15,
@@ -11917,7 +12277,8 @@
        "precip": 74,
        "liquid": 0.0217,
        "weather": "rain likely",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 16,
@@ -11937,7 +12298,8 @@
        "precip": 80,
        "liquid": 0.025,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 17,
@@ -11957,7 +12319,8 @@
        "precip": 80,
        "liquid": 0.025,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 18,
@@ -11977,7 +12340,8 @@
        "precip": 80,
        "liquid": 0.025,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 19,
@@ -11997,7 +12361,8 @@
        "precip": 80,
        "liquid": 0.025,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 20,
@@ -12017,7 +12382,8 @@
        "precip": 80,
        "liquid": 0.025,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 21,
@@ -12037,7 +12403,8 @@
        "precip": 80,
        "liquid": 0.025,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 22,
@@ -12057,7 +12424,8 @@
        "precip": 92,
        "liquid": 0.03,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 23,
@@ -12077,7 +12445,8 @@
        "precip": 92,
        "liquid": 0.03,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       }
      ],
      "color": "green",
@@ -12106,7 +12475,8 @@
        "precip": 92,
        "liquid": 0.03,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 1,
@@ -12126,7 +12496,8 @@
        "precip": 92,
        "liquid": 0.03,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 2,
@@ -12146,7 +12517,8 @@
        "precip": 92,
        "liquid": 0.03,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 3,
@@ -12166,7 +12538,8 @@
        "precip": 92,
        "liquid": 0.03,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 4,
@@ -12188,7 +12561,8 @@
        "precip": 93,
        "liquid": 0.05,
        "weather": "slight chance of thunderstorms; rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 5,
@@ -12210,7 +12584,8 @@
        "precip": 93,
        "liquid": 0.05,
        "weather": "slight chance of thunderstorms; rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 6,
@@ -12232,7 +12607,8 @@
        "precip": 93,
        "liquid": 0.05,
        "weather": "slight chance of thunderstorms; rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 7,
@@ -12254,7 +12630,8 @@
        "precip": 93,
        "liquid": 0.05,
        "weather": "slight chance of thunderstorms; rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 8,
@@ -12276,7 +12653,8 @@
        "precip": 93,
        "liquid": 0.05,
        "weather": "slight chance of thunderstorms; rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 9,
@@ -12298,7 +12676,8 @@
        "precip": 93,
        "liquid": 0.05,
        "weather": "slight chance of thunderstorms; rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 10,
@@ -12318,7 +12697,8 @@
        "precip": 85,
        "liquid": 0.0333,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 11,
@@ -12338,7 +12718,8 @@
        "precip": 85,
        "liquid": 0.0333,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 12,
@@ -12358,7 +12739,8 @@
        "precip": 85,
        "liquid": 0.0333,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 13,
@@ -12378,7 +12760,8 @@
        "precip": 85,
        "liquid": 0.0333,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 14,
@@ -12398,7 +12781,8 @@
        "precip": 85,
        "liquid": 0.0333,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 15,
@@ -12418,7 +12802,8 @@
        "precip": 85,
        "liquid": 0.0333,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 16,
@@ -12438,7 +12823,8 @@
        "precip": 61,
        "liquid": 0.01,
        "weather": "rain likely",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 17,
@@ -12458,7 +12844,8 @@
        "precip": 61,
        "liquid": 0.01,
        "weather": "rain likely",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 18,
@@ -12478,7 +12865,8 @@
        "precip": 61,
        "liquid": 0.01,
        "weather": "rain likely",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 19,
@@ -12498,7 +12886,8 @@
        "precip": 61,
        "liquid": 0.01,
        "weather": "rain likely",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 20,
@@ -12518,7 +12907,8 @@
        "precip": 61,
        "liquid": 0.01,
        "weather": "rain likely",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 21,
@@ -12538,7 +12928,8 @@
        "precip": 61,
        "liquid": 0.01,
        "weather": "rain likely",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 22,
@@ -12558,7 +12949,8 @@
        "precip": 33,
        "liquid": 0.0033,
        "weather": "chance of rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 23,
@@ -12578,7 +12970,8 @@
        "precip": 33,
        "liquid": 0.0033,
        "weather": "chance of rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       }
      ],
      "color": "green",
@@ -12607,7 +13000,8 @@
        "precip": 33,
        "liquid": 0.0033,
        "weather": "chance of rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 1,
@@ -12627,7 +13021,8 @@
        "precip": 33,
        "liquid": 0.0033,
        "weather": "chance of rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 2,
@@ -12647,7 +13042,8 @@
        "precip": 33,
        "liquid": 0.0033,
        "weather": "chance of rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 3,
@@ -12667,7 +13063,8 @@
        "precip": 33,
        "liquid": 0.0033,
        "weather": "chance of rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 4,
@@ -12687,7 +13084,8 @@
        "precip": 14,
        "liquid": 0.0,
        "weather": "",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 5,
@@ -12707,7 +13105,8 @@
        "precip": 14,
        "liquid": 0.0,
        "weather": "",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 6,
@@ -12727,7 +13126,8 @@
        "precip": 14,
        "liquid": 0.0,
        "weather": "",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 7,
@@ -12747,7 +13147,8 @@
        "precip": 14,
        "liquid": 0.0,
        "weather": "",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 8,
@@ -12767,7 +13168,8 @@
        "precip": 14,
        "liquid": 0.0,
        "weather": "",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 9,
@@ -12787,7 +13189,8 @@
        "precip": 14,
        "liquid": 0.0,
        "weather": "",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 10,
@@ -12807,7 +13210,8 @@
        "precip": 9,
        "liquid": 0.0,
        "weather": "",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 11,
@@ -12827,7 +13231,8 @@
        "precip": 9,
        "liquid": 0.0,
        "weather": "",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 12,
@@ -12847,7 +13252,8 @@
        "precip": 9,
        "liquid": 0.0,
        "weather": "",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 13,
@@ -12867,7 +13273,8 @@
        "precip": 9,
        "liquid": 0.0,
        "weather": "",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 14,
@@ -12887,7 +13294,8 @@
        "precip": 9,
        "liquid": 0.0,
        "weather": "",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 15,
@@ -12907,7 +13315,8 @@
        "precip": 9,
        "liquid": 0.0,
        "weather": "",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 16,
@@ -12927,7 +13336,8 @@
        "precip": 9,
        "liquid": 0.0,
        "weather": "",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 17,
@@ -12947,7 +13357,8 @@
        "precip": 9,
        "liquid": 0.0,
        "weather": "",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 18,
@@ -12967,7 +13378,8 @@
        "precip": 9,
        "liquid": 0.0,
        "weather": "",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 19,
@@ -12987,7 +13399,8 @@
        "precip": 9,
        "liquid": 0.0,
        "weather": "",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 20,
@@ -13007,7 +13420,8 @@
        "precip": 9,
        "liquid": 0.0,
        "weather": "",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 21,
@@ -13027,7 +13441,8 @@
        "precip": 9,
        "liquid": 0.0,
        "weather": "",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 22,
@@ -13047,7 +13462,8 @@
        "precip": 40,
        "liquid": 0.0117,
        "weather": "chance of rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 23,
@@ -13067,7 +13483,8 @@
        "precip": 40,
        "liquid": 0.0117,
        "weather": "chance of rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       }
      ],
      "color": "green",
@@ -13096,7 +13513,8 @@
        "precip": 40,
        "liquid": 0.0117,
        "weather": "chance of rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 1,
@@ -13116,7 +13534,8 @@
        "precip": 40,
        "liquid": 0.0117,
        "weather": "chance of rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 2,
@@ -13136,7 +13555,8 @@
        "precip": 40,
        "liquid": 0.0117,
        "weather": "chance of rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 3,
@@ -13156,7 +13576,8 @@
        "precip": 40,
        "liquid": 0.0117,
        "weather": "chance of rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 4,
@@ -13178,7 +13599,8 @@
        "precip": 71,
        "liquid": 0.0567,
        "weather": "rain likely",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 5,
@@ -13200,7 +13622,8 @@
        "precip": 71,
        "liquid": 0.0567,
        "weather": "rain likely",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 6,
@@ -13222,7 +13645,8 @@
        "precip": 71,
        "liquid": 0.0567,
        "weather": "rain likely",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 7,
@@ -13244,7 +13668,8 @@
        "precip": 71,
        "liquid": 0.0567,
        "weather": "rain likely",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 8,
@@ -13266,7 +13691,8 @@
        "precip": 71,
        "liquid": 0.0567,
        "weather": "rain likely",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 9,
@@ -13288,7 +13714,8 @@
        "precip": 71,
        "liquid": 0.0567,
        "weather": "rain likely",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 10,
@@ -13310,7 +13737,8 @@
        "precip": 89,
        "liquid": 0.1133,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 11,
@@ -13332,7 +13760,8 @@
        "precip": 89,
        "liquid": 0.1133,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 12,
@@ -13354,7 +13783,8 @@
        "precip": 89,
        "liquid": 0.1133,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 13,
@@ -13376,7 +13806,8 @@
        "precip": 89,
        "liquid": 0.1133,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 14,
@@ -13398,7 +13829,8 @@
        "precip": 89,
        "liquid": 0.1133,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 15,
@@ -13420,7 +13852,8 @@
        "precip": 89,
        "liquid": 0.1133,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 16,
@@ -13442,7 +13875,8 @@
        "precip": 97,
        "liquid": 0.06,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 17,
@@ -13464,7 +13898,8 @@
        "precip": 97,
        "liquid": 0.06,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 18,
@@ -13486,7 +13921,8 @@
        "precip": 97,
        "liquid": 0.06,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 19,
@@ -13508,7 +13944,8 @@
        "precip": 97,
        "liquid": 0.06,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 20,
@@ -13530,7 +13967,8 @@
        "precip": 97,
        "liquid": 0.06,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 21,
@@ -13552,7 +13990,8 @@
        "precip": 97,
        "liquid": 0.06,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 22,
@@ -13572,7 +14011,8 @@
        "precip": 82,
        "liquid": 0.04,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 23,
@@ -13592,7 +14032,8 @@
        "precip": 82,
        "liquid": 0.04,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       }
      ],
      "color": "yellow",
@@ -13621,7 +14062,8 @@
        "precip": 82,
        "liquid": 0.04,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 1,
@@ -13641,7 +14083,8 @@
        "precip": 82,
        "liquid": 0.04,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 2,
@@ -13661,7 +14104,8 @@
        "precip": 82,
        "liquid": 0.04,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 3,
@@ -13681,7 +14125,8 @@
        "precip": 82,
        "liquid": 0.04,
        "weather": "rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 4,
@@ -13701,7 +14146,8 @@
        "precip": 68,
        "liquid": 0.0133,
        "weather": "rain likely",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 5,
@@ -13721,7 +14167,8 @@
        "precip": 68,
        "liquid": 0.0133,
        "weather": "rain likely",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 6,
@@ -13741,7 +14188,8 @@
        "precip": 68,
        "liquid": 0.0133,
        "weather": "rain likely",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 7,
@@ -13761,7 +14209,8 @@
        "precip": 68,
        "liquid": 0.0133,
        "weather": "rain likely",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 8,
@@ -13781,7 +14230,8 @@
        "precip": 68,
        "liquid": 0.0133,
        "weather": "rain likely",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 9,
@@ -13801,7 +14251,8 @@
        "precip": 68,
        "liquid": 0.0133,
        "weather": "rain likely",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 10,
@@ -13821,7 +14272,8 @@
        "precip": 50,
        "liquid": 0.0033,
        "weather": "chance of rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 11,
@@ -13841,7 +14293,8 @@
        "precip": 50,
        "liquid": 0.0033,
        "weather": "chance of rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 12,
@@ -13861,7 +14314,8 @@
        "precip": 50,
        "liquid": 0.0033,
        "weather": "chance of rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 13,
@@ -13881,7 +14335,8 @@
        "precip": 50,
        "liquid": 0.0033,
        "weather": "chance of rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 14,
@@ -13901,7 +14356,8 @@
        "precip": 50,
        "liquid": 0.0033,
        "weather": "chance of rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 15,
@@ -13921,7 +14377,8 @@
        "precip": 50,
        "liquid": 0.0033,
        "weather": "chance of rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 16,
@@ -13941,7 +14398,8 @@
        "precip": 34,
        "liquid": 0.0,
        "weather": "chance of rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 17,
@@ -13961,7 +14419,8 @@
        "precip": 34,
        "liquid": 0.0,
        "weather": "chance of rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 18,
@@ -13981,7 +14440,8 @@
        "precip": 34,
        "liquid": 0.0,
        "weather": "chance of rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 19,
@@ -14001,7 +14461,8 @@
        "precip": 34,
        "liquid": 0.0,
        "weather": "chance of rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 20,
@@ -14021,7 +14482,8 @@
        "precip": 34,
        "liquid": 0.0,
        "weather": "chance of rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 21,
@@ -14041,7 +14503,8 @@
        "precip": 34,
        "liquid": 0.0,
        "weather": "chance of rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 22,
@@ -14061,7 +14524,8 @@
        "precip": 34,
        "liquid": 0.0,
        "weather": "chance of rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 23,
@@ -14081,7 +14545,8 @@
        "precip": 34,
        "liquid": 0.0,
        "weather": "chance of rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       }
      ],
      "color": "green",
@@ -14110,7 +14575,8 @@
        "precip": 34,
        "liquid": 0.0,
        "weather": "chance of rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 1,
@@ -14130,7 +14596,8 @@
        "precip": 34,
        "liquid": 0.0,
        "weather": "chance of rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 2,
@@ -14150,7 +14617,8 @@
        "precip": 34,
        "liquid": 0.0,
        "weather": "chance of rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 3,
@@ -14170,7 +14638,8 @@
        "precip": 34,
        "liquid": 0.0,
        "weather": "chance of rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 4,
@@ -14190,7 +14659,8 @@
        "precip": 34,
        "liquid": 0.0,
        "weather": "chance of rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 5,
@@ -14210,7 +14680,8 @@
        "precip": 34,
        "liquid": 0.0,
        "weather": "chance of rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
       },
       {
        "hour": 6,
@@ -14230,7 +14701,29 @@
        "precip": 34,
        "liquid": 0.0,
        "weather": "chance of rain",
-       "wet": null
+       "wet": null,
+       "frozen": false
+      },
+      {
+       "hour": 7,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 50,
+       "chill": 48,
+       "wind": 6,
+       "gust": null,
+       "clouds": 67,
+       "precip": 34,
+       "liquid": 0.0,
+       "weather": "chance of rain",
+       "wet": null,
+       "frozen": false
       }
      ],
      "color": "green",
