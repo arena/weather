@@ -109,6 +109,74 @@
    16
   ]
  },
+ "donner": {
+  "kind": "pass",
+  "about": "Is it fine to drive I-80 over Donner Pass? Green is dry. Yellow is wet but moving, with no chains. Red is any fair chance of chain controls, ice or a weather jam. Clouds and dark do not matter.",
+  "place": "SUMMIT",
+  "points": {
+   "SUMMIT": "Summit",
+   "BLUE": "Blue Canyon"
+  },
+  "title": "Driving over Donner Pass",
+  "hours": [
+   6,
+   22
+  ],
+  "hourly_days": 2,
+  "look_ahead_hours": 2,
+  "dry": {
+   "chance_max": 14,
+   "wet_inches": 0.01,
+   "past_hours": 12,
+   "cold_temp": 36,
+   "cold_past_hours": 24
+  },
+  "snow": {
+   "max_temp": 34,
+   "red_inches_per_hour": 0.01,
+   "red_percent": 50,
+   "heavy_inches_per_hour": 0.1
+  },
+  "ice": {
+   "max_temp": 32,
+   "liquid_inches": 0.05,
+   "past_hours": 12
+  },
+  "heavy_rain_inches_per_hour": 0.15,
+  "limits": {
+   "wind": {
+    "yellow_min": 30,
+    "red_min": 40
+   },
+   "gusts": {
+    "yellow_min": 45,
+    "red_min": 58
+   }
+  },
+  "chain_status": {
+   "red_hours": 6,
+   "yellow_hours": 18
+  },
+  "yellow_alerts": [
+   "Winter Storm Watch",
+   "Blizzard Watch",
+   "High Wind Watch",
+   "Wind Advisory",
+   "Dense Fog Advisory",
+   "Freezing Fog Advisory",
+   "Flood Advisory",
+   "Flood Warning"
+  ],
+  "red_alerts": [
+   "Winter Weather Advisory",
+   "Winter Storm Warning",
+   "Blizzard Warning",
+   "Ice Storm Warning",
+   "Snow Squall Warning",
+   "High Wind Warning",
+   "Flash Flood Warning"
+  ]
+ },
  "sf": {
   "kind": "drive",
   "about": "Is it fine to drive in San Francisco? Same as Reno, but streets there do not ice up, so there is no ice rule.",

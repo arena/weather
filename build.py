@@ -8,7 +8,7 @@ from zoneinfo import ZoneInfo
 import xml.etree.ElementTree as ET
 from resort_note import mountain_note
 TZ=ZoneInfo("America/Los_Angeles")
-PLACES=[("RENO","Reno","39.5269","-119.8133",4600),("LODGE","Mt. Rose lodge area","39.3286","-119.8855",7864),("ROSE","Mt. Rose summit","39.3127","-119.8838",9416),("SUMMIT","Donner Summit on I-80","39.339","-120.348",7239),("DONNER","Near Donner Lake","39.3131","-120.2442",6437),("SF","San Francisco","37.7801","-122.4202",131)]
+PLACES=[("RENO","Reno","39.5269","-119.8133",4600),("LODGE","Mt. Rose lodge area","39.3286","-119.8855",7864),("ROSE","Mt. Rose summit","39.3127","-119.8838",9416),("SUMMIT","Donner Summit on I-80","39.339","-120.348",7239),("BLUE","Blue Canyon on I-80","39.2774","-120.7102",5164),("DONNER","Near Donner Lake","39.3131","-120.2442",6437),("SF","San Francisco","37.7801","-122.4202",131)]
 RESORT="https://skirose.com/snow-report/"; INN="https://donnerlakeinn.com/current-conditions/"
 LIFTS={"Northwest Express","Zephyr Express","Lakeview Express","Wizard","Chuter","Galena","Magic"}
 NG,UN,NL="Not given","Unknown","None listed"
@@ -275,12 +275,12 @@ JS="""{const p=document.getElementById('old'),h=(Date.now()-Date.parse(document.
 for(const d of document.querySelectorAll('details[data-k]'))d.addEventListener('toggle',async()=>{const b=d.querySelector('.scroll');if(!d.open||b.firstChild)return;b.textContent='Loading';try{const[h,...r]=await load();const t=document.createElement('table');const add=(c,g)=>{const e=document.createElement('tr');c.slice(1).forEach((x,i)=>{const y=document.createElement(g);y.textContent=x;if(g=='td'&&!i)y.className='name';e.append(y)});t.append(e)};add(h,'th');r.filter(x=>x[0]==d.dataset.k).forEach(x=>add(x,'td'));b.replaceChildren(t)}catch{b.textContent='The hourly file did not load.'}})}"""
 nav="".join(f'<a href="#{i}">{n}</a>' for i,n in[("gaps","Gaps"),("alerts","Alerts"),("roads","Roads"),("resort","Mt. Rose resort"),("observed","Observed weather")]+[(p[0].lower(),p[1]) for p in PLACES]+[("sources","Sources")])
 page=f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Reno conditions</title>
-<meta name="claude:search" content="A dated sheet of weather, road and ski conditions for Reno, Mt. Rose, Donner Summit, Donner Lake and San Francisco. Plain tables give an ID, value, time and source for each fact, after a list of gaps. A data brief or conditions report that feeds later analysis.">
+<meta name="claude:search" content="A dated sheet of weather, road and ski conditions for Reno, Mt. Rose, Donner Summit, Blue Canyon, Donner Lake and San Francisco. Plain tables give an ID, value, time and source for each fact, after a list of gaps. A data brief or conditions report that feeds later analysis.">
 <meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;800&display=swap"><style>{CSS}</style></head><body data-at="{start.isoformat(timespec='seconds')}"><main>
 <h1>Reno conditions</h1><p><strong>Fetched {span} Pacific.</strong> This sheet records what the sources said and gives no advice. Cite facts by ID. IDs carry the date, so an old citation cannot point to a new fact. All times are Pacific.</p>
 <p id="old" hidden></p><p>Rebuilt each morning. Suggested age limits: roads 1 hour, weather 6 hours, resort report 1 day.</p><nav>{nav}</nav>
 <section id="gaps"><h2>Gaps and conflicts</h2>{table(["Affects","What is missing or in doubt"],gaps)}</section>
-<section id="alerts"><h2>Weather alerts</h2><p>Issued by the National Weather Service (NWS).</p>{table(["ID","Place","Alert","Starts","Ends","Source"],A) if A else "<p>None listed for the five places.</p>"}</section>
+<section id="alerts"><h2>Weather alerts</h2><p>Issued by the National Weather Service (NWS).</p>{table(["ID","Place","Alert","Starts","Ends","Source"],A) if A else "<p>None listed.</p>"}</section>
 <section id="roads"><h2>Roads</h2><p>Reported. Source INN, Caltrans data as of {html.escape(rasof)}. R1, R2 and R3 are Caltrans chain levels. R2 means chains on all vehicles except 4WD or AWD with snow-tread tires on all four wheels, and those must carry chains.</p>{table(["ID","Road","Item","Value"],R)}</section>
 <section id="resort"><h2>Mt. Rose resort</h2><p>Reported by the resort, {html.escape(rupd)}. Source RESORT.</p>{table(["ID","Item","Value"],S)}<h3>Trails</h3><p>Status comes from the icon file named in the page's code.</p>{table(["ID","Area","Level","Status","Count","Trails"],TR)}</section>
 <section id="observed"><h2>Observed weather</h2><p>Station readings on the NWS 7DAY pages.</p>{table(["ID","Station","Temp","Wind chill","Wind","Humidity","Read at","Flag"],O)}</section>

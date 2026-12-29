@@ -78,6 +78,41 @@ class DriveSF(unittest.TestCase):
     def test_alerts(self):
         w=lambda n:[dict(name=n,start=None,end=None)]
         self.color("red",w("High Wind Warning")); self.color("yellow",w("Wind Advisory")); self.color("green",w("Coastal Flood Advisory")); self.color("green",w("Flood Watch"))
+class DrivePass(unittest.TestCase):
+    Q=json.loads((pathlib.Path(J.__file__).parent/"rules.json").read_text())["donner"]; CLEAR={"ROAD-I80-STATUS":"Open","ROAD-I80-EB-CHAINS":"None","ROAD-I80-WB-CHAINS":"None"}
+    def h(self,**k): return {**dict(temp=45,wind=5,gust=None,precip=0,liquid=0.0,wet12=0.0,wet24=0.0,weather="",clouds=0,time=T),**k}
+    def color(self,want,alerts=(),**k): r=J.score_pass(self.h(**k),list(alerts),self.Q); self.assertEqual(r[0],want,(k,r)); self.assertTrue(want=="green" or r[2])
+    def test_dry_is_green(self): self.color("green"); self.color("green",clouds=100); self.color("green",temp=10); self.color("green",precip=14); self.color("yellow",precip=15,weather="slight chance of rain"); self.color("yellow",liquid=.002)
+    def test_rain(self): self.color("yellow",temp=45,precip=95,liquid=.05,wet12=.4,weather="rain"); self.color("yellow",precip=95,liquid=.14,weather="rain"); self.color("red",precip=95,liquid=.15,weather="rain")
+    def test_only_flurries_are_yellow(self):
+        self.color("yellow",temp=25,precip=49,liquid=.009,weather="chance of snow"); self.color("red",temp=25,precip=49,liquid=.01,weather="chance of snow"); self.color("red",temp=25,precip=50,liquid=.001,weather="snow likely"); self.color("red",temp=34,precip=60,liquid=.02,weather="rain; snow"); self.color("yellow",temp=35,precip=60,liquid=.02,weather="rain; snow"); self.color("red",temp=36,precip=60,liquid=.1,weather="snow")
+        self.color("red",temp=30,precip=60,liquid=.02,weather="")
+    def test_ice(self):
+        self.color("red",temp=32,wet12=.05,wet24=.05); self.color("yellow",temp=33,wet12=.05,wet24=.05); self.color("yellow",temp=32,wet12=.04,wet24=.04)
+        self.color("yellow",temp=36,wet24=1.); self.color("green",temp=37,wet24=1.); self.color("yellow",temp=60,wet12=.01,wet24=.01)
+        self.color("red",temp=35,precip=20,weather="chance of freezing rain"); self.color("yellow",temp=30,weather="patchy freezing fog"); self.color("yellow",temp=20,weather="areas of blowing snow")
+    def test_wind(self):
+        self.color("green",wind=29,gust=44); self.color("yellow",wind=30); self.color("yellow",gust=45); self.color("red",wind=40); self.color("red",gust=58); w=dict(precip=80,liquid=.03,weather="rain")
+        self.color("yellow",wind=29,gust=44,**w); self.color("red",wind=30,**w); self.color("red",gust=45,**w)
+    def test_missing(self):
+        for f in("temp","wind","precip","liquid"): self.color("yellow",**{f:None})
+        self.color("yellow",temp=30,wet12=None,wet24=None); self.color("yellow",temp=30,wet24=None); self.assertEqual(J.score_pass(None,[],self.Q)[0],"yellow")
+    def test_alerts(self):
+        w=lambda n:[dict(name=n,start=None,end=None)]
+        for n in("Winter Weather Advisory","Winter Storm Warning","Blizzard Warning","High Wind Warning"): self.color("red",w(n))
+        self.color("yellow",w("Winter Storm Watch")); self.color("green",w("Avalanche Watch"))
+    def test_chain_report(self):
+        c=lambda **k:J.chain_level({**self.CLEAR,**{"ROAD-I80-"+a.replace("_","-"):b for a,b in k.items()}})[0]
+        self.assertEqual(c(),"green"); self.assertEqual(J.chain_level({})[0],"yellow"); self.assertEqual(c(EB_CHAINS="Unknown"),"yellow"); self.assertEqual(c(STATUS="Closed eastbound"),"red"); self.assertEqual(c(EB_CHAINS="Open: No chain controls"),"green"); self.assertEqual(c(EB_CHAINS="Open"),"yellow"); self.assertEqual(c(EB_CHAINS="Held: no chain controls when released"),"red")
+        for v in("R1: Truckee to Alta","R2","Held: Traffic held","Closed"): self.assertEqual(c(WB_CHAINS=v),"red")
+    def at(self,hr,roads=None,bad=None,place="SUMMIT"):
+        from datetime import timedelta
+        t0=datetime(2027,1,2,7); mk=lambda p:{t0+timedelta(hours=i):self.h(time=t0+timedelta(hours=i),**(dict(precip=90,liquid=.05,temp=30,weather="snow") if p==place and i==bad else {})) for i in range(24)}
+        return J.pass_hour(t0+timedelta(hours=hr),{p:mk(p) for p in self.Q["points"]},[],roads or self.CLEAR,t0,self.Q)
+    def test_looks_ahead_and_at_both_places(self):
+        self.assertEqual(self.at(3)[0],"green"); self.assertEqual([self.at(i,bad=8)[0] for i in(5,6,7,8,9)],["green","red","red","red","green"])
+        k,w=self.at(8,bad=8,place="BLUE"); self.assertEqual(k,"red"); self.assertIn("Blue Canyon",w[0]); self.assertEqual(self.at(23)[0],"yellow")
+    def test_chain_report_lasts(self): r={**self.CLEAR,"ROAD-I80-EB-CHAINS":"R1"}; self.assertEqual([self.at(i,r)[0] for i in(0,5,6,17,18)],["red","red","yellow","yellow","green"])
 class Rain(unittest.TestCase):
     def rows(self,h0,v): 
         from datetime import timedelta

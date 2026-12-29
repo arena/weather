@@ -3,7 +3,7 @@
 Two pages, rebuilt each morning and served by GitHub Pages:
 
 - **Facts**, https://sconover.github.io/weather/facts/ : `build.py` fetches, checks and lays out the numbers. No judgment.
-- **Outlook**, https://sconover.github.io/weather/ : `judge.py` colors each hour for three questions, with the limits in `rules.json`: is it fine to drive in Reno (`reno`), is it a good time to ski Mt. Rose (`rose`), and is it fine to drive in San Francisco (`sf`)? It reads only the facts, plus `log/liquid.json`, its own memory of recent rain. Then you review it.
+- **Outlook**, https://sconover.github.io/weather/ : `judge.py` colors each hour for four questions, with the limits in `rules.json`: is it fine to drive in Reno (`reno`), is it a good time to ski Mt. Rose (`rose`), is it fine to drive I-80 over Donner Pass (`donner`), and is it fine to drive in San Francisco (`sf`)? It reads only the facts, plus `log/liquid.json`, its own memory of recent rain. Then you review it.
 
 The scripts make every number and every first color. You are the reviewer and the mechanic. Most days you look, agree and stop.
 
@@ -29,13 +29,15 @@ What the owner wants, driving in Reno: clouds, heat, cold and light rain are all
 
 What the owner wants, driving in San Francisco: the same as Reno, but streets there do not ice up, so there is no ice rule. Surf, beach and coastal flood alerts rarely matter to a driver. Mention one only if it closes streets.
 
-What the owner wants, skiing: bluebird days. Some wind is fine, like a flapping jacket. Snow blown in the face, gray skies and falling snow are not. Cold does not matter. For all three, green means very sure it is good. Red means very sure it is bad.
+What the owner wants, driving over Donner Pass: to be very sure he will not chain up, hit ice or sit in a weather jam. Green is dry road and little wind; clouds and dark are fine. Yellow is wet but moving: light to moderate rain, or flurries that will not stick. Red is any fair chance of chain controls. Color by the hour he reaches the pass. Read every I-80 notice. Lower an hour if a notice shows trouble the rules missed, such as spinouts, a hold or a closure anywhere between Reno and Sacramento. An `ODD` line about chain controls the weather rules did not see is evidence for `proposals`. No clear day has been seen since this rule was written (December 28, 2026), so the page's words for a clear road are a guess. The first time an `ODD` line says the chain status could not be read, compare it with `.cache/raw/inn.html`. If the road is plainly clear, teach `chain_level` those words, with a test. `i80_now` and `i80_weather_rule` in `log/runs.jsonl` keep the record.
+
+What the owner wants, skiing: bluebird days. Some wind is fine, like a flapping jacket. Snow blown in the face, gray skies and falling snow are not. Cold does not matter. For all four, green means very sure it is good. Red means very sure it is bad.
 
 Review file:
 
     {"facts_fetched": "copied from docs/colors.json",
      "verdict": "ok | adjusted | fixed | problem",
-     "summary": "Three to five plain sentences for the owner, up to 700 characters. Reno driving first, then skiing, then San Francisco: when to go, when not, and why.",
+     "summary": "Four to six plain sentences for the owner, up to 900 characters. Reno driving first, then skiing, then Donner Pass, then San Francisco: when to go, when not, and why.",
      "changes": [{"place": "rose", "day": "2027-01-02", "hours": [9, 10], "to": "yellow", "kind": "judgment", "why": "Resort reports a wind hold", "evidence": ["RESORT-NOTE"]}],
      "concerns": ["Anything the owner should know is doubtful"],
      "proposals": ["A limit you would change, with the days that show why"]}
