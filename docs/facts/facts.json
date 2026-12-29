@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-28T21:57:52-08:00",
+ "fetched": "2026-12-28T22:00:16-08:00",
  "resort": {
   "RESORT-NEWSNOW": "Not given",
   "RESORT-STORM": "30-32 in",
@@ -130,27 +130,6 @@
    "end": null
   },
   {
-   "id": "ALERT-SF-CFA",
-   "place": "SF",
-   "name": "Coastal Flood Advisory",
-   "start": null,
-   "end": "2026-12-29T18:00:00-08:00"
-  },
-  {
-   "id": "ALERT-SF-CFW",
-   "place": "SF",
-   "name": "Coastal Flood Watch",
-   "start": "2026-12-29T18:00:00-08:00",
-   "end": "2027-01-01T10:00:00-08:00"
-  },
-  {
-   "id": "ALERT-SF-BHS",
-   "place": "SF",
-   "name": "Beach Hazards Statement",
-   "start": null,
-   "end": "2026-12-29T04:00:00-08:00"
-  },
-  {
    "id": "ALERT-SF-FW",
    "place": "SF",
    "name": "Flood Watch",
@@ -177,6 +156,27 @@
    "name": "High Surf Advisory",
    "start": "2026-12-29T04:00:00-08:00",
    "end": "2026-12-31T10:00:00-08:00"
+  },
+  {
+   "id": "ALERT-SF-CFA",
+   "place": "SF",
+   "name": "Coastal Flood Advisory",
+   "start": null,
+   "end": "2026-12-29T18:00:00-08:00"
+  },
+  {
+   "id": "ALERT-SF-CFW",
+   "place": "SF",
+   "name": "Coastal Flood Watch",
+   "start": "2026-12-29T18:00:00-08:00",
+   "end": "2027-01-01T10:00:00-08:00"
+  },
+  {
+   "id": "ALERT-SF-BHS",
+   "place": "SF",
+   "name": "Beach Hazards Statement",
+   "start": null,
+   "end": "2026-12-29T04:00:00-08:00"
   }
  ],
  "stations": {
@@ -703,7 +703,6 @@
   "DONNER-HOURLY",
   "DONNER-MON04-DAY",
   "DONNER-MON04-NIGHT",
-  "DONNER-MON28-21H",
   "DONNER-MON28-22H",
   "DONNER-MON28-NIGHT",
   "DONNER-SAT02-DAY",
@@ -727,7 +726,6 @@
   "LODGE-HOURLY",
   "LODGE-MON04-DAY",
   "LODGE-MON04-NIGHT",
-  "LODGE-MON28-21H",
   "LODGE-MON28-22H",
   "LODGE-MON28-NIGHT",
   "LODGE-SAT02-DAY",
@@ -756,7 +754,6 @@
   "RENO-HOURLY",
   "RENO-MON04-DAY",
   "RENO-MON04-NIGHT",
-  "RENO-MON28-21H",
   "RENO-MON28-22H",
   "RENO-MON28-NIGHT",
   "RENO-SAT02-DAY",
@@ -814,7 +811,6 @@
   "ROSE-HOURLY",
   "ROSE-MON04-DAY",
   "ROSE-MON04-NIGHT",
-  "ROSE-MON28-21H",
   "ROSE-MON28-22H",
   "ROSE-MON28-NIGHT",
   "ROSE-SAT02-DAY",
@@ -838,7 +834,6 @@
   "SF-HOURLY",
   "SF-MON04-DAY",
   "SF-MON04-NIGHT",
-  "SF-MON28-21H",
   "SF-MON28-22H",
   "SF-MON28-NIGHT",
   "SF-SAT02-DAY",
@@ -861,7 +856,6 @@
   "SUMMIT-HOURLY",
   "SUMMIT-MON04-DAY",
   "SUMMIT-MON04-NIGHT",
-  "SUMMIT-MON28-21H",
   "SUMMIT-MON28-22H",
   "SUMMIT-MON28-NIGHT",
   "SUMMIT-SAT02-DAY",
