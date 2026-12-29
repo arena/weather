@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-28T22:17:36-08:00",
+ "fetched": "2026-12-28T22:30:42-08:00",
  "resort": {
   "RESORT-NEWSNOW": "Not given",
   "RESORT-STORM": "30-32 in",
@@ -20,20 +20,20 @@
   "ROAD-I80-STATUS": "Traffic held eastbound",
   "ROAD-I80-EB-CHAINS": "Held: Traffic held; R2 chain controls when released",
   "ROAD-I80-WB-CHAINS": "R2: Truckee to Alta",
-  "ROAD-267-CHAINS": "no chain controls",
+  "ROAD-267-CHAINS": "R2 chain controls",
   "ROAD-89-CHAINS": "R2 chain controls",
-  "ROAD-I80-SUMMARY": "As of Mon 10:09 PM PT, Caltrans is holding eastbound I-80 traffic; expect long delays. Westbound over Donner Pass is open with R2 chain controls.",
+  "ROAD-I80-SUMMARY": "As of Mon 10:28 PM PT, Caltrans is holding eastbound I-80 traffic; expect long delays. Westbound over Donner Pass is open with R2 chain controls.",
   "ROAD-I80-NOTICE1": "Truck chain requirements are maximum for all trucks using Donner Summit. (Truckee, eastbound)",
   "ROAD-I80-NOTICE2": "All single axle drive trucks pulling a set of doubles are being turned around at the chain control camper due to traction problems over Donner Summit. (Applegate, eastbound)",
   "ROAD-I80-NOTICE3": "For Eastbound Traffic: Eastbound traffic is being held 3.4 mi east of Gold Run (Placer Co) - Due to spinouts",
-  "ROAD-I80-NOTICE4": "Chains are required on all vehicles except 4-wheel-drive vehicles with snow tires on all 4 wheels from 3.4 mi east of GOld Run (Placer Co) to Truckee (Nevada Co)",
+  "ROAD-I80-NOTICE4": "Chains are required on all vehicles except 4-wheel-drive vehicles with snow tires on all 4 wheels from 3.4 mi east of GOld Run (Placer Co) to Hirschdale Rd /in Truckee/ (Nevada Co)",
   "ROAD-I80-NOTICE5": "Is closed to eastbound single drive axle tractor-semitrailers towing double trailers at Applegate (Placer Co) - Due to snow - Single drive axle tractor-semitrailers towing double trailers are advised to use an alternate route",
   "ROAD-I80-NOTICE6": "Eastbound trucks are being screened at Applegate (Placer Co) - Drivers must have maximum chains in their possession in order to proceed - Permit loads are prohibited",
   "ROAD-I80-NOTICE7": "For Westbound Traffic: Chains are required on all vehicles except 4-wheel-drive vehicles with snow tires on all 4 wheels from Truckee (Nevada Co) to Colfax (Placer Co)",
   "ROAD-I80-NOTICE8": "Is closed to westbound single drive axle tractor-semitrailers towing double trailers at Mogul (Washoe Co) - Due to snow - Single drive axle tractor-semitrailers towing double trailers are advised to use an alternate route",
   "ROAD-I80-NOTICE9": "Westbound trucks are being screened 5 mi west of Reno /at Mogul/ (Washoe Co) - Drivers must have maximum chains in their possession in order to proceed - Permit loads are prohibited",
   "ROAD-I80-NOTICE10": "All westbound trucks are required to stop at the brake check area 0.5 mi west of Nyack (Placer Co) - To reduced the risk of brake fires",
-  "ROAD-I80-WIND": "No Caltrans high-wind advisory is in effect on I-80 over Donner Summit as of 10:09 PM PT.",
+  "ROAD-I80-WIND": "No Caltrans high-wind advisory is in effect on I-80 over Donner Summit as of 10:28 PM PT.",
   "ROAD-OLD40": "none listed when we last checked, September 8, 2026",
   "ROAD-431": "Unknown"
  },
@@ -104,6 +104,20 @@
   {
    "id": "ALERT-SUMMIT-BW",
    "place": "SUMMIT",
+   "name": "Blizzard Warning",
+   "start": "2026-12-29T04:00:00-08:00",
+   "end": "2027-01-02T04:00:00-08:00"
+  },
+  {
+   "id": "ALERT-BLUE-WWA",
+   "place": "BLUE",
+   "name": "Winter Weather Advisory",
+   "start": null,
+   "end": "2026-12-29T04:00:00-08:00"
+  },
+  {
+   "id": "ALERT-BLUE-BW",
+   "place": "BLUE",
    "name": "Blizzard Warning",
    "start": "2026-12-29T04:00:00-08:00",
    "end": "2027-01-02T04:00:00-08:00"
@@ -190,15 +204,15 @@
   "OBS-LODGE": {
    "station": "SLIDE MOUNTAIN (SLIDE), 9,650 ft",
    "temp": "20°F",
-   "wind": "S 15 mph",
-   "read_at": "Mon Dec 28 9:20 pm",
+   "wind": "S 13 mph",
+   "read_at": "Mon Dec 28 9:40 pm",
    "flag": "Station is 1,786 ft above the forecast point"
   },
   "OBS-ROSE": {
    "station": "SLIDE MOUNTAIN (SLIDE), 9,650 ft",
    "temp": "20°F",
-   "wind": "S 15 mph",
-   "read_at": "Mon Dec 28 9:20 pm",
+   "wind": "S 13 mph",
+   "read_at": "Mon Dec 28 9:40 pm",
    "flag": "None"
   },
   "OBS-SUMMIT": {
@@ -207,6 +221,13 @@
    "wind": "W 5 mph",
    "read_at": "Mon Dec 28 10:09 pm",
    "flag": "Station is 1,955 ft below the forecast point"
+  },
+  "OBS-BLUE": {
+   "station": "Emigrant Gap, Blue Canyon Nyack Airport (KBLU), 5,282 ft",
+   "temp": "28°F",
+   "wind": "SE 6 mph",
+   "read_at": "Mon Dec 28 9:55 pm",
+   "flag": "None"
   },
   "OBS-DONNER": {
    "station": "TAHOE DONNER (TADC1), 7,399 ft",
@@ -525,6 +546,81 @@
    "new": "Not given",
    "weather": "Not given"
   },
+  "BLUE-MON28-NIGHT": {
+   "high_or_low": "Low 35",
+   "new": "Not given",
+   "weather": "Snow"
+  },
+  "BLUE-TUE29-DAY": {
+   "high_or_low": "High 37",
+   "new": "Snow: 3 to 7 inches",
+   "weather": "Heavy Snow"
+  },
+  "BLUE-TUE29-NIGHT": {
+   "high_or_low": "Low 34",
+   "new": "Snow: 2 to 4 inches",
+   "weather": "Rain/Snow then Rain"
+  },
+  "BLUE-WED30-DAY": {
+   "high_or_low": "High 40",
+   "new": "Snow: 1 to 3 inches",
+   "weather": "Rain/Snow"
+  },
+  "BLUE-WED30-NIGHT": {
+   "high_or_low": "Low 32",
+   "new": "Snow: 2 to 4 inches",
+   "weather": "Rain/Snow"
+  },
+  "BLUE-THU31-DAY": {
+   "high_or_low": "High 38",
+   "new": "Snow: 4 to 8 inches",
+   "weather": "Snow then Rain/Snow"
+  },
+  "BLUE-THU31-NIGHT": {
+   "high_or_low": "Low 32",
+   "new": "Snow: 3 to 7 inches",
+   "weather": "Rain/Snow"
+  },
+  "BLUE-FRI01-DAY": {
+   "high_or_low": "High 37",
+   "new": "Not given",
+   "weather": "Rain/Snow"
+  },
+  "BLUE-FRI01-NIGHT": {
+   "high_or_low": "Low 30",
+   "new": "Not given",
+   "weather": "Rain/Snow"
+  },
+  "BLUE-SAT02-DAY": {
+   "high_or_low": "High 33",
+   "new": "Not given",
+   "weather": "Snow Likely"
+  },
+  "BLUE-SAT02-NIGHT": {
+   "high_or_low": "Low 29",
+   "new": "Not given",
+   "weather": "Chance Snow"
+  },
+  "BLUE-SUN03-DAY": {
+   "high_or_low": "High 37",
+   "new": "Not given",
+   "weather": "Snow then Rain/Snow"
+  },
+  "BLUE-SUN03-NIGHT": {
+   "high_or_low": "Low 31",
+   "new": "Not given",
+   "weather": "Rain/Snow"
+  },
+  "BLUE-MON04-DAY": {
+   "high_or_low": "High 35",
+   "new": "Not given",
+   "weather": "Rain/Snow"
+  },
+  "BLUE-MON04-NIGHT": {
+   "high_or_low": "Not given",
+   "new": "Not given",
+   "weather": "Not given"
+  },
   "DONNER-MON28-NIGHT": {
    "high_or_low": "Low 26",
    "new": "Not given",
@@ -602,23 +698,23 @@
   },
   "SF-MON28-NIGHT": {
    "high_or_low": "Low 48",
-   "new": "Rain or liquid: less than a tenth of an inch",
+   "new": "Rain or liquid: between a tenth and quarter of an inch",
    "weather": "Rain Likely"
   },
   "SF-TUE29-DAY": {
    "high_or_low": "High 59",
-   "new": "Rain or liquid: between a half and three quarters of an inch",
-   "weather": "Showers and Windy"
+   "new": "Rain or liquid: between three quarters and one inch",
+   "weather": "Rain and Windy"
   },
   "SF-TUE29-NIGHT": {
    "high_or_low": "Low 53",
-   "new": "Rain or liquid: between three quarters and one inch",
-   "weather": "Rain and Windy"
+   "new": "Rain or liquid: between 1 and 2 inches",
+   "weather": "Showers and Windy then Rain Likely and Breezy"
   },
   "SF-WED30-DAY": {
    "high_or_low": "High 60",
    "new": "Rain or liquid: between a quarter and half of an inch",
-   "weather": "Rain"
+   "weather": "Rain then Chance Rain"
   },
   "SF-WED30-NIGHT": {
    "high_or_low": "Low 50",
@@ -628,35 +724,35 @@
   "SF-THU31-DAY": {
    "high_or_low": "High 58",
    "new": "Rain or liquid: between a quarter and half of an inch",
-   "weather": "Rain"
+   "weather": "Rain then Rain Likely"
   },
   "SF-THU31-NIGHT": {
-   "high_or_low": "Low 48",
+   "high_or_low": "Low 47",
    "new": "Not given",
    "weather": "Showers"
   },
   "SF-FRI01-DAY": {
    "high_or_low": "High 55",
    "new": "Not given",
-   "weather": "Rain"
+   "weather": "Showers"
   },
   "SF-FRI01-NIGHT": {
    "high_or_low": "Low 47",
    "new": "Not given",
-   "weather": "Chance Rain"
+   "weather": "Rain Likely"
   },
   "SF-SAT02-DAY": {
    "high_or_low": "High 57",
    "new": "Not given",
-   "weather": "Slight Chance Rain then Sunny"
+   "weather": "Sunny"
   },
   "SF-SAT02-NIGHT": {
-   "high_or_low": "Low 48",
+   "high_or_low": "Low 49",
    "new": "Not given",
    "weather": "Rain Likely"
   },
   "SF-SUN03-DAY": {
-   "high_or_low": "High 58",
+   "high_or_low": "High 59",
    "new": "Not given",
    "weather": "Rain and Breezy"
   },
@@ -668,7 +764,7 @@
   "SF-MON04-DAY": {
    "high_or_low": "High 58",
    "new": "Not given",
-   "weather": "Rain"
+   "weather": "Rain Likely"
   },
   "SF-MON04-NIGHT": {
    "high_or_low": "Not given",
@@ -677,6 +773,8 @@
   }
  },
  "ids": [
+  "ALERT-BLUE-BW",
+  "ALERT-BLUE-WWA",
   "ALERT-DONNER-AW",
   "ALERT-DONNER-BW",
   "ALERT-DONNER-WWA",
@@ -697,6 +795,28 @@
   "ALERT-SF-HWW",
   "ALERT-SUMMIT-BW",
   "ALERT-SUMMIT-WWA",
+  "BLUE-7DAY",
+  "BLUE-FRI01-DAY",
+  "BLUE-FRI01-NIGHT",
+  "BLUE-HOURLY",
+  "BLUE-MON04-DAY",
+  "BLUE-MON04-NIGHT",
+  "BLUE-MON28-22H",
+  "BLUE-MON28-NIGHT",
+  "BLUE-SAT02-DAY",
+  "BLUE-SAT02-NIGHT",
+  "BLUE-SUN03-DAY",
+  "BLUE-SUN03-NIGHT",
+  "BLUE-THU31-DAY",
+  "BLUE-THU31-NIGHT",
+  "BLUE-TUE29-04H",
+  "BLUE-TUE29-10H",
+  "BLUE-TUE29-16H",
+  "BLUE-TUE29-22H",
+  "BLUE-TUE29-DAY",
+  "BLUE-TUE29-NIGHT",
+  "BLUE-WED30-DAY",
+  "BLUE-WED30-NIGHT",
   "DONNER-7DAY",
   "DONNER-FRI01-DAY",
   "DONNER-FRI01-NIGHT",
@@ -742,6 +862,7 @@
   "LODGE-TUE29-NIGHT",
   "LODGE-WED30-DAY",
   "LODGE-WED30-NIGHT",
+  "OBS-BLUE",
   "OBS-DONNER",
   "OBS-LODGE",
   "OBS-RENO",
@@ -900,6 +1021,10 @@
    "Low is 19°F in the 7-day forecast, but the hourly low from 6 pm to 6 am is 23°F."
   ],
   [
+   "BLUE-THU31-NIGHT",
+   "Low is 32°F in the 7-day forecast, but the hourly low from 6 pm to 6 am is 36°F."
+  ],
+  [
    "OBS-LODGE",
    "The station sits 1,786 ft above the forecast point."
   ],
@@ -913,7 +1038,7 @@
   ],
   [
    "SCOPE",
-   "The hourly forecast ends Mon Jan 4 9:00 pm. NWS gives snow and rain totals only for the first few days."
+   "The hourly forecast ends Mon Jan 4 10:00 pm. NWS gives snow and rain totals only for the first few days."
   ]
  ]
 }
