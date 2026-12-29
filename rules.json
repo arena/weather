@@ -1,0 +1,18 @@
+{
+ "about": "The owner's limits for a good ski day at Mt. Rose: sunny, not too windy, open lifts, solid base. Cold does not matter. Only the owner changes these numbers.",
+ "ski_hours": [9, 16],
+ "hourly_days": 2,
+ "forecast_place": "LODGE",
+ "also_show_wind_from": "ROSE",
+ "station": "OBS-ROSE",
+ "limits": {
+  "wind":   {"green_max": 18, "red_min": 25, "unit": "mph", "label": "Wind"},
+  "gusts":  {"green_max": 29, "red_min": 45, "unit": "mph", "label": "Gusts"},
+  "clouds": {"green_max": 37, "red_min": 63, "unit": "%", "label": "Clouds"},
+  "precip": {"green_max": 14, "red_min": 50, "unit": "%", "label": "Snow or rain chance"}
+ },
+ "base_inches": {"green_min": 36, "red_below": 24},
+ "core_lifts": ["Northwest Express", "Zephyr Express"],
+ "blowing_snow": {"new_snow_inches": 3, "liquid_inches_past_24h": 0.3, "gust_mph": 30},
+ "red_alerts": ["Blizzard Warning", "High Wind Warning", "Avalanche Warning"]
+}

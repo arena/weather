@@ -7,7 +7,7 @@ from datetime import datetime,timedelta
 from zoneinfo import ZoneInfo
 import xml.etree.ElementTree as ET
 TZ=ZoneInfo("America/Los_Angeles")
-PLACES=[("RENO","Reno","39.5269","-119.8133",4600),("ROSE","Mt. Rose summit","39.3127","-119.8838",9416),("SUMMIT","Donner Summit on I-80","39.339","-120.348",7239),("DONNER","Near Donner Lake","39.3131","-120.2442",6437),("SF","San Francisco","37.7801","-122.4202",131)]
+PLACES=[("RENO","Reno","39.5269","-119.8133",4600),("LODGE","Mt. Rose lodge area","39.3286","-119.8855",7864),("ROSE","Mt. Rose summit","39.3127","-119.8838",9416),("SUMMIT","Donner Summit on I-80","39.339","-120.348",7239),("DONNER","Near Donner Lake","39.3131","-120.2442",6437),("SF","San Francisco","37.7801","-122.4202",131)]
 RESORT="https://skirose.com/snow-report/"; INN="https://donnerlakeinn.com/current-conditions/"
 LIFTS={"Northwest Express","Zephyr Express","Lakeview Express","Wizard","Chuter","Galena","Magic"}
 NG,UN,NL="Not given","Unknown","None listed"
@@ -204,7 +204,7 @@ def accum(t):
     if not m: return NG
     s=m[1]; w="Snow" if "snow" in s else "Rain or liquid"; s=re.sub(r"New (snow accumulation|precipitation amounts?|rainfall amounts?)( of)?|possible|, except.*","",s).strip()
     return f"{w}: {s}"
-body=""; csvr=[]; blk=0
+body=""; csvr=[]; FD={}
 for k,nm,la,lo,el in PLACES:
     w=W[k]; h=w["h"]; B=[]; s=now
     while s<stop:
@@ -222,6 +222,7 @@ for k,nm,la,lo,el in PLACES:
             tv=f"{d['temp'][0]} {d['temp'][1]}" if d and d["temp"] and d["temp"][1] is not None else NG
             lq=[x for x in q("liquid") if x is not None]
             D.append((f"{k}-{tag(s)}-{kind}",f"{s:%a %b} {s.day}{' night' if kind=='NIGHT' else ''}"+("" if full else f", {len(ix)} hours"),tv,rng(q("temp")),rng(q("wind")),", ".join(uniq(q("dir"))) or NG,peak(q("gust")),peak(q("pop")) if peak(q("pop"))!=NL else NG,f"{sum(lq):.2f}" if len(lq)==len(ix) else NG,accum(d["text"]) if d else NG,d["summary"] if d else NG))
+            FD[D[-1][0]]=dict(high_or_low=D[-1][2],new=D[-1][9],weather=D[-1][10])
             if d and d["temp"] and full:
                 t=[x for x in q("temp") if x is not None]; c=max(t) if kind=="DAY" else min(t)
                 if abs(c-d["temp"][1])>=4: gap(f"{k}-{tag(s)}-{kind}",f"{d['temp'][0]} is {d['temp'][1]}°F in the 7-day forecast, but the hourly {'peak from 6 am to 6 pm' if kind=='DAY' else 'low from 6 pm to 6 am'} is {c}°F.")
@@ -234,13 +235,14 @@ for k,nm,la,lo,el in PLACES:
     body+=table(["ID","Period","High or low °F","Hourly temp °F","Wind mph","Wind from","Peak gust mph","Top precip chance %","Liquid, in","New snow or rain","Weather"],D)
     body+=f'<details data-k="{k}"><summary>Every hourly value</summary><p>From hourly.csv, published with this page. A blank cell is blank in the source.</p><div class="scroll"></div></details></section>\n'
 if errors: print("DO NOT PUBLISH\n"+"\n".join("ERROR "+e for e in errors)); sys.exit(1)
-A=[];nmx={p[0]:p[1] for p in PLACES}
+A=[]; AJ=[]
 for k,nm,*_ in PLACES:
     seen={}
     for x in W[k]["al"]:
-        m=re.match(r"(.*?)(?: in effect)?(?: from (.*?))? until (.*)",x); f=lambda s:when(datetime.strptime(re.sub(r" P[SD]T$","",s)+f" {start.year+(1 if start.month==12 and s.startswith('January') else 0)}","%B %d, %I:%M %p %Y"))
+        m=re.match(r"(.*?)(?: in effect)?(?: from (.*?))? until (.*)",x); f=lambda s:datetime.strptime(re.sub(r" P[SD]T$","",s)+f" {start.year+(1 if start.month==12 and s.startswith('January') else 0)}","%B %d, %I:%M %p %Y").replace(tzinfo=TZ)
         n=m[1] if m else x; ab="".join(c[0] for c in n.split()).upper(); seen[ab]=seen.get(ab,0)+1
-        A.append((f"ALERT-{k}-{ab}"+(str(seen[ab]) if seen[ab]>1 else ""),nm,n,(f(m[2]) if m[2] else "In effect") if m else NG,f(m[3]) if m else NG,k+"-7DAY"))
+        A.append((f"ALERT-{k}-{ab}"+(str(seen[ab]) if seen[ab]>1 else ""),nm,n,(when(f(m[2])) if m[2] else "In effect") if m else NG,when(f(m[3])) if m else NG,k+"-7DAY"))
+        AJ.append(dict(id=A[-1][0],place=k,name=n,start=f(m[2]).isoformat() if m and m[2] else None,end=f(m[3]).isoformat() if m else None))
 O=[]
 for k,nm,*_ in PLACES:
     o=W[k]["obs"]; fl="None"
@@ -285,5 +287,5 @@ page=f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Reno 
 {body}<section id="sources"><h2>Sources</h2>{table(["Key","Page","Issued"],src)}</section></main><script>{JS}</script></body></html>"""
 (out/"index.html").write_text(page)
 with open(out/"hourly.csv","w",newline="") as f: c=csv.writer(f,lineterminator="\n"); c.writerow(["Place","Hour","Temp °F","Dew point °F","Wind chill °F","Wind mph","From","Gust mph","Sky %","Precip chance %","Humidity %","Liquid in","Weather"]); c.writerows(csvr)
-(out/"facts.json").write_text(json.dumps(dict(fetched=start.isoformat(timespec="seconds"),resort={i:v for i,_,v in S},roads={i:v for i,_,_,v in R},gaps=[list(g) for g in gaps]),indent=1,ensure_ascii=False)+"\n")
+(out/"facts.json").write_text(json.dumps(dict(fetched=start.isoformat(timespec="seconds"),resort={i:v for i,_,v in S},roads={i:v for i,_,_,v in R},alerts=AJ,stations={i:dict(station=st,temp=t,wind=w,read_at=at,flag=fl) for i,st,t,_,w,_,at,fl in O},resort_updated=rupd,days=FD,ids=sorted(set(re.findall(r"<td class=name>([A-Z0-9-]+)</td>",page))),gaps=[list(g) for g in gaps]),indent=1,ensure_ascii=False)+"\n")
 print(f"OK TO PUBLISH  fetched {span}  page {len(page)//1000} KB  hourly rows {len(csvr)}\nGAPS"); [print(f"- {i}: {m}") for i,m in gaps]

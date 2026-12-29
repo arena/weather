@@ -1,0 +1,1197 @@
+{
+ "facts_fetched": "2026-12-28T21:57:52-08:00",
+ "base": 48,
+ "lifts": {
+  "Northwest Express": "open",
+  "Zephyr Express": "open"
+ },
+ "resort_updated": "Mon Dec 28 6:56 pm",
+ "days": [
+  {
+   "date": "2026-12-29",
+   "label": "Tuesday, December 29",
+   "hours": [
+    {
+     "hour": 9,
+     "color": "red",
+     "parts": {
+      "wind": "red",
+      "clouds": "yellow",
+      "precip": "yellow",
+      "gusts": "red",
+      "base": "green",
+      "lifts": "green"
+     },
+     "why": [
+      "wind 26 mph",
+      "gusts 52 mph"
+     ],
+     "wind": 26,
+     "gust": 52,
+     "clouds": 51,
+     "precip": 18,
+     "chill": 9,
+     "temp": 25,
+     "summit_wind": 43
+    },
+    {
+     "hour": 10,
+     "color": "red",
+     "parts": {
+      "wind": "yellow",
+      "clouds": "yellow",
+      "precip": "green",
+      "gusts": "red",
+      "base": "green",
+      "lifts": "green",
+      "alert": "red"
+     },
+     "why": [
+      "gusts 46 mph",
+      "blizzard warning"
+     ],
+     "wind": 24,
+     "gust": 46,
+     "clouds": 58,
+     "precip": 14,
+     "chill": 11,
+     "temp": 26,
+     "summit_wind": 40
+    },
+    {
+     "hour": 11,
+     "color": "red",
+     "parts": {
+      "wind": "yellow",
+      "clouds": "yellow",
+      "precip": "green",
+      "gusts": "red",
+      "base": "green",
+      "lifts": "green",
+      "alert": "red"
+     },
+     "why": [
+      "gusts 46 mph",
+      "blizzard warning"
+     ],
+     "wind": 24,
+     "gust": 46,
+     "clouds": 58,
+     "precip": 14,
+     "chill": 11,
+     "temp": 26,
+     "summit_wind": 40
+    },
+    {
+     "hour": 12,
+     "color": "red",
+     "parts": {
+      "wind": "yellow",
+      "clouds": "yellow",
+      "precip": "green",
+      "gusts": "red",
+      "base": "green",
+      "lifts": "green",
+      "alert": "red"
+     },
+     "why": [
+      "gusts 46 mph",
+      "blizzard warning"
+     ],
+     "wind": 24,
+     "gust": 46,
+     "clouds": 58,
+     "precip": 14,
+     "chill": 14,
+     "temp": 28,
+     "summit_wind": 40
+    },
+    {
+     "hour": 13,
+     "color": "red",
+     "parts": {
+      "wind": "yellow",
+      "clouds": "red",
+      "precip": "yellow",
+      "gusts": "yellow",
+      "base": "green",
+      "lifts": "green",
+      "alert": "red"
+     },
+     "why": [
+      "gray, 65% cloud",
+      "blizzard warning"
+     ],
+     "wind": 23,
+     "gust": 44,
+     "clouds": 65,
+     "precip": 48,
+     "chill": 14,
+     "temp": 28,
+     "summit_wind": 45
+    },
+    {
+     "hour": 14,
+     "color": "red",
+     "parts": {
+      "wind": "yellow",
+      "clouds": "red",
+      "precip": "yellow",
+      "gusts": "yellow",
+      "base": "green",
+      "lifts": "green",
+      "alert": "red"
+     },
+     "why": [
+      "gray, 65% cloud",
+      "blizzard warning"
+     ],
+     "wind": 23,
+     "gust": 44,
+     "clouds": 65,
+     "precip": 48,
+     "chill": 15,
+     "temp": 29,
+     "summit_wind": 45
+    },
+    {
+     "hour": 15,
+     "color": "red",
+     "parts": {
+      "wind": "yellow",
+      "clouds": "red",
+      "precip": "yellow",
+      "gusts": "yellow",
+      "base": "green",
+      "lifts": "green",
+      "alert": "red"
+     },
+     "why": [
+      "gray, 65% cloud",
+      "blizzard warning"
+     ],
+     "wind": 23,
+     "gust": 44,
+     "clouds": 65,
+     "precip": 48,
+     "chill": 15,
+     "temp": 29,
+     "summit_wind": 45
+    }
+   ],
+   "color": "red",
+   "nws": "Breezy. Slight Chance Snow then Snow Likely",
+   "fact": "LODGE-TUE29-DAY"
+  },
+  {
+   "date": "2026-12-30",
+   "label": "Wednesday, December 30",
+   "hours": [
+    {
+     "hour": 9,
+     "color": "red",
+     "parts": {
+      "wind": "red",
+      "clouds": "red",
+      "precip": "red",
+      "gusts": "red",
+      "base": "green",
+      "alert": "red"
+     },
+     "why": [
+      "wind 44 mph",
+      "gusts 70 mph",
+      "gray, 100% cloud",
+      "100% chance of snow or rain",
+      "blizzard warning"
+     ],
+     "wind": 44,
+     "gust": 70,
+     "clouds": 100,
+     "precip": 100,
+     "chill": 14,
+     "temp": 31,
+     "summit_wind": 59
+    },
+    {
+     "hour": 10,
+     "color": "red",
+     "parts": {
+      "wind": "red",
+      "clouds": "red",
+      "precip": "red",
+      "gusts": "red",
+      "base": "green",
+      "alert": "red"
+     },
+     "why": [
+      "wind 38 mph",
+      "gusts 61 mph",
+      "gray, 100% cloud",
+      "99% chance of snow or rain",
+      "blizzard warning"
+     ],
+     "wind": 38,
+     "gust": 61,
+     "clouds": 100,
+     "precip": 99,
+     "chill": 13,
+     "temp": 30,
+     "summit_wind": 64
+    },
+    {
+     "hour": 11,
+     "color": "red",
+     "parts": {
+      "wind": "red",
+      "clouds": "red",
+      "precip": "red",
+      "gusts": "red",
+      "base": "green",
+      "alert": "red"
+     },
+     "why": [
+      "wind 38 mph",
+      "gusts 61 mph",
+      "gray, 100% cloud",
+      "99% chance of snow or rain",
+      "blizzard warning"
+     ],
+     "wind": 38,
+     "gust": 61,
+     "clouds": 100,
+     "precip": 99,
+     "chill": 13,
+     "temp": 30,
+     "summit_wind": 64
+    },
+    {
+     "hour": 12,
+     "color": "red",
+     "parts": {
+      "wind": "red",
+      "clouds": "red",
+      "precip": "red",
+      "gusts": "red",
+      "base": "green",
+      "alert": "red"
+     },
+     "why": [
+      "wind 38 mph",
+      "gusts 61 mph",
+      "gray, 100% cloud",
+      "99% chance of snow or rain",
+      "blizzard warning"
+     ],
+     "wind": 38,
+     "gust": 61,
+     "clouds": 100,
+     "precip": 99,
+     "chill": 15,
+     "temp": 31,
+     "summit_wind": 64
+    },
+    {
+     "hour": 13,
+     "color": "red",
+     "parts": {
+      "wind": "red",
+      "clouds": "red",
+      "precip": "red",
+      "gusts": "red",
+      "base": "green",
+      "alert": "red"
+     },
+     "why": [
+      "wind 37 mph",
+      "gusts 59 mph",
+      "gray, 100% cloud",
+      "99% chance of snow or rain",
+      "blizzard warning"
+     ],
+     "wind": 37,
+     "gust": 59,
+     "clouds": 100,
+     "precip": 99,
+     "chill": 16,
+     "temp": 32,
+     "summit_wind": 64
+    },
+    {
+     "hour": 14,
+     "color": "red",
+     "parts": {
+      "wind": "red",
+      "clouds": "red",
+      "precip": "red",
+      "gusts": "red",
+      "base": "green",
+      "alert": "red"
+     },
+     "why": [
+      "wind 37 mph",
+      "gusts 59 mph",
+      "gray, 100% cloud",
+      "99% chance of snow or rain",
+      "blizzard warning"
+     ],
+     "wind": 37,
+     "gust": 59,
+     "clouds": 100,
+     "precip": 99,
+     "chill": 15,
+     "temp": 31,
+     "summit_wind": 64
+    },
+    {
+     "hour": 15,
+     "color": "red",
+     "parts": {
+      "wind": "red",
+      "clouds": "red",
+      "precip": "red",
+      "gusts": "red",
+      "base": "green",
+      "alert": "red"
+     },
+     "why": [
+      "wind 37 mph",
+      "gusts 59 mph",
+      "gray, 100% cloud",
+      "99% chance of snow or rain",
+      "blizzard warning"
+     ],
+     "wind": 37,
+     "gust": 59,
+     "clouds": 100,
+     "precip": 99,
+     "chill": 12,
+     "temp": 29,
+     "summit_wind": 64
+    }
+   ],
+   "color": "red",
+   "nws": "Heavy Snow and Very Windy",
+   "fact": "LODGE-WED30-DAY"
+  },
+  {
+   "date": "2026-12-31",
+   "label": "Thursday, December 31",
+   "hours": [
+    {
+     "hour": 9,
+     "color": "red",
+     "parts": {
+      "wind": "red",
+      "clouds": "red",
+      "precip": "red",
+      "gusts": "red",
+      "base": "green",
+      "alert": "red"
+     },
+     "why": [
+      "wind 37 mph",
+      "gusts 66 mph",
+      "gray, 98% cloud",
+      "97% chance of snow or rain",
+      "blizzard warning"
+     ],
+     "wind": 37,
+     "gust": 66,
+     "clouds": 98,
+     "precip": 97,
+     "chill": 14,
+     "temp": 30,
+     "summit_wind": 48
+    },
+    {
+     "hour": 10,
+     "color": "red",
+     "parts": {
+      "wind": "green",
+      "clouds": "red",
+      "precip": "red",
+      "gusts": "yellow",
+      "base": "green",
+      "alert": "red"
+     },
+     "why": [
+      "gray, 96% cloud",
+      "94% chance of snow or rain",
+      "blizzard warning"
+     ],
+     "wind": 18,
+     "gust": 41,
+     "clouds": 96,
+     "precip": 94,
+     "chill": 17,
+     "temp": 29,
+     "summit_wind": 36
+    },
+    {
+     "hour": 11,
+     "color": "red",
+     "parts": {
+      "wind": "green",
+      "clouds": "red",
+      "precip": "red",
+      "gusts": "yellow",
+      "base": "green",
+      "alert": "red"
+     },
+     "why": [
+      "gray, 96% cloud",
+      "94% chance of snow or rain",
+      "blizzard warning"
+     ],
+     "wind": 18,
+     "gust": 41,
+     "clouds": 96,
+     "precip": 94,
+     "chill": 17,
+     "temp": 29,
+     "summit_wind": 36
+    },
+    {
+     "hour": 12,
+     "color": "red",
+     "parts": {
+      "wind": "green",
+      "clouds": "red",
+      "precip": "red",
+      "gusts": "yellow",
+      "base": "green",
+      "alert": "red"
+     },
+     "why": [
+      "gray, 96% cloud",
+      "94% chance of snow or rain",
+      "blizzard warning"
+     ],
+     "wind": 18,
+     "gust": 41,
+     "clouds": 96,
+     "precip": 94,
+     "chill": 18,
+     "temp": 30,
+     "summit_wind": 36
+    },
+    {
+     "hour": 13,
+     "color": "red",
+     "parts": {
+      "wind": "green",
+      "clouds": "red",
+      "precip": "red",
+      "gusts": "green",
+      "base": "green",
+      "alert": "red"
+     },
+     "why": [
+      "gray, 96% cloud",
+      "94% chance of snow or rain",
+      "blizzard warning"
+     ],
+     "wind": 11,
+     "gust": 29,
+     "clouds": 96,
+     "precip": 94,
+     "chill": 20,
+     "temp": 30,
+     "summit_wind": 34
+    },
+    {
+     "hour": 14,
+     "color": "red",
+     "parts": {
+      "wind": "green",
+      "clouds": "red",
+      "precip": "red",
+      "gusts": "green",
+      "base": "green",
+      "alert": "red"
+     },
+     "why": [
+      "gray, 96% cloud",
+      "94% chance of snow or rain",
+      "blizzard warning"
+     ],
+     "wind": 11,
+     "gust": 29,
+     "clouds": 96,
+     "precip": 94,
+     "chill": 19,
+     "temp": 29,
+     "summit_wind": 34
+    },
+    {
+     "hour": 15,
+     "color": "red",
+     "parts": {
+      "wind": "green",
+      "clouds": "red",
+      "precip": "red",
+      "gusts": "green",
+      "base": "green",
+      "alert": "red"
+     },
+     "why": [
+      "gray, 96% cloud",
+      "94% chance of snow or rain",
+      "blizzard warning"
+     ],
+     "wind": 11,
+     "gust": 29,
+     "clouds": 96,
+     "precip": 94,
+     "chill": 18,
+     "temp": 28,
+     "summit_wind": 34
+    }
+   ],
+   "color": "red",
+   "nws": "Snow and Windy",
+   "fact": "LODGE-THU31-DAY"
+  },
+  {
+   "date": "2027-01-01",
+   "label": "Friday, January 1",
+   "hours": [
+    {
+     "hour": 9,
+     "color": "red",
+     "parts": {
+      "wind": "green",
+      "clouds": "red",
+      "precip": "red",
+      "gusts": "green",
+      "base": "green",
+      "alert": "red"
+     },
+     "why": [
+      "gray, 96% cloud",
+      "93% chance of snow or rain",
+      "blizzard warning"
+     ],
+     "wind": 10,
+     "gust": 21,
+     "clouds": 96,
+     "precip": 93,
+     "chill": 16,
+     "temp": 26,
+     "summit_wind": 8
+    },
+    {
+     "hour": 10,
+     "color": "red",
+     "parts": {
+      "wind": "green",
+      "clouds": "red",
+      "precip": "red",
+      "gusts": "green",
+      "base": "green",
+      "alert": "red"
+     },
+     "why": [
+      "gray, 98% cloud",
+      "96% chance of snow or rain",
+      "blizzard warning"
+     ],
+     "wind": 5,
+     "gust": null,
+     "clouds": 98,
+     "precip": 96,
+     "chill": 19,
+     "temp": 25,
+     "summit_wind": 3
+    },
+    {
+     "hour": 11,
+     "color": "red",
+     "parts": {
+      "wind": "green",
+      "clouds": "red",
+      "precip": "red",
+      "gusts": "green",
+      "base": "green",
+      "alert": "red"
+     },
+     "why": [
+      "gray, 98% cloud",
+      "96% chance of snow or rain",
+      "blizzard warning"
+     ],
+     "wind": 5,
+     "gust": null,
+     "clouds": 98,
+     "precip": 96,
+     "chill": 19,
+     "temp": 25,
+     "summit_wind": 3
+    },
+    {
+     "hour": 12,
+     "color": "red",
+     "parts": {
+      "wind": "green",
+      "clouds": "red",
+      "precip": "red",
+      "gusts": "green",
+      "base": "green",
+      "alert": "red"
+     },
+     "why": [
+      "gray, 98% cloud",
+      "96% chance of snow or rain",
+      "blizzard warning"
+     ],
+     "wind": 5,
+     "gust": null,
+     "clouds": 98,
+     "precip": 96,
+     "chill": 20,
+     "temp": 26,
+     "summit_wind": 3
+    },
+    {
+     "hour": 13,
+     "color": "red",
+     "parts": {
+      "wind": "green",
+      "clouds": "red",
+      "precip": "red",
+      "gusts": "green",
+      "base": "green",
+      "alert": "red"
+     },
+     "why": [
+      "gray, 98% cloud",
+      "96% chance of snow or rain",
+      "blizzard warning"
+     ],
+     "wind": 3,
+     "gust": null,
+     "clouds": 98,
+     "precip": 96,
+     "chill": 22,
+     "temp": 26,
+     "summit_wind": 3
+    },
+    {
+     "hour": 14,
+     "color": "red",
+     "parts": {
+      "wind": "green",
+      "clouds": "red",
+      "precip": "red",
+      "gusts": "green",
+      "base": "green",
+      "alert": "red"
+     },
+     "why": [
+      "gray, 98% cloud",
+      "96% chance of snow or rain",
+      "blizzard warning"
+     ],
+     "wind": 3,
+     "gust": null,
+     "clouds": 98,
+     "precip": 96,
+     "chill": 21,
+     "temp": 25,
+     "summit_wind": 3
+    },
+    {
+     "hour": 15,
+     "color": "red",
+     "parts": {
+      "wind": "green",
+      "clouds": "red",
+      "precip": "red",
+      "gusts": "green",
+      "base": "green",
+      "alert": "red"
+     },
+     "why": [
+      "gray, 98% cloud",
+      "96% chance of snow or rain",
+      "blizzard warning"
+     ],
+     "wind": 3,
+     "gust": null,
+     "clouds": 98,
+     "precip": 96,
+     "chill": 21,
+     "temp": 25,
+     "summit_wind": 3
+    }
+   ],
+   "color": "red",
+   "nws": "Snow",
+   "fact": "LODGE-FRI01-DAY"
+  },
+  {
+   "date": "2027-01-02",
+   "label": "Saturday, January 2",
+   "hours": [
+    {
+     "hour": 9,
+     "color": "yellow",
+     "parts": {
+      "wind": "green",
+      "clouds": "yellow",
+      "precip": "green",
+      "gusts": "green",
+      "base": "green"
+     },
+     "why": [
+      "62% cloud"
+     ],
+     "wind": 14,
+     "gust": 22,
+     "clouds": 62,
+     "precip": 14,
+     "chill": 12,
+     "temp": 24,
+     "summit_wind": 13
+    },
+    {
+     "hour": 10,
+     "color": "green",
+     "parts": {
+      "wind": "green",
+      "clouds": "green",
+      "precip": "green",
+      "gusts": "green",
+      "base": "green"
+     },
+     "why": [],
+     "wind": 8,
+     "gust": null,
+     "clouds": 35,
+     "precip": 7,
+     "chill": 15,
+     "temp": 24,
+     "summit_wind": 7
+    },
+    {
+     "hour": 11,
+     "color": "green",
+     "parts": {
+      "wind": "green",
+      "clouds": "green",
+      "precip": "green",
+      "gusts": "green",
+      "base": "green"
+     },
+     "why": [],
+     "wind": 8,
+     "gust": null,
+     "clouds": 35,
+     "precip": 7,
+     "chill": 16,
+     "temp": 25,
+     "summit_wind": 7
+    },
+    {
+     "hour": 12,
+     "color": "green",
+     "parts": {
+      "wind": "green",
+      "clouds": "green",
+      "precip": "green",
+      "gusts": "green",
+      "base": "green"
+     },
+     "why": [],
+     "wind": 8,
+     "gust": null,
+     "clouds": 35,
+     "precip": 7,
+     "chill": 18,
+     "temp": 26,
+     "summit_wind": 7
+    },
+    {
+     "hour": 13,
+     "color": "green",
+     "parts": {
+      "wind": "green",
+      "clouds": "green",
+      "precip": "green",
+      "gusts": "green",
+      "base": "green"
+     },
+     "why": [],
+     "wind": 6,
+     "gust": null,
+     "clouds": 35,
+     "precip": 7,
+     "chill": 19,
+     "temp": 26,
+     "summit_wind": 6
+    },
+    {
+     "hour": 14,
+     "color": "green",
+     "parts": {
+      "wind": "green",
+      "clouds": "green",
+      "precip": "green",
+      "gusts": "green",
+      "base": "green"
+     },
+     "why": [],
+     "wind": 6,
+     "gust": null,
+     "clouds": 35,
+     "precip": 7,
+     "chill": 19,
+     "temp": 26,
+     "summit_wind": 6
+    },
+    {
+     "hour": 15,
+     "color": "green",
+     "parts": {
+      "wind": "green",
+      "clouds": "green",
+      "precip": "green",
+      "gusts": "green",
+      "base": "green"
+     },
+     "why": [],
+     "wind": 6,
+     "gust": null,
+     "clouds": 35,
+     "precip": 7,
+     "chill": 17,
+     "temp": 24,
+     "summit_wind": 6
+    }
+   ],
+   "color": "green",
+   "nws": "Mostly Sunny",
+   "fact": "LODGE-SAT02-DAY"
+  },
+  {
+   "date": "2027-01-03",
+   "label": "Sunday, January 3",
+   "hours": [
+    {
+     "hour": 9,
+     "color": "yellow",
+     "parts": {
+      "wind": "green",
+      "clouds": "yellow",
+      "precip": "yellow",
+      "gusts": "green",
+      "base": "green"
+     },
+     "why": [
+      "40% cloud",
+      "19% chance of snow or rain"
+     ],
+     "wind": 13,
+     "gust": 23,
+     "clouds": 40,
+     "precip": 19,
+     "chill": 14,
+     "temp": 25,
+     "summit_wind": 10
+    },
+    {
+     "hour": 10,
+     "color": "red",
+     "parts": {
+      "wind": "green",
+      "clouds": "red",
+      "precip": "yellow",
+      "gusts": "green",
+      "base": "green"
+     },
+     "why": [
+      "gray, 65% cloud"
+     ],
+     "wind": 9,
+     "gust": 21,
+     "clouds": 65,
+     "precip": 48,
+     "chill": 17,
+     "temp": 26,
+     "summit_wind": 7
+    },
+    {
+     "hour": 11,
+     "color": "red",
+     "parts": {
+      "wind": "green",
+      "clouds": "red",
+      "precip": "yellow",
+      "gusts": "green",
+      "base": "green"
+     },
+     "why": [
+      "gray, 65% cloud"
+     ],
+     "wind": 9,
+     "gust": 21,
+     "clouds": 65,
+     "precip": 48,
+     "chill": 18,
+     "temp": 27,
+     "summit_wind": 7
+    },
+    {
+     "hour": 12,
+     "color": "red",
+     "parts": {
+      "wind": "green",
+      "clouds": "red",
+      "precip": "yellow",
+      "gusts": "green",
+      "base": "green"
+     },
+     "why": [
+      "gray, 65% cloud"
+     ],
+     "wind": 9,
+     "gust": 21,
+     "clouds": 65,
+     "precip": 48,
+     "chill": 20,
+     "temp": 29,
+     "summit_wind": 7
+    },
+    {
+     "hour": 13,
+     "color": "red",
+     "parts": {
+      "wind": "green",
+      "clouds": "red",
+      "precip": "yellow",
+      "gusts": "green",
+      "base": "green"
+     },
+     "why": [
+      "gray, 65% cloud"
+     ],
+     "wind": 9,
+     "gust": 23,
+     "clouds": 65,
+     "precip": 48,
+     "chill": 20,
+     "temp": 29,
+     "summit_wind": 8
+    },
+    {
+     "hour": 14,
+     "color": "red",
+     "parts": {
+      "wind": "green",
+      "clouds": "red",
+      "precip": "yellow",
+      "gusts": "green",
+      "base": "green"
+     },
+     "why": [
+      "gray, 65% cloud"
+     ],
+     "wind": 9,
+     "gust": 23,
+     "clouds": 65,
+     "precip": 48,
+     "chill": 19,
+     "temp": 28,
+     "summit_wind": 8
+    },
+    {
+     "hour": 15,
+     "color": "red",
+     "parts": {
+      "wind": "green",
+      "clouds": "red",
+      "precip": "yellow",
+      "gusts": "green",
+      "base": "green"
+     },
+     "why": [
+      "gray, 65% cloud"
+     ],
+     "wind": 9,
+     "gust": 23,
+     "clouds": 65,
+     "precip": 48,
+     "chill": 18,
+     "temp": 27,
+     "summit_wind": 8
+    }
+   ],
+   "color": "red",
+   "nws": "Chance Snow",
+   "fact": "LODGE-SUN03-DAY"
+  },
+  {
+   "date": "2027-01-04",
+   "label": "Monday, January 4",
+   "hours": [
+    {
+     "hour": 9,
+     "color": "red",
+     "parts": {
+      "wind": "red",
+      "clouds": "red",
+      "precip": "red",
+      "gusts": "red",
+      "base": "green"
+     },
+     "why": [
+      "wind 26 mph",
+      "gusts 59 mph",
+      "gray, 76% cloud",
+      "63% chance of snow or rain"
+     ],
+     "wind": 26,
+     "gust": 59,
+     "clouds": 76,
+     "precip": 63,
+     "chill": 10,
+     "temp": 26,
+     "summit_wind": 28
+    },
+    {
+     "hour": 10,
+     "color": "red",
+     "parts": {
+      "wind": "green",
+      "clouds": "yellow",
+      "precip": "yellow",
+      "gusts": "yellow",
+      "base": "green"
+     },
+     "why": [
+      "fresh snow blowing around"
+     ],
+     "wind": 16,
+     "gust": 37,
+     "clouds": 59,
+     "precip": 36,
+     "chill": 13,
+     "temp": 26,
+     "summit_wind": 15
+    },
+    {
+     "hour": 11,
+     "color": "red",
+     "parts": {
+      "wind": "green",
+      "clouds": "yellow",
+      "precip": "yellow",
+      "gusts": "yellow",
+      "base": "green"
+     },
+     "why": [
+      "fresh snow blowing around"
+     ],
+     "wind": 16,
+     "gust": 37,
+     "clouds": 59,
+     "precip": 36,
+     "chill": 15,
+     "temp": 27,
+     "summit_wind": 15
+    },
+    {
+     "hour": 12,
+     "color": "red",
+     "parts": {
+      "wind": "green",
+      "clouds": "yellow",
+      "precip": "yellow",
+      "gusts": "yellow",
+      "base": "green"
+     },
+     "why": [
+      "fresh snow blowing around"
+     ],
+     "wind": 16,
+     "gust": 37,
+     "clouds": 59,
+     "precip": 36,
+     "chill": 16,
+     "temp": 28,
+     "summit_wind": 15
+    },
+    {
+     "hour": 13,
+     "color": "yellow",
+     "parts": {
+      "wind": "green",
+      "clouds": "yellow",
+      "precip": "yellow",
+      "gusts": "green",
+      "base": "green"
+     },
+     "why": [
+      "59% cloud",
+      "36% chance of snow or rain"
+     ],
+     "wind": 10,
+     "gust": 26,
+     "clouds": 59,
+     "precip": 36,
+     "chill": 19,
+     "temp": 28,
+     "summit_wind": 10
+    },
+    {
+     "hour": 14,
+     "color": "yellow",
+     "parts": {
+      "wind": "green",
+      "clouds": "yellow",
+      "precip": "yellow",
+      "gusts": "green",
+      "base": "green"
+     },
+     "why": [
+      "59% cloud",
+      "36% chance of snow or rain"
+     ],
+     "wind": 10,
+     "gust": 26,
+     "clouds": 59,
+     "precip": 36,
+     "chill": 19,
+     "temp": 28,
+     "summit_wind": 10
+    },
+    {
+     "hour": 15,
+     "color": "yellow",
+     "parts": {
+      "wind": "green",
+      "clouds": "yellow",
+      "precip": "yellow",
+      "gusts": "green",
+      "base": "green"
+     },
+     "why": [
+      "59% cloud",
+      "36% chance of snow or rain"
+     ],
+     "wind": 10,
+     "gust": 26,
+     "clouds": 59,
+     "precip": 36,
+     "chill": 17,
+     "temp": 27,
+     "summit_wind": 10
+    }
+   ],
+   "color": "red",
+   "nws": "Snow Likely and Breezy",
+   "fact": "LODGE-MON04-DAY"
+  }
+ ]
+}
