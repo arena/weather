@@ -50,6 +50,11 @@
    "Snow Squall Warning",
    "Flash Flood Warning",
    "Dust Storm Warning"
+  ],
+  "short": "Reno",
+  "color_hours": [
+   0,
+   24
   ]
  },
  "rose": {
@@ -107,7 +112,8 @@
   "hours": [
    9,
    16
-  ]
+  ],
+  "short": "Mt. Rose"
  },
  "donner": {
   "kind": "pass",
@@ -175,6 +181,11 @@
    "Snow Squall Warning",
    "High Wind Warning",
    "Flash Flood Warning"
+  ],
+  "short": "Donner",
+  "color_hours": [
+   0,
+   24
   ]
  },
  "sf": {
@@ -214,6 +225,11 @@
    "Flash Flood Warning",
    "Extreme Wind Warning",
    "Tsunami Warning"
+  ],
+  "short": "SF",
+  "color_hours": [
+   0,
+   24
   ]
  }
 }

@@ -3,7 +3,7 @@
 Two pages, rebuilt each morning and served by GitHub Pages:
 
 - **Facts**, https://sconover.github.io/weather/facts/ : `build.py` fetches, checks and lays out the numbers. No judgment.
-- **Outlook**, https://sconover.github.io/weather/ : `judge.py` colors each hour for four questions, with the limits in `rules.json`: is it fine to drive in Reno (`reno`), is it a good time to ski Mt. Rose (`rose`), is it fine to drive I-80 over Donner Pass (`donner`), and is it fine to drive in San Francisco (`sf`)? It reads only the facts, plus `log/liquid.json`, its own memory of recent rain. Then you review it.
+- **Outlook**, https://sconover.github.io/weather/ : `judge.py` colors each hour for four questions, with the limits in `rules.json`: is it fine to drive in Reno (`reno`), is it a good time to ski Mt. Rose (`rose`), is it fine to drive I-80 over Donner Pass (`donner`), and is it fine to drive in San Francisco (`sf`)? The table at the top shows today and tomorrow, 24 hours each, from the same colors as the sections below it. Driving is colored at every hour, skiing only from 9 am to 4 pm. A dot means the hour has passed or does not matter. A change in your review shows in both. It reads only the facts, plus `log/liquid.json`, its own memory of recent rain. Then you review it.
 
 The scripts make every number and every first color. You are the reviewer and the mechanic. Most days you look, agree and stop.
 

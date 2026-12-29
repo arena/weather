@@ -113,6 +113,17 @@ class DrivePass(unittest.TestCase):
         self.assertEqual(self.at(3)[0],"green"); self.assertEqual([self.at(i,bad=8)[0] for i in(5,6,7,8,9)],["green","red","red","red","green"])
         k,w=self.at(8,bad=8,place="BLUE"); self.assertEqual(k,"red"); self.assertIn("Blue Canyon",w[0]); self.assertEqual(self.at(23)[0],"yellow")
     def test_chain_report_lasts(self): r={**self.CLEAR,"ROAD-I80-EB-CHAINS":"R1"}; self.assertEqual([self.at(i,r)[0] for i in(0,5,6,17,18)],["red","red","yellow","yellow","green"])
+class Glance(unittest.TestCase):
+    ALL=json.loads((pathlib.Path(J.__file__).parent/"rules.json").read_text())
+    P=dict(days=[dict(date="2027-01-02",hours=[dict(hour=h,color="green",why=[]) for h in(9,10)])])
+    def test_blank_where_it_does_not_matter(self):
+        g=J.glance(self.P,"2027-01-02",lambda d,h:h["color"]); self.assertEqual(len(g),24); self.assertEqual([i for i,x in enumerate(g) if x],[9,10]); self.assertEqual(J.glance(self.P,"2027-01-03",None),[None]*24)
+    def test_uses_the_reviewed_color(self): self.assertEqual([x[0] for x in J.glance(self.P,"2027-01-02",lambda d,h:"red" if h["hour"]==9 else h["color"]) if x],["red","green"])
+    def test_night(self): self.assertEqual([h for h in range(24) if not J.night(h)],list(range(8,20)))
+    def test_hours_covered(self):
+        for k in("reno","donner","sf"): self.assertEqual(self.ALL[k]["color_hours"],[0,24])
+        self.assertNotIn("color_hours",self.ALL["rose"])
+    def test_section_keeps_its_hours(self): self.assertEqual([h["hour"] for h in J.shown(dict(hours=[dict(hour=i) for i in range(24)]),self.ALL["reno"])],list(range(6,22)))
 class Rain(unittest.TestCase):
     def rows(self,h0,v): 
         from datetime import timedelta
