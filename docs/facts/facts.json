@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-28T22:12:47-08:00",
+ "fetched": "2026-12-28T22:17:36-08:00",
  "resort": {
   "RESORT-NEWSNOW": "Not given",
   "RESORT-STORM": "30-32 in",
@@ -203,9 +203,9 @@
   },
   "OBS-SUMMIT": {
    "station": "HELL HOLE (HLLC1), 5,240 ft",
-   "temp": "32°F",
+   "temp": "30°F",
    "wind": "W 5 mph",
-   "read_at": "Mon Dec 28 9:09 pm",
+   "read_at": "Mon Dec 28 10:09 pm",
    "flag": "Station is 1,955 ft below the forecast point"
   },
   "OBS-DONNER": {
