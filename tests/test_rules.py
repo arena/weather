@@ -3,7 +3,7 @@ import json,unittest,pathlib,copy
 from datetime import datetime
 import judge as J
 from resort_note import mountain_note
-RULES=json.loads((pathlib.Path(J.__file__).parent/"rules.json").read_text()); RENO=RULES["reno"]; RULES=RULES["rose"]
+RULES=json.loads((pathlib.Path(J.__file__).parent/"rules.json").read_text()); RENO=RULES["reno"]; SF=RULES["sf"]; RULES=RULES["rose"]
 T=datetime(2027,1,2,11); CORE=RULES["core_lifts"]
 def go(first=True,base=48,lifts=None,new=0,alerts=(),**k):
     h=dict(wind=8,gust=None,clouds=20,precip=0,liquid24=0,time=T); h.update(k)
@@ -66,6 +66,18 @@ class Drive(unittest.TestCase):
     def test_alerts(self):
         w=lambda n:[dict(name=n,start="2027-01-02T10:00:00-08:00",end="2027-01-02T18:00:00-08:00")]
         self.color("yellow",w("Wind Advisory")); self.color("red",w("Winter Storm Warning")); self.color("green",w("Winter Storm Watch")); self.color("green",w("Lake Wind Advisory")); self.color("green",w("Wind Advisory"),time=datetime(2027,1,2,19))
+class DriveSF(unittest.TestCase):
+    def color(self,want,alerts=(),**k):
+        h=dict(temp=55,wind=5,gust=None,precip=0,liquid=0.0,wet=None,weather="",time=T); h.update(k); r=J.score_drive(h,list(alerts),SF); self.assertEqual(r[0],want,(k,r)); self.assertTrue(want=="green" or r[2])
+    def test_no_ice_rule(self): self.color("green",temp=30,wet=2.0); self.color("green",temp=None); self.color("green",temp=33,wet=None)
+    def test_same_as_reno_otherwise(self):
+        self.color("green",liquid=.03,precip=95,weather="rain"); self.color("yellow",liquid=.05,precip=95,weather="rain"); self.color("green",wind=29,gust=44); self.color("yellow",wind=30); self.color("yellow",gust=45); self.color("red",wind=40); self.color("red",gust=58)
+        for k in("limits","heavy_rain_inches_per_hour","hours","snow"): self.assertEqual(SF[k],RENO[k])
+    def test_missing(self):
+        for f in("wind","precip","liquid"): self.color("yellow",**{f:None})
+    def test_alerts(self):
+        w=lambda n:[dict(name=n,start=None,end=None)]
+        self.color("red",w("High Wind Warning")); self.color("yellow",w("Wind Advisory")); self.color("green",w("Coastal Flood Advisory")); self.color("green",w("Flood Watch"))
 class Rain(unittest.TestCase):
     def rows(self,h0,v): 
         from datetime import timedelta

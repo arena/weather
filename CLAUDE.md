@@ -3,7 +3,7 @@
 Two pages, rebuilt each morning and served by GitHub Pages:
 
 - **Facts**, https://sconover.github.io/weather/facts/ : `build.py` fetches, checks and lays out the numbers. No judgment.
-- **Outlook**, https://sconover.github.io/weather/ : `judge.py` colors each hour for two questions, with the limits in `rules.json`: is it fine to drive in Reno (`reno`), and is it a good time to ski Mt. Rose (`rose`)? It reads only the facts, plus `log/liquid.json`, its own memory of recent rain. Then you review it.
+- **Outlook**, https://sconover.github.io/weather/ : `judge.py` colors each hour for three questions, with the limits in `rules.json`: is it fine to drive in Reno (`reno`), is it a good time to ski Mt. Rose (`rose`), and is it fine to drive in San Francisco (`sf`)? It reads only the facts, plus `log/liquid.json`, its own memory of recent rain. Then you review it.
 
 The scripts make every number and every first color. You are the reviewer and the mechanic. Most days you look, agree and stop.
 
@@ -27,13 +27,15 @@ Read the CHECKUP lines, `docs/colors.json`, `docs/facts/facts.json` and the last
 
 What the owner wants, driving in Reno: clouds, heat, cold and light rain are all fine. Heavier rain, snow in the mix or steady 30 mph wind means think first. Red is for when ice on the streets is likely and he should not be out. Roads can be icy on a clear morning after a wet night, so check the rain in the past 12 hours. No source reports the streets themselves.
 
-What the owner wants, skiing: bluebird days. Some wind is fine, like a flapping jacket. Snow blown in the face, gray skies and falling snow are not. Cold does not matter. For both, green means very sure it is good. Red means very sure it is bad.
+What the owner wants, driving in San Francisco: the same as Reno, but streets there do not ice up, so there is no ice rule. Surf, beach and coastal flood alerts rarely matter to a driver. Mention one only if it closes streets.
+
+What the owner wants, skiing: bluebird days. Some wind is fine, like a flapping jacket. Snow blown in the face, gray skies and falling snow are not. Cold does not matter. For all three, green means very sure it is good. Red means very sure it is bad.
 
 Review file:
 
     {"facts_fetched": "copied from docs/colors.json",
      "verdict": "ok | adjusted | fixed | problem",
-     "summary": "Two to four plain sentences for the owner. Reno driving first, then skiing: when to go, when not, and why.",
+     "summary": "Three to five plain sentences for the owner, up to 700 characters. Reno driving first, then skiing, then San Francisco: when to go, when not, and why.",
      "changes": [{"place": "rose", "day": "2027-01-02", "hours": [9, 10], "to": "yellow", "kind": "judgment", "why": "Resort reports a wind hold", "evidence": ["RESORT-NOTE"]}],
      "concerns": ["Anything the owner should know is doubtful"],
      "proposals": ["A limit you would change, with the days that show why"]}

@@ -1,6 +1,7 @@
 {
  "about": "The owner's limits. Only the owner changes these numbers.",
  "reno": {
+  "kind": "drive",
   "about": "Is it fine to drive in Reno? Clouds, heat and cold do not matter on dry roads. Light rain is fine.",
   "place": "RENO",
   "title": "Driving in Reno",
@@ -52,6 +53,7 @@
   ]
  },
  "rose": {
+  "kind": "ski",
   "about": "A good ski day: sunny, not too windy, open lifts, solid base. Cold does not matter.",
   "place": "LODGE",
   "title": "Mt. Rose skiing",
@@ -105,6 +107,45 @@
   "hours": [
    9,
    16
+  ]
+ },
+ "sf": {
+  "kind": "drive",
+  "about": "Is it fine to drive in San Francisco? Same as Reno, but streets there do not ice up, so there is no ice rule.",
+  "place": "SF",
+  "title": "Driving in San Francisco",
+  "hours": [
+   6,
+   22
+  ],
+  "hourly_days": 2,
+  "station": "OBS-SF",
+  "snow": {
+   "likely_percent": 50,
+   "red_max_temp": 32
+  },
+  "heavy_rain_inches_per_hour": 0.05,
+  "limits": {
+   "wind": {
+    "yellow_min": 30,
+    "red_min": 40
+   },
+   "gusts": {
+    "yellow_min": 45,
+    "red_min": 58
+   }
+  },
+  "yellow_alerts": [
+   "Wind Advisory",
+   "Dense Fog Advisory",
+   "Flood Advisory",
+   "Flood Warning"
+  ],
+  "red_alerts": [
+   "High Wind Warning",
+   "Flash Flood Warning",
+   "Extreme Wind Warning",
+   "Tsunami Warning"
   ]
  }
 }

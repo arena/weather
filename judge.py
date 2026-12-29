@@ -49,12 +49,14 @@ def active(alerts,names,t):
         if a["name"] in names and (s is None or t>=s-timedelta(minutes=59)) and (e is None or t<e): return a["name"]
 def score_drive(h,alerts,rules):
     """h: temp, wind, gust, precip, liquid, wet, weather, time. wet: inches in the past hours, None if not known."""
-    c={}; why=[]; t=h["temp"]; W=rules["wet_road"]; I=rules["ice_temp"]; S=rules["snow"]; L=rules["limits"]; p=h["precip"]
+    c={}; why=[]; t=h["temp"]; W=rules.get("wet_road"); I=rules.get("ice_temp"); S=rules["snow"]; L=rules["limits"]; p=h["precip"]
     def put(k,col,msg=""):
         if k not in c or RANK[col]>RANK[c[k]]: c[k]=col
         if col!=G: why.append((col,msg))
-    put("ice",G); put("snow",G)
-    if t is None: put("ice",Y,"temperature unknown")
+    put("snow",G)
+    if I: put("ice",G)
+    if not I: pass
+    elif t is None: put("ice",Y,"temperature unknown")
     elif h["wet"] is None:
         if t<=I["yellow_max"]: put("ice",Y,"near freezing, recent rain unknown")
     elif h["wet"]>=W["liquid_inches"]:
@@ -62,7 +64,7 @@ def score_drive(h,alerts,rules):
         elif t<=I["yellow_max"]: put("ice",Y,f"ice possible, wet roads at {t}°F")
     if p is None: put("snow",Y,"chance of rain or snow unknown")
     else:
-        if re.search(r"freezing|sleet|ice pellets",h["weather"]): put("ice",R if p>=S["likely_percent"] else Y,"freezing rain or sleet")
+        if re.search(r"freezing|sleet|ice pellets",h["weather"]): put("ice" if I else "snow",R if p>=S["likely_percent"] else Y,"freezing rain or sleet")
         if "snow" in h["weather"] and p>=S["likely_percent"]: put("snow",R if t is not None and t<=S["red_max_temp"] else Y,"snow likely" if t is not None and t<=S["red_max_temp"] else "snow in the mix")
     if h["liquid"] is None: put("rain",Y,"rain amount unknown")
     else: put("rain",Y if h["liquid"]>=rules["heavy_rain_inches_per_hour"] and c["snow"]==G else G,"steady rain")
@@ -97,14 +99,14 @@ def colors(f,H,rules,liquid):
     rs=f["resort"]; base=nums(rs.get("RESORT-BASE")); new=nums(rs.get("RESORT-NEWSNOW")); q=rules["rose"]
     ctx=dict(base=min(base) if base else None,new_snow=max(new) if new else None,lifts=lifts(rs,q["core_lifts"]))
     top={h["time"]:h["wind"] for h in parse(H[q["also_show_wind_from"]])}
-    for name in("reno","rose"):
+    for name in [k for k,v in rules.items() if isinstance(v,dict)]:
         q=rules[name]; pl=q["place"]; a,z=q["hours"]; al=[x for x in f["alerts"] if x["place"]==pl]; days=[]
         for h in parse(H[pl]):
             if not a<=h["time"].hour<z or h["time"]<now: continue
             d=h["time"].date().isoformat()
             if not days or days[-1]["date"]!=d: days.append(dict(date=d,label=h["time"].strftime("%A, %B ")+str(h["time"].day),hours=[]))
-            if name=="reno":
-                h["wet"]=past(liquid[pl],h["time"],q["wet_road"]["past_hours"]); c,parts,why=score_drive(h,al,q)
+            if q["kind"]=="drive":
+                h["wet"]=past(liquid[pl],h["time"],q["wet_road"]["past_hours"]) if "wet_road" in q else None; c,parts,why=score_drive(h,al,q)
             else:
                 h["liquid24"]=past(liquid[pl],h["time"],24,False); h["summit_wind"]=top.get(h["time"]); c,parts,why=score_hour(h,{**ctx,"alerts":al,"first_day":len(days)==1},q)
             days[-1]["hours"].append(dict(hour=h["time"].hour,color=c,parts=parts,why=why,**{k:v for k,v in h.items() if k!="time"}))
@@ -133,12 +135,13 @@ def checkup(f,H,A,allrules,prev):
         old=[x for x in prev if x["resort_updated"]==f["resort_updated"]]
         if old and now-datetime.fromisoformat(old[0]["at"]).replace(tzinfo=None)>timedelta(hours=30): say(f"ODD the resort report has not changed since {old[0]['at']}.")
         if len(prev)>=14 and len({x["first_color"] for x in prev[-14:]})==1: say(f"ODD the last 14 runs all came out {prev[-1]['first_color']}.")
-    q=allrules["reno"]; st=f["stations"].get(q["station"],{}); t=nums(st.get("temp")); cur=H[q["place"]][0]
-    if t and "Stale" not in st.get("flag",""):
-        t=int(re.match(r"-?\d+",st["temp"])[0]); say(f"INFO Reno station {t}°F at {st['read_at']}. Forecast for this hour: {cur['Temp °F']}°F.")
-        if cur["Temp °F"]!="" and abs(t-int(cur["Temp °F"]))>8: say("ODD Reno station and forecast differ by more than 8 degrees.")
+    for q in [v for v in allrules.values() if isinstance(v,dict) and v["kind"]=="drive"]:
+        st=f["stations"].get(q["station"],{}); cur=H[q["place"]][0]; m=re.match(r"-?\d+",st.get("temp",""))
+        if m and "Stale" not in st.get("flag",""):
+            say(f"INFO {q['place']} station {m[0]}°F at {st['read_at']}. Forecast for this hour: {cur['Temp °F']}°F.")
+            if cur["Temp °F"]!="" and abs(int(m[0])-int(cur["Temp °F"]))>8: say(f"ODD {q['place']} station and forecast differ by more than 8 degrees.")
     if any(h["wet"] is None for h in A["places"]["reno"]["days"][0]["hours"]): say("ODD recent rain in Reno is not known, so near-freezing hours are yellow.")
-    used={"RENO":q["red_alerts"]+q["yellow_alerts"],"LODGE":rules["red_alerts"]}
+    used={v["place"]:v["red_alerts"]+v.get("yellow_alerts",[]) for v in allrules.values() if isinstance(v,dict)}
     for a in f["alerts"]:
         if a["place"] in used and a["name"] not in used[a["place"]]: say(f"INFO no rule uses {a['id']}: {a['name']}, {a['start']} to {a['end']}.")
     n=sum(v.startswith("Unknown") for v in f["resort"].values())
@@ -175,7 +178,7 @@ def render(f,C,rules,rv):
         for h in c["hours"]: ch[(c["place"],c["day"],h)]=c
     fin=lambda p,d,h: ch[(p,d["date"],h["hour"])]["to"] if (p,d["date"],h["hour"]) in ch else h["color"]
     chip=lambda c,extra="":f'<span class="c {c}" title="{WORD[c]}"><span aria-hidden="true">{MARK[c]}</span><span class="sr">{WORD[c]}</span>{extra}</span>'
-    calm=dict(reno="roads look fine",rose="sunny, calm enough, open")
+    calm=dict(reno="roads look fine",sf="roads look fine",rose="sunny, calm enough, open")
     def runs(p,d):
         o=[]
         for h in d["hours"]:
@@ -186,6 +189,7 @@ def render(f,C,rules,rv):
         return o
     ROWS=dict(reno=[("Temp, °F","ice","temp"),("Rain, past 12 h, in","ice","wet"),("Snow or rain, %","snow","precip"),("This hour, in","rain","liquid"),("Wind, mph","wind","wind"),("Gusts, mph","gusts","gust")],
         rose=[("Wind, mph","wind","wind"),("Gusts, mph","gusts","gust"),("Clouds, %","clouds","clouds"),("Snow or rain, %","precip","precip"),("Wind chill, °F",None,"chill"),("Summit wind, mph",None,"summit_wind")])
+    ROWS["sf"]=[("Temp, °F",None,"temp")]+ROWS["reno"][2:]
     val=lambda v:"–" if v is None else f"{v:.2f}" if isinstance(v,float) else v
     def block(p):
         P=C["places"][p]; q=rules[p]; o=f'<section id="{p}"><h2>{E(q["title"])}</h2><p class="nws">One mark per hour from {hh(q["hours"][0])} to {hh(q["hours"][1])}. Later days are less certain.</p><div class="scroll"><table class="wk"><tbody>'
@@ -197,9 +201,9 @@ def render(f,C,rules,rv):
             for lab,k,f_ in ROWS[p]: o+=f'<tr><th scope="row">{lab}</th>'+"".join(f'<td class="{h["parts"].get(k,"") if k else ""}">{val(h[f_])}</td>' for h in hs)+"</tr>"
             o+="</tbody></table></div></details>"
         if p=="rose": o+=f'<p class="fine">Base {val(P["base"])} in at the low end. {E("; ".join(f"{k}: {v}" for k,v in P["lifts"].items()))}. Resort report: {E(P["resort_updated"])}. Lift status counts only for the first day shown.</p>'
-        else: o+='<p class="fine">No source here reports the state of Reno streets. Ice is worked out from air temperature and recent rain or snow.</p>'
+        elif p=="reno": o+='<p class="fine">No source here reports the state of Reno streets. Ice is worked out from air temperature and recent rain or snow.</p>'
         return o+"</section>"
-    b=block("reno")+block("rose")
+    b="".join(block(p) for p in C["places"])
     if rv:
         note=f'<p class="sum">{E(rv["summary"])}</p><p class="by">Reviewed by Claude: {dict(ok="no changes",adjusted="colors adjusted, marked *",fixed="something was repaired",problem="problem found")[rv["verdict"]]}.</p>'
         if rv["verdict"]=="problem": note='<p class="bad">Claude found a problem. Do not rely on the colors below.</p>'+note
@@ -208,19 +212,22 @@ def render(f,C,rules,rv):
     at=datetime.fromisoformat(f["fetched"]); when=at.strftime("%A, %B ")+f"{at.day}, "+at.strftime("%I:%M %p").lstrip("0").lower()
     q=rules["rose"]; B=q["base_inches"]; tr=lambda *c:"<tr><th scope=row>"+c[0]+"</th>"+"".join(f"<td>{x}</td>" for x in c[1:])+"</tr>"; hd="<thead><tr><th></th><th>Go</th><th>Your call</th><th>No</th></tr></thead>"
     rose="".join(tr(E(x["label"]),f"{x['green_max']}{'%' if x['unit']=='%' else ' mph'} or less",f"{x['green_max']+1} to {x['red_min']-1}",f"{x['red_min']} or more") for x in q["limits"].values())+tr("Base depth",f"{B['green_min']} in or more",f"{B['red_below']} to {B['green_min']-1}",f"Under {B['red_below']}")+tr("Core lifts","All open or scheduled","Some closed or unknown","All closed")
-    n=rules["reno"]; I=n["ice_temp"]; w,g=n["limits"]["wind"],n["limits"]["gusts"]; k=n["snow"]; hr=n["heavy_rain_inches_per_hour"]
-    reno=tr("Ice, when roads are wet",f"Above {I['yellow_max']}°F",f"{I['red_max']+1} to {I['yellow_max']}°F",f"{I['red_max']}°F or below, or freezing rain")+tr("Snow","Not likely",f"Likely, above {k['red_max_temp']}°F",f"Likely, at {k['red_max_temp']}°F or below")+tr("Rain",f"Under {hr} in an hour",f"{hr} or more","Never by itself")+tr("Wind",f"Under {w['yellow_min']} mph",f"{w['yellow_min']} to {w['red_min']-1}",f"{w['red_min']} or more")+tr("Gusts",f"Under {g['yellow_min']} mph",f"{g['yellow_min']} to {g['red_min']-1}",f"{g['red_min']} or more")
+    def drive(n):
+        w,g=n["limits"]["wind"],n["limits"]["gusts"]; k=n["snow"]; hr=n["heavy_rain_inches_per_hour"]; I=n.get("ice_temp"); W=n.get("wet_road")
+        o=tr("Ice, when roads are wet",f"Above {I['yellow_max']}°F",f"{I['red_max']+1} to {I['yellow_max']}°F",f"{I['red_max']}°F or below, or freezing rain") if I else ""
+        o+=tr("Rain",f"Under {hr} in an hour",f"{hr} or more","Never by itself")+tr("Wind",f"Under {w['yellow_min']} mph",f"{w['yellow_min']} to {w['red_min']-1}",f"{w['red_min']} or more")+tr("Gusts",f"Under {g['yellow_min']} mph",f"{g['yellow_min']} to {g['red_min']-1}",f"{g['red_min']} or more")+tr("Snow","Not likely",f"Likely, above {k['red_max_temp']}°F",f"Likely, at {k['red_max_temp']}°F or below")
+        return f'<h3>{E(n["title"])}</h3><div class="scroll"><table>{hd}<tbody>{o}</tbody></table></div><p>'+(f"Roads count as wet after {W['liquid_inches']} inches in the past {W['past_hours']} hours. " if W else "There is no ice rule here. ")+f"Yellow alerts: {E(', '.join(n['yellow_alerts']).lower())}. Red alerts: {E(', '.join(n['red_alerts']).lower())}.</p>"
     css=""":root{color-scheme:light dark;--bg:light-dark(#fff,#101214);--ink:light-dark(#14181c,#eef1f3);--mute:light-dark(#59626b,#a3adb6);--line:light-dark(#dde2e6,#30363c);--g:light-dark(#0b7a3b,#3ecb78);--y:light-dark(#8f5c00,#f5bd3d);--r:light-dark(#c01f2e,#ff7480);--gb:light-dark(#d8f3e1,#123822);--yb:light-dark(#ffecbd,#40300a);--rb:light-dark(#fbdadd,#45171c)}
 *{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}main{max-width:860px;margin:auto;padding:24px 16px 64px}
 h1{font-size:34px;line-height:1.1;margin:0 0 4px}h2{font-size:22px;margin:36px 0 2px}p{margin:6px 0;max-width:68ch}.by,.nws,.fine{color:var(--mute);font-size:14px}.sum{font-size:19px;line-height:1.45;margin:18px 0 6px}
 .bad,#old{background:var(--rb);color:var(--r);font-weight:700;padding:10px 14px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center}th{font-weight:600;font-size:14px;white-space:nowrap}th[scope=row]{text-align:left}
 .green{color:var(--g);background:var(--gb)}.yellow{color:var(--y);background:var(--yb)}.red{color:var(--r);background:var(--rb)}.c{position:relative;display:inline-block;min-width:30px;padding:2px 6px;border-radius:5px;text-align:center;font-weight:700}.strip{white-space:nowrap}.strip .c{min-width:19px;padding:2px 3px;margin-right:2px;font-size:12px;border-radius:3px}.wk td:last-child{text-align:left;font-size:14px}.hr th[scope=row]{position:sticky;left:0;background:var(--bg);z-index:1}h3{font-size:16px;margin:18px 0 4px}
 ul{padding:0;list-style:none}li{margin:7px 0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}a{color:inherit}details{margin-top:18px}.rules{margin-top:36px}@media(max-width:640px){.wk tr{display:grid;grid-template-columns:1fr;border-bottom:1px solid var(--line);padding:6px 0}.wk th,.wk td{border:0;padding:2px 0;text-align:left}.wk .strip .c{min-width:18px;padding:2px 0;margin-right:2px}}summary{cursor:pointer;font-weight:700}"""
-    return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Reno and Mt. Rose outlook</title><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><style>{css}</style></head><body data-at="{E(f['fetched'])}"><main>
-<h1>Reno and Mt. Rose</h1><p class="by">Facts fetched {when} Pacific. <a href="facts/">See the facts</a></p><p id="old" hidden></p>{note}
-<p class="fine">{chip(G)} go &nbsp; {chip(Y)} your call &nbsp; {chip(R)} no &nbsp;&nbsp; <a href="#reno">Reno</a> &nbsp; <a href="#rose">Mt. Rose</a></p>
+    return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Weather outlook</title><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><style>{css}</style></head><body data-at="{E(f['fetched'])}"><main>
+<h1>Weather outlook</h1><p class="by">Facts fetched {when} Pacific. <a href="facts/">See the facts</a></p><p id="old" hidden></p>{note}
+<p class="fine">{chip(G)} go &nbsp; {chip(Y)} your call &nbsp; {chip(R)} no &nbsp;&nbsp; <a href="#reno">Reno</a> &nbsp; <a href="#rose">Mt. Rose</a> &nbsp; <a href="#sf">San Francisco</a></p>
 {b}
-<details class="rules"><summary>The rules</summary><p>The worst color wins. Missing data is never green.</p><h3>Driving in Reno</h3><div class="scroll"><table>{hd}<tbody>{reno}</tbody></table></div><p>Roads count as wet after {n['wet_road']['liquid_inches']} inches in the past {n['wet_road']['past_hours']} hours. Yellow alerts: {E(', '.join(n['yellow_alerts']).lower())}. Red alerts: {E(', '.join(n['red_alerts']).lower())}.</p>
+<details class="rules"><summary>The rules</summary><p>The worst color wins. Missing data is never green.</p>{drive(rules["reno"])}{drive(rules["sf"])}
 <h3>Mt. Rose skiing</h3><div class="scroll"><table>{hd}<tbody>{rose}</tbody></table></div><p>Fresh snow with gusts of {q['blowing_snow']['gust_mph']} mph or more drops an hour one step. Red alerts: {E(', '.join(q['red_alerts']).lower())}. Wind chill and summit wind are shown but do not count.</p></details>
 </main><script>{{const p=document.getElementById('old'),h=(Date.now()-Date.parse(document.body.dataset.at))/36e5;if(h>26){{p.hidden=false;p.textContent=`This page is ${{Math.floor(h)}} hours old. The latest run was missed or failed.`}}}}</script></body></html>"""
 def main(a):
@@ -232,7 +239,7 @@ def main(a):
         print("CHECKUP"); [print("-",x) for x in checkup(f,H,C,rules,prev)]
         for n,v in P.items():
             for d in v["days"]: print(n,d["date"],"".join(h["color"][0].upper() for h in d["hours"]),"|",d["nws"],"|",list(dict.fromkeys(re.sub(r"\d+","#",w) for h in d["hours"] for w in h["why"]))[:5])
-        rules=rules["rose"]; reno=P["reno"]["days"][0]; C=P["rose"]; cur=H[rules["place"]][0]; prev.append(dict(at=f["fetched"],resort_updated=f["resort_updated"],base=C["base"],first_day=C["days"][0]["date"],first_color=C["days"][0]["color"],reno_day=reno["date"],reno_hours="".join(h["color"][0] for h in reno["hours"]),hours="".join(h["color"][0] for h in C["days"][0]["hours"]),lodge_wind=cur["Wind mph"],lodge_gust=cur["Gust mph"],summit_wind=H[rules["also_show_wind_from"]][0]["Wind mph"],station=f["stations"].get(rules["station"],{}).get("wind"),station_at=f["stations"].get(rules["station"],{}).get("read_at")))
+        rules=rules["rose"]; reno=P["reno"]["days"][0]; C=P["rose"]; cur=H[rules["place"]][0]; prev.append(dict(at=f["fetched"],resort_updated=f["resort_updated"],base=C["base"],first_day=C["days"][0]["date"],first_color=C["days"][0]["color"],reno_day=reno["date"],reno_hours="".join(h["color"][0] for h in reno["hours"]),sf_day=P["sf"]["days"][0]["date"],sf_hours="".join(h["color"][0] for h in P["sf"]["days"][0]["hours"]),hours="".join(h["color"][0] for h in C["days"][0]["hours"]),lodge_wind=cur["Wind mph"],lodge_gust=cur["Gust mph"],summit_wind=H[rules["also_show_wind_from"]][0]["Wind mph"],station=f["stations"].get(rules["station"],{}).get("wind"),station_at=f["stations"].get(rules["station"],{}).get("read_at")))
         p.write_text("".join(json.dumps(x)+"\n" for x in prev)); return 0
     if a[:1]==["page"]:
         rv=None

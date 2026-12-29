@@ -11,8 +11,8 @@
        "hour": 6,
        "color": "green",
        "parts": {
-        "ice": "green",
         "snow": "green",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -32,8 +32,8 @@
        "hour": 7,
        "color": "green",
        "parts": {
-        "ice": "green",
         "snow": "green",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -53,8 +53,8 @@
        "hour": 8,
        "color": "green",
        "parts": {
-        "ice": "green",
         "snow": "green",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -74,8 +74,8 @@
        "hour": 9,
        "color": "green",
        "parts": {
-        "ice": "green",
         "snow": "green",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -95,8 +95,8 @@
        "hour": 10,
        "color": "green",
        "parts": {
-        "ice": "green",
         "snow": "green",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -116,8 +116,8 @@
        "hour": 11,
        "color": "green",
        "parts": {
-        "ice": "green",
         "snow": "green",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -137,8 +137,8 @@
        "hour": 12,
        "color": "green",
        "parts": {
-        "ice": "green",
         "snow": "green",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -158,8 +158,8 @@
        "hour": 13,
        "color": "green",
        "parts": {
-        "ice": "green",
         "snow": "green",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -179,8 +179,8 @@
        "hour": 14,
        "color": "green",
        "parts": {
-        "ice": "green",
         "snow": "green",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -200,8 +200,8 @@
        "hour": 15,
        "color": "green",
        "parts": {
-        "ice": "green",
         "snow": "green",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -221,8 +221,8 @@
        "hour": 16,
        "color": "green",
        "parts": {
-        "ice": "green",
         "snow": "green",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -242,8 +242,8 @@
        "hour": 17,
        "color": "green",
        "parts": {
-        "ice": "green",
         "snow": "green",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -263,8 +263,8 @@
        "hour": 18,
        "color": "green",
        "parts": {
-        "ice": "green",
         "snow": "green",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -284,8 +284,8 @@
        "hour": 19,
        "color": "yellow",
        "parts": {
-        "ice": "green",
         "snow": "yellow",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -307,8 +307,8 @@
        "hour": 20,
        "color": "yellow",
        "parts": {
-        "ice": "green",
         "snow": "yellow",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -330,8 +330,8 @@
        "hour": 21,
        "color": "yellow",
        "parts": {
-        "ice": "green",
         "snow": "yellow",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -362,8 +362,8 @@
        "hour": 6,
        "color": "yellow",
        "parts": {
-        "ice": "green",
         "snow": "yellow",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -385,8 +385,8 @@
        "hour": 7,
        "color": "yellow",
        "parts": {
-        "ice": "green",
         "snow": "yellow",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -408,8 +408,8 @@
        "hour": 8,
        "color": "yellow",
        "parts": {
-        "ice": "green",
         "snow": "yellow",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -431,8 +431,8 @@
        "hour": 9,
        "color": "yellow",
        "parts": {
-        "ice": "green",
         "snow": "yellow",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -454,8 +454,8 @@
        "hour": 10,
        "color": "yellow",
        "parts": {
-        "ice": "green",
         "snow": "yellow",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -477,8 +477,8 @@
        "hour": 11,
        "color": "yellow",
        "parts": {
-        "ice": "green",
         "snow": "yellow",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -500,8 +500,8 @@
        "hour": 12,
        "color": "yellow",
        "parts": {
-        "ice": "green",
         "snow": "yellow",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -523,8 +523,8 @@
        "hour": 13,
        "color": "yellow",
        "parts": {
-        "ice": "green",
         "snow": "yellow",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -546,8 +546,8 @@
        "hour": 14,
        "color": "yellow",
        "parts": {
-        "ice": "green",
         "snow": "yellow",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -569,8 +569,8 @@
        "hour": 15,
        "color": "yellow",
        "parts": {
-        "ice": "green",
         "snow": "yellow",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -592,8 +592,8 @@
        "hour": 16,
        "color": "yellow",
        "parts": {
-        "ice": "green",
         "snow": "yellow",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -615,8 +615,8 @@
        "hour": 17,
        "color": "yellow",
        "parts": {
-        "ice": "green",
         "snow": "yellow",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -638,8 +638,8 @@
        "hour": 18,
        "color": "yellow",
        "parts": {
-        "ice": "green",
         "snow": "yellow",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -661,8 +661,8 @@
        "hour": 19,
        "color": "yellow",
        "parts": {
-        "ice": "green",
         "snow": "yellow",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -684,8 +684,8 @@
        "hour": 20,
        "color": "yellow",
        "parts": {
-        "ice": "green",
         "snow": "yellow",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -707,8 +707,8 @@
        "hour": 21,
        "color": "yellow",
        "parts": {
-        "ice": "green",
         "snow": "yellow",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -739,8 +739,8 @@
        "hour": 6,
        "color": "yellow",
        "parts": {
-        "ice": "yellow",
         "snow": "yellow",
+        "ice": "yellow",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -763,8 +763,8 @@
        "hour": 7,
        "color": "yellow",
        "parts": {
-        "ice": "yellow",
         "snow": "yellow",
+        "ice": "yellow",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -787,8 +787,8 @@
        "hour": 8,
        "color": "yellow",
        "parts": {
-        "ice": "yellow",
         "snow": "yellow",
+        "ice": "yellow",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -811,8 +811,8 @@
        "hour": 9,
        "color": "yellow",
        "parts": {
-        "ice": "green",
         "snow": "yellow",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -834,8 +834,8 @@
        "hour": 10,
        "color": "yellow",
        "parts": {
-        "ice": "green",
         "snow": "yellow",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -857,8 +857,8 @@
        "hour": 11,
        "color": "yellow",
        "parts": {
-        "ice": "green",
         "snow": "yellow",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -880,8 +880,8 @@
        "hour": 12,
        "color": "yellow",
        "parts": {
-        "ice": "green",
         "snow": "yellow",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -903,8 +903,8 @@
        "hour": 13,
        "color": "yellow",
        "parts": {
-        "ice": "green",
         "snow": "yellow",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -926,8 +926,8 @@
        "hour": 14,
        "color": "yellow",
        "parts": {
-        "ice": "green",
         "snow": "yellow",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -949,8 +949,8 @@
        "hour": 15,
        "color": "yellow",
        "parts": {
-        "ice": "green",
         "snow": "yellow",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -972,8 +972,8 @@
        "hour": 16,
        "color": "yellow",
        "parts": {
-        "ice": "green",
         "snow": "yellow",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -995,8 +995,8 @@
        "hour": 17,
        "color": "yellow",
        "parts": {
-        "ice": "green",
         "snow": "yellow",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -1018,8 +1018,8 @@
        "hour": 18,
        "color": "yellow",
        "parts": {
-        "ice": "green",
         "snow": "yellow",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -1041,8 +1041,8 @@
        "hour": 19,
        "color": "yellow",
        "parts": {
-        "ice": "green",
         "snow": "yellow",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -1064,8 +1064,8 @@
        "hour": 20,
        "color": "yellow",
        "parts": {
-        "ice": "yellow",
         "snow": "yellow",
+        "ice": "yellow",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -1088,8 +1088,8 @@
        "hour": 21,
        "color": "yellow",
        "parts": {
-        "ice": "yellow",
         "snow": "yellow",
+        "ice": "yellow",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -1121,8 +1121,8 @@
        "hour": 6,
        "color": "red",
        "parts": {
-        "ice": "red",
         "snow": "red",
+        "ice": "red",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -1145,8 +1145,8 @@
        "hour": 7,
        "color": "red",
        "parts": {
-        "ice": "red",
         "snow": "red",
+        "ice": "red",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -1169,8 +1169,8 @@
        "hour": 8,
        "color": "red",
        "parts": {
-        "ice": "yellow",
         "snow": "red",
+        "ice": "yellow",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -1192,8 +1192,8 @@
        "hour": 9,
        "color": "yellow",
        "parts": {
-        "ice": "yellow",
         "snow": "yellow",
+        "ice": "yellow",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -1216,8 +1216,8 @@
        "hour": 10,
        "color": "yellow",
        "parts": {
-        "ice": "yellow",
         "snow": "yellow",
+        "ice": "yellow",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -1240,8 +1240,8 @@
        "hour": 11,
        "color": "yellow",
        "parts": {
-        "ice": "green",
         "snow": "yellow",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -1263,8 +1263,8 @@
        "hour": 12,
        "color": "yellow",
        "parts": {
-        "ice": "green",
         "snow": "yellow",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -1286,8 +1286,8 @@
        "hour": 13,
        "color": "yellow",
        "parts": {
-        "ice": "green",
         "snow": "yellow",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -1309,8 +1309,8 @@
        "hour": 14,
        "color": "yellow",
        "parts": {
-        "ice": "green",
         "snow": "yellow",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -1332,8 +1332,8 @@
        "hour": 15,
        "color": "yellow",
        "parts": {
-        "ice": "green",
         "snow": "yellow",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -1355,8 +1355,8 @@
        "hour": 16,
        "color": "yellow",
        "parts": {
-        "ice": "green",
         "snow": "yellow",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -1378,8 +1378,8 @@
        "hour": 17,
        "color": "yellow",
        "parts": {
-        "ice": "green",
         "snow": "yellow",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -1401,8 +1401,8 @@
        "hour": 18,
        "color": "yellow",
        "parts": {
-        "ice": "green",
         "snow": "yellow",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -1424,8 +1424,8 @@
        "hour": 19,
        "color": "yellow",
        "parts": {
-        "ice": "yellow",
         "snow": "yellow",
+        "ice": "yellow",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -1448,8 +1448,8 @@
        "hour": 20,
        "color": "yellow",
        "parts": {
-        "ice": "yellow",
         "snow": "yellow",
+        "ice": "yellow",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -1472,8 +1472,8 @@
        "hour": 21,
        "color": "yellow",
        "parts": {
-        "ice": "yellow",
         "snow": "yellow",
+        "ice": "yellow",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -1505,8 +1505,8 @@
        "hour": 6,
        "color": "red",
        "parts": {
-        "ice": "red",
         "snow": "green",
+        "ice": "red",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -1528,8 +1528,8 @@
        "hour": 7,
        "color": "red",
        "parts": {
-        "ice": "red",
         "snow": "green",
+        "ice": "red",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -1551,8 +1551,8 @@
        "hour": 8,
        "color": "red",
        "parts": {
-        "ice": "red",
         "snow": "green",
+        "ice": "red",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -1574,8 +1574,8 @@
        "hour": 9,
        "color": "yellow",
        "parts": {
-        "ice": "yellow",
         "snow": "green",
+        "ice": "yellow",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -1597,8 +1597,8 @@
        "hour": 10,
        "color": "green",
        "parts": {
-        "ice": "green",
         "snow": "green",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -1618,8 +1618,8 @@
        "hour": 11,
        "color": "green",
        "parts": {
-        "ice": "green",
         "snow": "green",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -1639,8 +1639,8 @@
        "hour": 12,
        "color": "green",
        "parts": {
-        "ice": "green",
         "snow": "green",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -1660,8 +1660,8 @@
        "hour": 13,
        "color": "green",
        "parts": {
-        "ice": "green",
         "snow": "green",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -1681,8 +1681,8 @@
        "hour": 14,
        "color": "green",
        "parts": {
-        "ice": "green",
         "snow": "green",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -1702,8 +1702,8 @@
        "hour": 15,
        "color": "green",
        "parts": {
-        "ice": "green",
         "snow": "green",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -1723,8 +1723,8 @@
        "hour": 16,
        "color": "green",
        "parts": {
-        "ice": "green",
         "snow": "green",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -1744,8 +1744,8 @@
        "hour": 17,
        "color": "green",
        "parts": {
-        "ice": "green",
         "snow": "green",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -1765,8 +1765,8 @@
        "hour": 18,
        "color": "green",
        "parts": {
-        "ice": "green",
         "snow": "green",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -1786,8 +1786,8 @@
        "hour": 19,
        "color": "green",
        "parts": {
-        "ice": "green",
         "snow": "green",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -1807,8 +1807,8 @@
        "hour": 20,
        "color": "green",
        "parts": {
-        "ice": "green",
         "snow": "green",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -1828,8 +1828,8 @@
        "hour": 21,
        "color": "green",
        "parts": {
-        "ice": "green",
         "snow": "green",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -1858,8 +1858,8 @@
        "hour": 6,
        "color": "green",
        "parts": {
-        "ice": "green",
         "snow": "green",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -1879,8 +1879,8 @@
        "hour": 7,
        "color": "green",
        "parts": {
-        "ice": "green",
         "snow": "green",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -1900,8 +1900,8 @@
        "hour": 8,
        "color": "green",
        "parts": {
-        "ice": "green",
         "snow": "green",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -1921,8 +1921,8 @@
        "hour": 9,
        "color": "green",
        "parts": {
-        "ice": "green",
         "snow": "green",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -1942,8 +1942,8 @@
        "hour": 10,
        "color": "green",
        "parts": {
-        "ice": "green",
         "snow": "green",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -1963,8 +1963,8 @@
        "hour": 11,
        "color": "green",
        "parts": {
-        "ice": "green",
         "snow": "green",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -1984,8 +1984,8 @@
        "hour": 12,
        "color": "green",
        "parts": {
-        "ice": "green",
         "snow": "green",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -2005,8 +2005,8 @@
        "hour": 13,
        "color": "green",
        "parts": {
-        "ice": "green",
         "snow": "green",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -2026,8 +2026,8 @@
        "hour": 14,
        "color": "green",
        "parts": {
-        "ice": "green",
         "snow": "green",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -2047,8 +2047,8 @@
        "hour": 15,
        "color": "green",
        "parts": {
-        "ice": "green",
         "snow": "green",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -2068,8 +2068,8 @@
        "hour": 16,
        "color": "yellow",
        "parts": {
-        "ice": "green",
         "snow": "yellow",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -2091,8 +2091,8 @@
        "hour": 17,
        "color": "yellow",
        "parts": {
-        "ice": "green",
         "snow": "yellow",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -2114,8 +2114,8 @@
        "hour": 18,
        "color": "yellow",
        "parts": {
-        "ice": "green",
         "snow": "yellow",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -2137,8 +2137,8 @@
        "hour": 19,
        "color": "yellow",
        "parts": {
-        "ice": "yellow",
         "snow": "yellow",
+        "ice": "yellow",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -2161,8 +2161,8 @@
        "hour": 20,
        "color": "yellow",
        "parts": {
-        "ice": "yellow",
         "snow": "yellow",
+        "ice": "yellow",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -2185,8 +2185,8 @@
        "hour": 21,
        "color": "yellow",
        "parts": {
-        "ice": "yellow",
         "snow": "yellow",
+        "ice": "yellow",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -2218,8 +2218,8 @@
        "hour": 6,
        "color": "red",
        "parts": {
-        "ice": "red",
         "snow": "red",
+        "ice": "red",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -2242,8 +2242,8 @@
        "hour": 7,
        "color": "red",
        "parts": {
-        "ice": "red",
         "snow": "red",
+        "ice": "red",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -2266,8 +2266,8 @@
        "hour": 8,
        "color": "red",
        "parts": {
-        "ice": "red",
         "snow": "red",
+        "ice": "red",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -2290,8 +2290,8 @@
        "hour": 9,
        "color": "red",
        "parts": {
-        "ice": "yellow",
         "snow": "red",
+        "ice": "yellow",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -2313,8 +2313,8 @@
        "hour": 10,
        "color": "yellow",
        "parts": {
-        "ice": "yellow",
         "snow": "green",
+        "ice": "yellow",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -2336,8 +2336,8 @@
        "hour": 11,
        "color": "green",
        "parts": {
-        "ice": "green",
         "snow": "green",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -2357,8 +2357,8 @@
        "hour": 12,
        "color": "green",
        "parts": {
-        "ice": "green",
         "snow": "green",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -2378,8 +2378,8 @@
        "hour": 13,
        "color": "green",
        "parts": {
-        "ice": "green",
         "snow": "green",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -2399,8 +2399,8 @@
        "hour": 14,
        "color": "green",
        "parts": {
-        "ice": "green",
         "snow": "green",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -2420,8 +2420,8 @@
        "hour": 15,
        "color": "green",
        "parts": {
-        "ice": "green",
         "snow": "green",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -2441,8 +2441,8 @@
        "hour": 16,
        "color": "green",
        "parts": {
-        "ice": "green",
         "snow": "green",
+        "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -2462,8 +2462,8 @@
        "hour": 17,
        "color": "yellow",
        "parts": {
-        "ice": "yellow",
         "snow": "green",
+        "ice": "yellow",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -2485,8 +2485,8 @@
        "hour": 18,
        "color": "yellow",
        "parts": {
-        "ice": "yellow",
         "snow": "green",
+        "ice": "yellow",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
@@ -2508,8 +2508,8 @@
        "hour": 19,
        "color": "yellow",
        "parts": {
-        "ice": "yellow",
         "snow": "green",
+        "ice": "yellow",
         "rain": "green",
         "wind": "yellow",
         "gusts": "yellow"
@@ -2533,8 +2533,8 @@
        "hour": 20,
        "color": "yellow",
        "parts": {
-        "ice": "yellow",
         "snow": "green",
+        "ice": "yellow",
         "rain": "green",
         "wind": "yellow",
         "gusts": "yellow"
@@ -2558,8 +2558,8 @@
        "hour": 21,
        "color": "yellow",
        "parts": {
-        "ice": "yellow",
         "snow": "green",
+        "ice": "yellow",
         "rain": "green",
         "wind": "yellow",
         "gusts": "yellow"
@@ -3928,6 +3928,2399 @@
     "Zephyr Express": "open"
    },
    "resort_updated": "Mon Dec 28 6:56 pm"
+  },
+  "sf": {
+   "days": [
+    {
+     "date": "2026-12-29",
+     "label": "Tuesday, December 29",
+     "hours": [
+      {
+       "hour": 6,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 50,
+       "chill": 47,
+       "wind": 8,
+       "gust": null,
+       "clouds": 59,
+       "precip": 17,
+       "liquid": 0.0017,
+       "weather": "slight chance of rain",
+       "wet": null
+      },
+      {
+       "hour": 7,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 51,
+       "chill": null,
+       "wind": 9,
+       "gust": null,
+       "clouds": 78,
+       "precip": 20,
+       "liquid": 0.0017,
+       "weather": "slight chance of rain",
+       "wet": null
+      },
+      {
+       "hour": 8,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 51,
+       "chill": null,
+       "wind": 10,
+       "gust": 18,
+       "clouds": 90,
+       "precip": 33,
+       "liquid": 0.0017,
+       "weather": "chance of rain",
+       "wet": null
+      },
+      {
+       "hour": 9,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 53,
+       "chill": null,
+       "wind": 11,
+       "gust": 21,
+       "clouds": 91,
+       "precip": 68,
+       "liquid": 0.0017,
+       "weather": "rain likely",
+       "wet": null
+      },
+      {
+       "hour": 10,
+       "color": "yellow",
+       "parts": {
+        "snow": "green",
+        "rain": "yellow",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [
+        "steady rain"
+       ],
+       "temp": 54,
+       "chill": null,
+       "wind": 13,
+       "gust": 22,
+       "clouds": 91,
+       "precip": 84,
+       "liquid": 0.0617,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 11,
+       "color": "yellow",
+       "parts": {
+        "snow": "green",
+        "rain": "yellow",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [
+        "steady rain"
+       ],
+       "temp": 55,
+       "chill": null,
+       "wind": 15,
+       "gust": 26,
+       "clouds": 95,
+       "precip": 92,
+       "liquid": 0.0617,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 12,
+       "color": "yellow",
+       "parts": {
+        "snow": "green",
+        "rain": "yellow",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [
+        "steady rain"
+       ],
+       "temp": 55,
+       "chill": null,
+       "wind": 18,
+       "gust": 30,
+       "clouds": 94,
+       "precip": 90,
+       "liquid": 0.0617,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 13,
+       "color": "red",
+       "parts": {
+        "snow": "green",
+        "rain": "yellow",
+        "wind": "green",
+        "gusts": "green",
+        "alert": "red"
+       },
+       "why": [
+        "high wind warning"
+       ],
+       "temp": 55,
+       "chill": null,
+       "wind": 21,
+       "gust": 32,
+       "clouds": 91,
+       "precip": 86,
+       "liquid": 0.0617,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 14,
+       "color": "red",
+       "parts": {
+        "snow": "green",
+        "rain": "yellow",
+        "wind": "green",
+        "gusts": "green",
+        "alert": "red"
+       },
+       "why": [
+        "high wind warning"
+       ],
+       "temp": 56,
+       "chill": null,
+       "wind": 26,
+       "gust": 38,
+       "clouds": 100,
+       "precip": 99,
+       "liquid": 0.0617,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 15,
+       "color": "red",
+       "parts": {
+        "snow": "green",
+        "rain": "yellow",
+        "wind": "yellow",
+        "gusts": "green",
+        "alert": "red"
+       },
+       "why": [
+        "high wind warning"
+       ],
+       "temp": 58,
+       "chill": null,
+       "wind": 30,
+       "gust": 43,
+       "clouds": 100,
+       "precip": 99,
+       "liquid": 0.0617,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 16,
+       "color": "red",
+       "parts": {
+        "snow": "green",
+        "rain": "yellow",
+        "wind": "yellow",
+        "gusts": "yellow",
+        "alert": "red"
+       },
+       "why": [
+        "high wind warning"
+       ],
+       "temp": 56,
+       "chill": null,
+       "wind": 31,
+       "gust": 49,
+       "clouds": 100,
+       "precip": 100,
+       "liquid": 0.1417,
+       "weather": "slight chance of thunderstorms; rain",
+       "wet": null
+      },
+      {
+       "hour": 17,
+       "color": "red",
+       "parts": {
+        "snow": "green",
+        "rain": "yellow",
+        "wind": "yellow",
+        "gusts": "yellow",
+        "alert": "red"
+       },
+       "why": [
+        "high wind warning"
+       ],
+       "temp": 56,
+       "chill": null,
+       "wind": 31,
+       "gust": 49,
+       "clouds": 100,
+       "precip": 100,
+       "liquid": 0.1417,
+       "weather": "slight chance of thunderstorms; rain",
+       "wet": null
+      },
+      {
+       "hour": 18,
+       "color": "red",
+       "parts": {
+        "snow": "green",
+        "rain": "yellow",
+        "wind": "yellow",
+        "gusts": "yellow",
+        "alert": "red"
+       },
+       "why": [
+        "high wind warning"
+       ],
+       "temp": 56,
+       "chill": null,
+       "wind": 31,
+       "gust": 49,
+       "clouds": 100,
+       "precip": 100,
+       "liquid": 0.1417,
+       "weather": "slight chance of thunderstorms; rain",
+       "wet": null
+      },
+      {
+       "hour": 19,
+       "color": "red",
+       "parts": {
+        "snow": "green",
+        "rain": "yellow",
+        "wind": "yellow",
+        "gusts": "yellow",
+        "alert": "red"
+       },
+       "why": [
+        "high wind warning"
+       ],
+       "temp": 56,
+       "chill": null,
+       "wind": 31,
+       "gust": 51,
+       "clouds": 100,
+       "precip": 100,
+       "liquid": 0.1417,
+       "weather": "slight chance of thunderstorms; rain",
+       "wet": null
+      },
+      {
+       "hour": 20,
+       "color": "red",
+       "parts": {
+        "snow": "green",
+        "rain": "yellow",
+        "wind": "yellow",
+        "gusts": "yellow",
+        "alert": "red"
+       },
+       "why": [
+        "high wind warning"
+       ],
+       "temp": 56,
+       "chill": null,
+       "wind": 31,
+       "gust": 51,
+       "clouds": 100,
+       "precip": 79,
+       "liquid": 0.1417,
+       "weather": "slight chance of thunderstorms; rain",
+       "wet": null
+      },
+      {
+       "hour": 21,
+       "color": "red",
+       "parts": {
+        "snow": "green",
+        "rain": "yellow",
+        "wind": "yellow",
+        "gusts": "yellow",
+        "alert": "red"
+       },
+       "why": [
+        "high wind warning"
+       ],
+       "temp": 56,
+       "chill": null,
+       "wind": 31,
+       "gust": 51,
+       "clouds": 100,
+       "precip": 100,
+       "liquid": 0.1417,
+       "weather": "slight chance of thunderstorms; rain",
+       "wet": null
+      }
+     ],
+     "color": "red",
+     "fact": "SF-TUE29-DAY",
+     "nws": "Showers and Windy"
+    },
+    {
+     "date": "2026-12-30",
+     "label": "Wednesday, December 30",
+     "hours": [
+      {
+       "hour": 6,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 56,
+       "chill": null,
+       "wind": 20,
+       "gust": 37,
+       "clouds": 96,
+       "precip": 93,
+       "liquid": 0.0367,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 7,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 56,
+       "chill": null,
+       "wind": 18,
+       "gust": 32,
+       "clouds": 96,
+       "precip": 93,
+       "liquid": 0.0367,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 8,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 56,
+       "chill": null,
+       "wind": 18,
+       "gust": 32,
+       "clouds": 96,
+       "precip": 93,
+       "liquid": 0.0367,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 9,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 57,
+       "chill": null,
+       "wind": 18,
+       "gust": 32,
+       "clouds": 96,
+       "precip": 93,
+       "liquid": 0.0367,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 10,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 58,
+       "chill": null,
+       "wind": 17,
+       "gust": 29,
+       "clouds": 99,
+       "precip": 98,
+       "liquid": 0.0317,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 11,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 58,
+       "chill": null,
+       "wind": 17,
+       "gust": 29,
+       "clouds": 99,
+       "precip": 98,
+       "liquid": 0.0317,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 12,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 58,
+       "chill": null,
+       "wind": 17,
+       "gust": 29,
+       "clouds": 99,
+       "precip": 98,
+       "liquid": 0.0317,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 13,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 58,
+       "chill": null,
+       "wind": 20,
+       "gust": 30,
+       "clouds": 99,
+       "precip": 98,
+       "liquid": 0.0317,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 14,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 58,
+       "chill": null,
+       "wind": 20,
+       "gust": 30,
+       "clouds": 99,
+       "precip": 98,
+       "liquid": 0.0317,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 15,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 57,
+       "chill": null,
+       "wind": 20,
+       "gust": 30,
+       "clouds": 99,
+       "precip": 98,
+       "liquid": 0.0317,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 16,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 57,
+       "chill": null,
+       "wind": 21,
+       "gust": 30,
+       "clouds": 97,
+       "precip": 95,
+       "liquid": 0.0367,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 17,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 56,
+       "chill": null,
+       "wind": 21,
+       "gust": 30,
+       "clouds": 97,
+       "precip": 95,
+       "liquid": 0.0367,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 18,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 55,
+       "chill": null,
+       "wind": 21,
+       "gust": 30,
+       "clouds": 97,
+       "precip": 95,
+       "liquid": 0.0367,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 19,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 54,
+       "chill": null,
+       "wind": 20,
+       "gust": 32,
+       "clouds": 97,
+       "precip": 95,
+       "liquid": 0.0367,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 20,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 54,
+       "chill": null,
+       "wind": 20,
+       "gust": 32,
+       "clouds": 97,
+       "precip": 95,
+       "liquid": 0.0367,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 21,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 53,
+       "chill": null,
+       "wind": 20,
+       "gust": 32,
+       "clouds": 97,
+       "precip": 95,
+       "liquid": 0.0367,
+       "weather": "rain",
+       "wet": null
+      }
+     ],
+     "color": "green",
+     "fact": "SF-WED30-DAY",
+     "nws": "Rain"
+    },
+    {
+     "date": "2026-12-31",
+     "label": "Thursday, December 31",
+     "hours": [
+      {
+       "hour": 6,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 52,
+       "chill": null,
+       "wind": 14,
+       "gust": 28,
+       "clouds": 100,
+       "precip": 99,
+       "liquid": 0.03,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 7,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 53,
+       "chill": null,
+       "wind": 11,
+       "gust": 22,
+       "clouds": 100,
+       "precip": 99,
+       "liquid": 0.03,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 8,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 54,
+       "chill": null,
+       "wind": 11,
+       "gust": 22,
+       "clouds": 100,
+       "precip": 99,
+       "liquid": 0.03,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 9,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 55,
+       "chill": null,
+       "wind": 11,
+       "gust": 22,
+       "clouds": 100,
+       "precip": 99,
+       "liquid": 0.03,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 10,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 56,
+       "chill": null,
+       "wind": 11,
+       "gust": 20,
+       "clouds": 94,
+       "precip": 90,
+       "liquid": 0.025,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 11,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 57,
+       "chill": null,
+       "wind": 11,
+       "gust": 20,
+       "clouds": 94,
+       "precip": 90,
+       "liquid": 0.025,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 12,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 57,
+       "chill": null,
+       "wind": 11,
+       "gust": 20,
+       "clouds": 94,
+       "precip": 90,
+       "liquid": 0.025,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 13,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 57,
+       "chill": null,
+       "wind": 14,
+       "gust": 21,
+       "clouds": 94,
+       "precip": 90,
+       "liquid": 0.025,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 14,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 57,
+       "chill": null,
+       "wind": 14,
+       "gust": 21,
+       "clouds": 94,
+       "precip": 90,
+       "liquid": 0.025,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 15,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 56,
+       "chill": null,
+       "wind": 14,
+       "gust": 21,
+       "clouds": 94,
+       "precip": 90,
+       "liquid": 0.025,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 16,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 57,
+       "chill": null,
+       "wind": 15,
+       "gust": 20,
+       "clouds": 92,
+       "precip": 88,
+       "liquid": 0.035,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 17,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 56,
+       "chill": null,
+       "wind": 15,
+       "gust": 20,
+       "clouds": 92,
+       "precip": 88,
+       "liquid": 0.035,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 18,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 54,
+       "chill": null,
+       "wind": 15,
+       "gust": 20,
+       "clouds": 92,
+       "precip": 88,
+       "liquid": 0.035,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 19,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 54,
+       "chill": null,
+       "wind": 14,
+       "gust": 20,
+       "clouds": 92,
+       "precip": 88,
+       "liquid": 0.035,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 20,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 53,
+       "chill": null,
+       "wind": 14,
+       "gust": 20,
+       "clouds": 92,
+       "precip": 88,
+       "liquid": 0.035,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 21,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 53,
+       "chill": null,
+       "wind": 14,
+       "gust": 20,
+       "clouds": 92,
+       "precip": 88,
+       "liquid": 0.035,
+       "weather": "rain",
+       "wet": null
+      }
+     ],
+     "color": "green",
+     "fact": "SF-THU31-DAY",
+     "nws": "Rain"
+    },
+    {
+     "date": "2027-01-01",
+     "label": "Friday, January 1",
+     "hours": [
+      {
+       "hour": 6,
+       "color": "yellow",
+       "parts": {
+        "snow": "green",
+        "rain": "yellow",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [
+        "steady rain"
+       ],
+       "temp": 51,
+       "chill": null,
+       "wind": 9,
+       "gust": null,
+       "clouds": 94,
+       "precip": 91,
+       "liquid": 0.055,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 7,
+       "color": "yellow",
+       "parts": {
+        "snow": "green",
+        "rain": "yellow",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [
+        "steady rain"
+       ],
+       "temp": 51,
+       "chill": null,
+       "wind": 10,
+       "gust": null,
+       "clouds": 94,
+       "precip": 91,
+       "liquid": 0.055,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 8,
+       "color": "yellow",
+       "parts": {
+        "snow": "green",
+        "rain": "yellow",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [
+        "steady rain"
+       ],
+       "temp": 52,
+       "chill": null,
+       "wind": 10,
+       "gust": null,
+       "clouds": 94,
+       "precip": 91,
+       "liquid": 0.055,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 9,
+       "color": "yellow",
+       "parts": {
+        "snow": "green",
+        "rain": "yellow",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [
+        "steady rain"
+       ],
+       "temp": 53,
+       "chill": null,
+       "wind": 10,
+       "gust": null,
+       "clouds": 94,
+       "precip": 91,
+       "liquid": 0.055,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 10,
+       "color": "yellow",
+       "parts": {
+        "snow": "green",
+        "rain": "yellow",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [
+        "steady rain"
+       ],
+       "temp": 54,
+       "chill": null,
+       "wind": 10,
+       "gust": null,
+       "clouds": 89,
+       "precip": 83,
+       "liquid": 0.0683,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 11,
+       "color": "yellow",
+       "parts": {
+        "snow": "green",
+        "rain": "yellow",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [
+        "steady rain"
+       ],
+       "temp": 54,
+       "chill": null,
+       "wind": 10,
+       "gust": null,
+       "clouds": 89,
+       "precip": 83,
+       "liquid": 0.0683,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 12,
+       "color": "yellow",
+       "parts": {
+        "snow": "green",
+        "rain": "yellow",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [
+        "steady rain"
+       ],
+       "temp": 54,
+       "chill": null,
+       "wind": 10,
+       "gust": null,
+       "clouds": 89,
+       "precip": 83,
+       "liquid": 0.0683,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 13,
+       "color": "yellow",
+       "parts": {
+        "snow": "green",
+        "rain": "yellow",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [
+        "steady rain"
+       ],
+       "temp": 54,
+       "chill": null,
+       "wind": 10,
+       "gust": null,
+       "clouds": 89,
+       "precip": 83,
+       "liquid": 0.0683,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 14,
+       "color": "yellow",
+       "parts": {
+        "snow": "green",
+        "rain": "yellow",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [
+        "steady rain"
+       ],
+       "temp": 54,
+       "chill": null,
+       "wind": 10,
+       "gust": null,
+       "clouds": 89,
+       "precip": 83,
+       "liquid": 0.0683,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 15,
+       "color": "yellow",
+       "parts": {
+        "snow": "green",
+        "rain": "yellow",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [
+        "steady rain"
+       ],
+       "temp": 54,
+       "chill": null,
+       "wind": 10,
+       "gust": null,
+       "clouds": 89,
+       "precip": 83,
+       "liquid": 0.0683,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 16,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 54,
+       "chill": null,
+       "wind": 13,
+       "gust": null,
+       "clouds": 76,
+       "precip": 54,
+       "liquid": 0.0167,
+       "weather": "chance of rain",
+       "wet": null
+      },
+      {
+       "hour": 17,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 53,
+       "chill": null,
+       "wind": 13,
+       "gust": null,
+       "clouds": 76,
+       "precip": 54,
+       "liquid": 0.0167,
+       "weather": "chance of rain",
+       "wet": null
+      },
+      {
+       "hour": 18,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 52,
+       "chill": null,
+       "wind": 13,
+       "gust": null,
+       "clouds": 76,
+       "precip": 54,
+       "liquid": 0.0167,
+       "weather": "chance of rain",
+       "wet": null
+      },
+      {
+       "hour": 19,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 51,
+       "chill": null,
+       "wind": 16,
+       "gust": 22,
+       "clouds": 76,
+       "precip": 54,
+       "liquid": 0.0167,
+       "weather": "chance of rain",
+       "wet": null
+      },
+      {
+       "hour": 20,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 51,
+       "chill": null,
+       "wind": 16,
+       "gust": 22,
+       "clouds": 76,
+       "precip": 54,
+       "liquid": 0.0167,
+       "weather": "chance of rain",
+       "wet": null
+      },
+      {
+       "hour": 21,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 51,
+       "chill": null,
+       "wind": 16,
+       "gust": 22,
+       "clouds": 76,
+       "precip": 54,
+       "liquid": 0.0167,
+       "weather": "chance of rain",
+       "wet": null
+      }
+     ],
+     "color": "yellow",
+     "fact": "SF-FRI01-DAY",
+     "nws": "Rain"
+    },
+    {
+     "date": "2027-01-02",
+     "label": "Saturday, January 2",
+     "hours": [
+      {
+       "hour": 6,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 49,
+       "chill": 44,
+       "wind": 14,
+       "gust": 25,
+       "clouds": 35,
+       "precip": 19,
+       "liquid": 0.0,
+       "weather": "slight chance of rain",
+       "wet": null
+      },
+      {
+       "hour": 7,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 50,
+       "chill": 45,
+       "wind": 11,
+       "gust": 20,
+       "clouds": 35,
+       "precip": 19,
+       "liquid": 0.0,
+       "weather": "slight chance of rain",
+       "wet": null
+      },
+      {
+       "hour": 8,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 51,
+       "chill": null,
+       "wind": 11,
+       "gust": 20,
+       "clouds": 35,
+       "precip": 19,
+       "liquid": 0.0,
+       "weather": "slight chance of rain",
+       "wet": null
+      },
+      {
+       "hour": 9,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 52,
+       "chill": null,
+       "wind": 11,
+       "gust": 20,
+       "clouds": 35,
+       "precip": 19,
+       "liquid": 0.0,
+       "weather": "slight chance of rain",
+       "wet": null
+      },
+      {
+       "hour": 10,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 54,
+       "chill": null,
+       "wind": 10,
+       "gust": null,
+       "clouds": 13,
+       "precip": 10,
+       "liquid": 0.0,
+       "weather": "",
+       "wet": null
+      },
+      {
+       "hour": 11,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 54,
+       "chill": null,
+       "wind": 10,
+       "gust": null,
+       "clouds": 13,
+       "precip": 10,
+       "liquid": 0.0,
+       "weather": "",
+       "wet": null
+      },
+      {
+       "hour": 12,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 55,
+       "chill": null,
+       "wind": 10,
+       "gust": null,
+       "clouds": 13,
+       "precip": 10,
+       "liquid": 0.0,
+       "weather": "",
+       "wet": null
+      },
+      {
+       "hour": 13,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 55,
+       "chill": null,
+       "wind": 11,
+       "gust": null,
+       "clouds": 13,
+       "precip": 10,
+       "liquid": 0.0,
+       "weather": "",
+       "wet": null
+      },
+      {
+       "hour": 14,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 55,
+       "chill": null,
+       "wind": 11,
+       "gust": null,
+       "clouds": 13,
+       "precip": 10,
+       "liquid": 0.0,
+       "weather": "",
+       "wet": null
+      },
+      {
+       "hour": 15,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 55,
+       "chill": null,
+       "wind": 11,
+       "gust": null,
+       "clouds": 13,
+       "precip": 10,
+       "liquid": 0.0,
+       "weather": "",
+       "wet": null
+      },
+      {
+       "hour": 16,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 55,
+       "chill": null,
+       "wind": 9,
+       "gust": null,
+       "clouds": 29,
+       "precip": 7,
+       "liquid": 0.0,
+       "weather": "",
+       "wet": null
+      },
+      {
+       "hour": 17,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 54,
+       "chill": null,
+       "wind": 9,
+       "gust": null,
+       "clouds": 29,
+       "precip": 7,
+       "liquid": 0.0,
+       "weather": "",
+       "wet": null
+      },
+      {
+       "hour": 18,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 53,
+       "chill": null,
+       "wind": 9,
+       "gust": null,
+       "clouds": 29,
+       "precip": 7,
+       "liquid": 0.0,
+       "weather": "",
+       "wet": null
+      },
+      {
+       "hour": 19,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 52,
+       "chill": null,
+       "wind": 8,
+       "gust": null,
+       "clouds": 29,
+       "precip": 7,
+       "liquid": 0.0,
+       "weather": "",
+       "wet": null
+      },
+      {
+       "hour": 20,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 52,
+       "chill": null,
+       "wind": 8,
+       "gust": null,
+       "clouds": 29,
+       "precip": 7,
+       "liquid": 0.0,
+       "weather": "",
+       "wet": null
+      },
+      {
+       "hour": 21,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 51,
+       "chill": null,
+       "wind": 8,
+       "gust": null,
+       "clouds": 29,
+       "precip": 7,
+       "liquid": 0.0,
+       "weather": "",
+       "wet": null
+      }
+     ],
+     "color": "green",
+     "fact": "SF-SAT02-DAY",
+     "nws": "Slight Chance Rain then Sunny"
+    },
+    {
+     "date": "2027-01-03",
+     "label": "Sunday, January 3",
+     "hours": [
+      {
+       "hour": 6,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 50,
+       "chill": 45,
+       "wind": 13,
+       "gust": 23,
+       "clouds": 82,
+       "precip": 66,
+       "liquid": 0.0367,
+       "weather": "rain likely",
+       "wet": null
+      },
+      {
+       "hour": 7,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 51,
+       "chill": null,
+       "wind": 16,
+       "gust": 25,
+       "clouds": 82,
+       "precip": 66,
+       "liquid": 0.0367,
+       "weather": "rain likely",
+       "wet": null
+      },
+      {
+       "hour": 8,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 52,
+       "chill": null,
+       "wind": 16,
+       "gust": 25,
+       "clouds": 82,
+       "precip": 66,
+       "liquid": 0.0367,
+       "weather": "rain likely",
+       "wet": null
+      },
+      {
+       "hour": 9,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 53,
+       "chill": null,
+       "wind": 16,
+       "gust": 25,
+       "clouds": 82,
+       "precip": 66,
+       "liquid": 0.0367,
+       "weather": "rain likely",
+       "wet": null
+      },
+      {
+       "hour": 10,
+       "color": "yellow",
+       "parts": {
+        "snow": "green",
+        "rain": "yellow",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [
+        "steady rain"
+       ],
+       "temp": 54,
+       "chill": null,
+       "wind": 17,
+       "gust": 28,
+       "clouds": 92,
+       "precip": 87,
+       "liquid": 0.07,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 11,
+       "color": "yellow",
+       "parts": {
+        "snow": "green",
+        "rain": "yellow",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [
+        "steady rain"
+       ],
+       "temp": 56,
+       "chill": null,
+       "wind": 17,
+       "gust": 28,
+       "clouds": 92,
+       "precip": 87,
+       "liquid": 0.07,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 12,
+       "color": "yellow",
+       "parts": {
+        "snow": "green",
+        "rain": "yellow",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [
+        "steady rain"
+       ],
+       "temp": 56,
+       "chill": null,
+       "wind": 17,
+       "gust": 28,
+       "clouds": 92,
+       "precip": 87,
+       "liquid": 0.07,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 13,
+       "color": "yellow",
+       "parts": {
+        "snow": "green",
+        "rain": "yellow",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [
+        "steady rain"
+       ],
+       "temp": 57,
+       "chill": null,
+       "wind": 22,
+       "gust": 32,
+       "clouds": 92,
+       "precip": 87,
+       "liquid": 0.07,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 14,
+       "color": "yellow",
+       "parts": {
+        "snow": "green",
+        "rain": "yellow",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [
+        "steady rain"
+       ],
+       "temp": 57,
+       "chill": null,
+       "wind": 22,
+       "gust": 32,
+       "clouds": 92,
+       "precip": 87,
+       "liquid": 0.07,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 15,
+       "color": "yellow",
+       "parts": {
+        "snow": "green",
+        "rain": "yellow",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [
+        "steady rain"
+       ],
+       "temp": 57,
+       "chill": null,
+       "wind": 22,
+       "gust": 32,
+       "clouds": 92,
+       "precip": 87,
+       "liquid": 0.07,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 16,
+       "color": "yellow",
+       "parts": {
+        "snow": "green",
+        "rain": "yellow",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [
+        "steady rain"
+       ],
+       "temp": 56,
+       "chill": null,
+       "wind": 24,
+       "gust": 33,
+       "clouds": 99,
+       "precip": 98,
+       "liquid": 0.055,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 17,
+       "color": "yellow",
+       "parts": {
+        "snow": "green",
+        "rain": "yellow",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [
+        "steady rain"
+       ],
+       "temp": 56,
+       "chill": null,
+       "wind": 24,
+       "gust": 33,
+       "clouds": 99,
+       "precip": 98,
+       "liquid": 0.055,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 18,
+       "color": "yellow",
+       "parts": {
+        "snow": "green",
+        "rain": "yellow",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [
+        "steady rain"
+       ],
+       "temp": 54,
+       "chill": null,
+       "wind": 24,
+       "gust": 33,
+       "clouds": 99,
+       "precip": 98,
+       "liquid": 0.055,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 19,
+       "color": "yellow",
+       "parts": {
+        "snow": "green",
+        "rain": "yellow",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [
+        "steady rain"
+       ],
+       "temp": 54,
+       "chill": null,
+       "wind": 23,
+       "gust": 33,
+       "clouds": 99,
+       "precip": 98,
+       "liquid": 0.055,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 20,
+       "color": "yellow",
+       "parts": {
+        "snow": "green",
+        "rain": "yellow",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [
+        "steady rain"
+       ],
+       "temp": 53,
+       "chill": null,
+       "wind": 23,
+       "gust": 33,
+       "clouds": 99,
+       "precip": 98,
+       "liquid": 0.055,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 21,
+       "color": "yellow",
+       "parts": {
+        "snow": "green",
+        "rain": "yellow",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [
+        "steady rain"
+       ],
+       "temp": 54,
+       "chill": null,
+       "wind": 23,
+       "gust": 33,
+       "clouds": 99,
+       "precip": 98,
+       "liquid": 0.055,
+       "weather": "rain",
+       "wet": null
+      }
+     ],
+     "color": "yellow",
+     "fact": "SF-SUN03-DAY",
+     "nws": "Rain and Breezy"
+    },
+    {
+     "date": "2027-01-04",
+     "label": "Monday, January 4",
+     "hours": [
+      {
+       "hour": 6,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 51,
+       "chill": null,
+       "wind": 10,
+       "gust": null,
+       "clouds": 85,
+       "precip": 77,
+       "liquid": 0.0133,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 7,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 52,
+       "chill": null,
+       "wind": 8,
+       "gust": null,
+       "clouds": 85,
+       "precip": 77,
+       "liquid": 0.0133,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 8,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 53,
+       "chill": null,
+       "wind": 8,
+       "gust": null,
+       "clouds": 85,
+       "precip": 77,
+       "liquid": 0.0133,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 9,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 54,
+       "chill": null,
+       "wind": 8,
+       "gust": null,
+       "clouds": 85,
+       "precip": 77,
+       "liquid": 0.0133,
+       "weather": "rain",
+       "wet": null
+      },
+      {
+       "hour": 10,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 56,
+       "chill": null,
+       "wind": 8,
+       "gust": null,
+       "clouds": 72,
+       "precip": 58,
+       "liquid": 0.0017,
+       "weather": "rain likely",
+       "wet": null
+      },
+      {
+       "hour": 11,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 56,
+       "chill": null,
+       "wind": 8,
+       "gust": null,
+       "clouds": 72,
+       "precip": 58,
+       "liquid": 0.0017,
+       "weather": "rain likely",
+       "wet": null
+      },
+      {
+       "hour": 12,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 57,
+       "chill": null,
+       "wind": 8,
+       "gust": null,
+       "clouds": 72,
+       "precip": 58,
+       "liquid": 0.0017,
+       "weather": "rain likely",
+       "wet": null
+      },
+      {
+       "hour": 13,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 58,
+       "chill": null,
+       "wind": 9,
+       "gust": null,
+       "clouds": 72,
+       "precip": 58,
+       "liquid": 0.0017,
+       "weather": "rain likely",
+       "wet": null
+      },
+      {
+       "hour": 14,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 57,
+       "chill": null,
+       "wind": 9,
+       "gust": null,
+       "clouds": 72,
+       "precip": 58,
+       "liquid": 0.0017,
+       "weather": "rain likely",
+       "wet": null
+      },
+      {
+       "hour": 15,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 57,
+       "chill": null,
+       "wind": 9,
+       "gust": null,
+       "clouds": 72,
+       "precip": 58,
+       "liquid": 0.0017,
+       "weather": "rain likely",
+       "wet": null
+      },
+      {
+       "hour": 16,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 56,
+       "chill": null,
+       "wind": 7,
+       "gust": null,
+       "clouds": 65,
+       "precip": 48,
+       "liquid": 0.0017,
+       "weather": "chance of rain",
+       "wet": null
+      },
+      {
+       "hour": 17,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": null,
+       "chill": null,
+       "wind": 7,
+       "gust": null,
+       "clouds": 65,
+       "precip": 48,
+       "liquid": 0.0017,
+       "weather": "",
+       "wet": null
+      },
+      {
+       "hour": 18,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": null,
+       "chill": null,
+       "wind": 7,
+       "gust": null,
+       "clouds": 65,
+       "precip": 48,
+       "liquid": 0.0017,
+       "weather": "",
+       "wet": null
+      },
+      {
+       "hour": 19,
+       "color": "yellow",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "yellow",
+        "gusts": "yellow"
+       },
+       "why": [
+        "wind unknown",
+        "gusts unknown"
+       ],
+       "temp": null,
+       "chill": null,
+       "wind": null,
+       "gust": null,
+       "clouds": 65,
+       "precip": 48,
+       "liquid": 0.0017,
+       "weather": "",
+       "wet": null
+      },
+      {
+       "hour": 20,
+       "color": "yellow",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "yellow",
+        "gusts": "yellow"
+       },
+       "why": [
+        "wind unknown",
+        "gusts unknown"
+       ],
+       "temp": null,
+       "chill": null,
+       "wind": null,
+       "gust": null,
+       "clouds": 65,
+       "precip": 48,
+       "liquid": 0.0017,
+       "weather": "",
+       "wet": null
+      },
+      {
+       "hour": 21,
+       "color": "yellow",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "yellow",
+        "gusts": "yellow"
+       },
+       "why": [
+        "wind unknown",
+        "gusts unknown"
+       ],
+       "temp": null,
+       "chill": null,
+       "wind": null,
+       "gust": null,
+       "clouds": 65,
+       "precip": 48,
+       "liquid": 0.0017,
+       "weather": "",
+       "wet": null
+      }
+     ],
+     "color": "green",
+     "fact": "SF-MON04-DAY",
+     "nws": "Rain"
+    }
+   ]
   }
  }
 }
