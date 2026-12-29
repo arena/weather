@@ -1,0 +1,72 @@
+{
+ "fetched": "2026-12-28T21:24:19-08:00",
+ "resort": {
+  "RESORT-NEWSNOW": "Not given",
+  "RESORT-STORM": "30-32 in",
+  "RESORT-BASE": "48-60 in",
+  "RESORT-SEASON": "124-149 in",
+  "RESORT-SKY": "Mostly Cloudy",
+  "RESORT-TEMP": "30°F",
+  "RESORT-WIND": "SW 35 – 40",
+  "RESORT-LIFTS-SCHEDULED-TO-OPEN-9-00-AM": "Northwest Express, Lakeview Express, Wizard, Galena, Magic",
+  "RESORT-LIFTS-SCHEDULED-TO-OPEN-8-30-AM": "Zephyr Express",
+  "RESORT-LIFTS-CLOSED": "Chuter",
+  "RESORT-CHUTES": "Closed",
+  "RESORT-PARKS": "Pondo Park: Open; Sidecar: Open; Badlands Park: Closed",
+  "RESORT-PARKING": "Main Lot: Open; Winters Creek: Open",
+  "RESORT-NOTE": "All parking at main lodge."
+ },
+ "roads": {
+  "ROAD-I80-STATUS": "Traffic held eastbound",
+  "ROAD-I80-EB-CHAINS": "Held: Traffic held; R2 chain controls when released",
+  "ROAD-I80-WB-CHAINS": "R2: Truckee to Colfax",
+  "ROAD-267-CHAINS": "no chain controls",
+  "ROAD-89-CHAINS": "no chain controls",
+  "ROAD-I80-SUMMARY": "As of Mon 9:20 PM PT, Caltrans is holding eastbound I-80 traffic; expect long delays. Westbound over Donner Pass is open with R2 chain controls.",
+  "ROAD-I80-NOTICE1": "Truck chain requirements are maximum for all trucks using Donner Summit. (Truckee, eastbound)",
+  "ROAD-I80-NOTICE2": "All trucks must stop at the chain check point, Caltrans is currently screening for chains. Drivers must have maximum chains in their possession in order to proceed. Trucks without chains will be turned around. Permit loads are prohibited over the summit. (Applegate, eastbound)",
+  "ROAD-I80-NOTICE3": "For Eastbound Traffic: Eastbound traffic is being held 3.4 mi east of Gold Run (Placer Co) - Due to spinouts",
+  "ROAD-I80-NOTICE4": "Chains are required on all vehicles except 4-wheel-drive vehicles with snow tires on all 4 wheels from 3.4 mi east of GOld Run (Placer Co) to Truckee (Nevada Co)",
+  "ROAD-I80-NOTICE5": "Eastbound trucks are being screened at Applegate (Placer Co) - Drivers must have maximum chains in their possession in order to proceed - Permit loads are prohibited",
+  "ROAD-I80-NOTICE6": "For Westbound Traffic: Chains are required on all vehicles except 4-wheel-drive vehicles with snow tires on all 4 wheels from Truckee (Nevada Co) to Colfax (Placer Co)",
+  "ROAD-I80-NOTICE7": "Westbound trucks are being screened 5 mi west of Reno /at Mogul/ (Washoe Co) - Drivers must have maximum chains in their possession in order to proceed - Permit loads are prohibited",
+  "ROAD-I80-NOTICE8": "All westbound trucks are required to stop at the brake check area 0.5 mi west of Nyack (Placer Co) - To reduced the risk of brake fires",
+  "ROAD-I80-WIND": "No Caltrans high-wind advisory is in effect on I-80 over Donner Summit as of 9:20 PM PT.",
+  "ROAD-OLD40": "none listed when we last checked, September 8, 2026",
+  "ROAD-431": "Unknown"
+ },
+ "gaps": [
+  [
+   "ROAD-OLD40",
+   "The inn last checked Old 40 closures on September 8, 2026."
+  ],
+  [
+   "ROAD-431",
+   "No source here covers SR 431, the Mt. Rose Highway."
+  ],
+  [
+   "ROAD",
+   "Road facts are Caltrans data as shown by the inn's page. The Caltrans site itself was not read."
+  ],
+  [
+   "ROSE-TUE29-DAY",
+   "High is 32°F in the 7-day forecast, but the hourly peak from 6 am to 6 pm is 28°F."
+  ],
+  [
+   "ROSE-FRI01-NIGHT",
+   "Low is 19°F in the 7-day forecast, but the hourly low from 6 pm to 6 am is 23°F."
+  ],
+  [
+   "OBS-SUMMIT",
+   "The station sits 1,955 ft below the forecast point."
+  ],
+  [
+   "OBS-DONNER",
+   "The station sits 962 ft above the forecast point."
+  ],
+  [
+   "SCOPE",
+   "The hourly forecast ends Mon Jan 4 9:00 pm. NWS gives snow and rain totals only for the first few days."
+  ]
+ ]
+}

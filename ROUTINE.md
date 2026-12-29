@@ -1,12 +1,11 @@
 # Routine
 
-Prompt, at claude.ai/code/routines:
+Paste this as the routine's prompt at claude.ai/code/routines:
 
-> Do the daily run in CLAUDE.md, from the main branch: run the scripts, review the result, repair anything broken, publish, and report.
+> Run `./run.sh` from the main branch and follow CLAUDE.md. If it prints `RESULT: PUSHED.`, reply with one line: the fetch time and any new gaps. Do nothing else.
 
 Settings:
 
 - Repository: this one, with "Allow unrestricted branch pushes" on.
 - Network access: allow `forecast.weather.gov`, `skirose.com` and `donnerlakeinn.com`.
-- Schedule: daily, 7:30 am, America/Los_Angeles. The resort posts its report by 7:00.
-- Connectors: none needed.
+- Schedule: daily, 4:47 am, America/Los_Angeles.

@@ -6,9 +6,8 @@ import sys,re,csv,html,json,time,argparse,pathlib,subprocess
 from datetime import datetime,timedelta
 from zoneinfo import ZoneInfo
 import xml.etree.ElementTree as ET
-from resort_note import mountain_note
 TZ=ZoneInfo("America/Los_Angeles")
-PLACES=[("RENO","Reno","39.5269","-119.8133",4600),("LODGE","Mt. Rose lodge area","39.3286","-119.8855",7864),("ROSE","Mt. Rose summit","39.3127","-119.8838",9416),("SUMMIT","Donner Summit on I-80","39.339","-120.348",7239),("BLUE","Blue Canyon on I-80","39.2774","-120.7102",5164),("DONNER","Near Donner Lake","39.3131","-120.2442",6437),("SF","San Francisco","37.7801","-122.4202",131)]
+PLACES=[("RENO","Reno","39.5269","-119.8133",4600),("ROSE","Mt. Rose summit","39.3127","-119.8838",9416),("SUMMIT","Donner Summit on I-80","39.339","-120.348",7239),("DONNER","Near Donner Lake","39.3131","-120.2442",6437),("SF","San Francisco","37.7801","-122.4202",131)]
 RESORT="https://skirose.com/snow-report/"; INN="https://donnerlakeinn.com/current-conditions/"
 LIFTS={"Northwest Express","Zephyr Express","Lakeview Express","Wizard","Chuter","Galena","Magic"}
 NG,UN,NL="Not given","Unknown","None listed"
@@ -117,7 +116,8 @@ if rs:
     vals.append(("PARKS","Terrain parks","; ".join(f"{n}: {s}" for n,s in ps) or UN))
     pk=[(text(n),text(s)) for n,s in re.findall(r'<div class="rose-name">((?:(?!</div>).)*?Parking\s*)</div>.*?column-parking-status">(.*?)</div>',rs,re.S)]
     vals.append(("PARKING","Parking","; ".join(f"{n.replace(' Parking','')}: {s}" for n,s in pk) or UN))
-    vals.append(("NOTE","Mountain notes, first words",mountain_note(rs) or NG))
+    note=pick(r'mountain-notes">.*?report-data flexy">.*?<p[^>]*>(.*?)</p>',rs) or NG
+    vals.append(("NOTE","Mountain notes, first words"," ".join(note.split()[:12])))
     S=[("RESORT-"+i,n,v) for i,n,v in vals]
     for i,n,v in S:
         if v.startswith(UN): gap(i,f"{n} could not be read from the resort page.")
@@ -204,7 +204,7 @@ def accum(t):
     if not m: return NG
     s=m[1]; w="Snow" if "snow" in s else "Rain or liquid"; s=re.sub(r"New (snow accumulation|precipitation amounts?|rainfall amounts?)( of)?|possible|, except.*","",s).strip()
     return f"{w}: {s}"
-body=""; csvr=[]; FD={}
+body=""; csvr=[]; blk=0
 for k,nm,la,lo,el in PLACES:
     w=W[k]; h=w["h"]; B=[]; s=now
     while s<stop:
@@ -222,7 +222,6 @@ for k,nm,la,lo,el in PLACES:
             tv=f"{d['temp'][0]} {d['temp'][1]}" if d and d["temp"] and d["temp"][1] is not None else NG
             lq=[x for x in q("liquid") if x is not None]
             D.append((f"{k}-{tag(s)}-{kind}",f"{s:%a %b} {s.day}{' night' if kind=='NIGHT' else ''}"+("" if full else f", {len(ix)} hours"),tv,rng(q("temp")),rng(q("wind")),", ".join(uniq(q("dir"))) or NG,peak(q("gust")),peak(q("pop")) if peak(q("pop"))!=NL else NG,f"{sum(lq):.2f}" if len(lq)==len(ix) else NG,accum(d["text"]) if d else NG,d["summary"] if d else NG))
-            FD[D[-1][0]]=dict(high_or_low=D[-1][2],new=D[-1][9],weather=D[-1][10])
             if d and d["temp"] and full:
                 t=[x for x in q("temp") if x is not None]; c=max(t) if kind=="DAY" else min(t)
                 if abs(c-d["temp"][1])>=4: gap(f"{k}-{tag(s)}-{kind}",f"{d['temp'][0]} is {d['temp'][1]}°F in the 7-day forecast, but the hourly {'peak from 6 am to 6 pm' if kind=='DAY' else 'low from 6 pm to 6 am'} is {c}°F.")
@@ -235,15 +234,13 @@ for k,nm,la,lo,el in PLACES:
     body+=table(["ID","Period","High or low °F","Hourly temp °F","Wind mph","Wind from","Peak gust mph","Top precip chance %","Liquid, in","New snow or rain","Weather"],D)
     body+=f'<details data-k="{k}"><summary>Every hourly value</summary><p>From hourly.csv, published with this page. A blank cell is blank in the source.</p><div class="scroll"></div></details></section>\n'
 if errors: print("DO NOT PUBLISH\n"+"\n".join("ERROR "+e for e in errors)); sys.exit(1)
-import alert_ends
-A=[]; AJ=[]; ENDS=alert_ends.inn_ends(inn or "",start)
+A=[];nmx={p[0]:p[1] for p in PLACES}
 for k,nm,*_ in PLACES:
     seen={}
     for x in W[k]["al"]:
-        m=re.match(r"(.*?)(?: in effect)?(?: from (.*?))? until (.*)",x); f=lambda s:datetime.strptime(re.sub(r" P[SD]T$","",s)+f" {start.year+(1 if start.month==12 and s.startswith('January') else 0)}","%B %d, %I:%M %p %Y").replace(tzinfo=TZ)
-        n=m[1] if m else x; ab="".join(c[0] for c in n.split()).upper(); seen[ab]=seen.get(ab,0)+1; e2=None if m else alert_ends.end_for(ENDS,k,n)
-        A.append((f"ALERT-{k}-{ab}"+(str(seen[ab]) if seen[ab]>1 else ""),nm,n,(when(f(m[2])) if m[2] else "In effect") if m else NG,when(f(m[3])) if m else when(e2) if e2 else NG,k+"-7DAY"+(", INN for the end" if e2 else "")))
-        AJ.append(dict(id=A[-1][0],place=k,name=n,start=f(m[2]).isoformat() if m and m[2] else None,end=f(m[3]).isoformat() if m else e2.isoformat() if e2 else None))
+        m=re.match(r"(.*?)(?: in effect)?(?: from (.*?))? until (.*)",x); f=lambda s:when(datetime.strptime(re.sub(r" P[SD]T$","",s)+f" {start.year+(1 if start.month==12 and s.startswith('January') else 0)}","%B %d, %I:%M %p %Y"))
+        n=m[1] if m else x; ab="".join(c[0] for c in n.split()).upper(); seen[ab]=seen.get(ab,0)+1
+        A.append((f"ALERT-{k}-{ab}"+(str(seen[ab]) if seen[ab]>1 else ""),nm,n,(f(m[2]) if m[2] else "In effect") if m else NG,f(m[3]) if m else NG,k+"-7DAY"))
 O=[]
 for k,nm,*_ in PLACES:
     o=W[k]["obs"]; fl="None"
@@ -276,17 +273,17 @@ JS="""{const p=document.getElementById('old'),h=(Date.now()-Date.parse(document.
 for(const d of document.querySelectorAll('details[data-k]'))d.addEventListener('toggle',async()=>{const b=d.querySelector('.scroll');if(!d.open||b.firstChild)return;b.textContent='Loading';try{const[h,...r]=await load();const t=document.createElement('table');const add=(c,g)=>{const e=document.createElement('tr');c.slice(1).forEach((x,i)=>{const y=document.createElement(g);y.textContent=x;if(g=='td'&&!i)y.className='name';e.append(y)});t.append(e)};add(h,'th');r.filter(x=>x[0]==d.dataset.k).forEach(x=>add(x,'td'));b.replaceChildren(t)}catch{b.textContent='The hourly file did not load.'}})}"""
 nav="".join(f'<a href="#{i}">{n}</a>' for i,n in[("gaps","Gaps"),("alerts","Alerts"),("roads","Roads"),("resort","Mt. Rose resort"),("observed","Observed weather")]+[(p[0].lower(),p[1]) for p in PLACES]+[("sources","Sources")])
 page=f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Reno conditions</title>
-<meta name="claude:search" content="A dated sheet of weather, road and ski conditions for Reno, Mt. Rose, Donner Summit, Blue Canyon, Donner Lake and San Francisco. Plain tables give an ID, value, time and source for each fact, after a list of gaps. A data brief or conditions report that feeds later analysis.">
+<meta name="claude:search" content="A dated sheet of weather, road and ski conditions for Reno, Mt. Rose, Donner Summit, Donner Lake and San Francisco. Plain tables give an ID, value, time and source for each fact, after a list of gaps. A data brief or conditions report that feeds later analysis.">
 <meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;800&display=swap"><style>{CSS}</style></head><body data-at="{start.isoformat(timespec='seconds')}"><main>
 <h1>Reno conditions</h1><p><strong>Fetched {span} Pacific.</strong> This sheet records what the sources said and gives no advice. Cite facts by ID. IDs carry the date, so an old citation cannot point to a new fact. All times are Pacific.</p>
 <p id="old" hidden></p><p>Rebuilt each morning. Suggested age limits: roads 1 hour, weather 6 hours, resort report 1 day.</p><nav>{nav}</nav>
 <section id="gaps"><h2>Gaps and conflicts</h2>{table(["Affects","What is missing or in doubt"],gaps)}</section>
-<section id="alerts"><h2>Weather alerts</h2><p>Issued by the National Weather Service (NWS).</p>{table(["ID","Place","Alert","Starts","Ends","Source"],A) if A else "<p>None listed.</p>"}</section>
+<section id="alerts"><h2>Weather alerts</h2><p>Issued by the National Weather Service (NWS).</p>{table(["ID","Place","Alert","Starts","Ends","Source"],A) if A else "<p>None listed for the five places.</p>"}</section>
 <section id="roads"><h2>Roads</h2><p>Reported. Source INN, Caltrans data as of {html.escape(rasof)}. R1, R2 and R3 are Caltrans chain levels. R2 means chains on all vehicles except 4WD or AWD with snow-tread tires on all four wheels, and those must carry chains.</p>{table(["ID","Road","Item","Value"],R)}</section>
 <section id="resort"><h2>Mt. Rose resort</h2><p>Reported by the resort, {html.escape(rupd)}. Source RESORT.</p>{table(["ID","Item","Value"],S)}<h3>Trails</h3><p>Status comes from the icon file named in the page's code.</p>{table(["ID","Area","Level","Status","Count","Trails"],TR)}</section>
 <section id="observed"><h2>Observed weather</h2><p>Station readings on the NWS 7DAY pages.</p>{table(["ID","Station","Temp","Wind chill","Wind","Humidity","Read at","Flag"],O)}</section>
 {body}<section id="sources"><h2>Sources</h2>{table(["Key","Page","Issued"],src)}</section></main><script>{JS}</script></body></html>"""
 (out/"index.html").write_text(page)
 with open(out/"hourly.csv","w",newline="") as f: c=csv.writer(f,lineterminator="\n"); c.writerow(["Place","Hour","Temp °F","Dew point °F","Wind chill °F","Wind mph","From","Gust mph","Sky %","Precip chance %","Humidity %","Liquid in","Weather"]); c.writerows(csvr)
-(out/"facts.json").write_text(json.dumps(dict(fetched=start.isoformat(timespec="seconds"),resort={i:v for i,_,v in S},roads={i:v for i,_,_,v in R},alerts=AJ,stations={i:dict(station=st,temp=t,wind=w,read_at=at,flag=fl) for i,st,t,_,w,_,at,fl in O},resort_updated=rupd,days=FD,ids=sorted(set(re.findall(r"<td class=name>([A-Z0-9-]+)</td>",page))),gaps=[list(g) for g in gaps]),indent=1,ensure_ascii=False)+"\n")
+(out/"facts.json").write_text(json.dumps(dict(fetched=start.isoformat(timespec="seconds"),resort={i:v for i,_,v in S},roads={i:v for i,_,_,v in R},gaps=[list(g) for g in gaps]),indent=1,ensure_ascii=False)+"\n")
 print(f"OK TO PUBLISH  fetched {span}  page {len(page)//1000} KB  hourly rows {len(csvr)}\nGAPS"); [print(f"- {i}: {m}") for i,m in gaps]
