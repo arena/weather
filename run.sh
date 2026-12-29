@@ -3,9 +3,9 @@
 # Exit 0 = pushed. Exit 1 = build refused, nothing pushed. Exit 2 = built, but the push failed.
 set -uo pipefail
 cd "$(dirname "$0")"
-if ! python3 build.py docs "$@"; then
+if ! python3 build.py docs/facts "$@"; then
   echo "First try failed. Trying again in ${RETRY_WAIT:-60} seconds."; sleep "${RETRY_WAIT:-60}"
-  python3 build.py docs "$@" || { echo "RESULT: BUILD REFUSED. Nothing was pushed."; exit 1; }
+  python3 build.py docs/facts "$@" || { echo "RESULT: BUILD REFUSED. Nothing was pushed."; exit 1; }
 fi
 git add docs
 git commit -qm "Conditions $(TZ=America/Los_Angeles date '+%Y-%m-%d %H:%M')" -- docs || { echo "RESULT: COMMIT FAILED."; exit 2; }

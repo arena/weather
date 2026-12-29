@@ -1,6 +1,6 @@
 # Reno conditions
 
-`run.sh` fetches weather, road and ski data, builds `docs/`, checks it and pushes to main. GitHub Pages serves `docs/`. The script makes every number. You only run it, and repair it when a source changes.
+`run.sh` fetches weather, road and ski data, builds `docs/facts/`, checks it and pushes to main. GitHub Pages serves it at https://sconover.github.io/weather/facts/. The script makes every number. You only run it, and repair it when a source changes.
 
 ## Each run
 
