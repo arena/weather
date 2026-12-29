@@ -3,7 +3,7 @@
 Two pages, rebuilt each morning and served by GitHub Pages:
 
 - **Facts**, https://sconover.github.io/weather/facts/ : `build.py` fetches, checks and lays out the numbers. No judgment.
-- **Outlook**, https://sconover.github.io/weather/ : `judge.py` reads only the facts and colors each ski hour at Mt. Rose with the limits in `rules.json`. Then you review it.
+- **Outlook**, https://sconover.github.io/weather/ : `judge.py` colors each hour for two questions, with the limits in `rules.json`: is it fine to drive in Reno (`reno`), and is it a good time to ski Mt. Rose (`rose`)? It reads only the facts, plus `log/liquid.json`, its own memory of recent rain. Then you review it.
 
 The scripts make every number and every first color. You are the reviewer and the mechanic. Most days you look, agree and stop.
 
@@ -25,19 +25,22 @@ Read the CHECKUP lines, `docs/colors.json`, `docs/facts/facts.json` and the last
 2. **Are the colors sound?** Would a sensible person who wants a calm, sunny day agree? Read the resort note and road notices, which no rule reads. A wind hold, thin cover or a closed road to the resort matters.
 3. **Is the method sound?** Is a rule firing for a silly reason, or missing something plain?
 
-What the owner wants: bluebird skiing. Some wind is fine, like a flapping jacket. Snow blown in the face, gray skies and falling snow are not. Cold does not matter. Green means very sure it is good. Red means very sure it is bad.
+What the owner wants, driving in Reno: clouds, heat, cold and light rain are all fine. Heavier rain, snow in the mix or steady 30 mph wind means think first. Red is for when ice on the streets is likely and he should not be out. Roads can be icy on a clear morning after a wet night, so check the rain in the past 12 hours. No source reports the streets themselves.
+
+What the owner wants, skiing: bluebird days. Some wind is fine, like a flapping jacket. Snow blown in the face, gray skies and falling snow are not. Cold does not matter. For both, green means very sure it is good. Red means very sure it is bad.
 
 Review file:
 
     {"facts_fetched": "copied from docs/colors.json",
      "verdict": "ok | adjusted | fixed | problem",
-     "summary": "One to three plain sentences for the owner: when to go, when not, and why.",
-     "changes": [{"day": "2027-01-02", "hours": [9, 10], "to": "yellow", "kind": "judgment", "why": "Resort reports a wind hold", "evidence": ["RESORT-NOTE"]}],
+     "summary": "Two to four plain sentences for the owner. Reno driving first, then skiing: when to go, when not, and why.",
+     "changes": [{"place": "rose", "day": "2027-01-02", "hours": [9, 10], "to": "yellow", "kind": "judgment", "why": "Resort reports a wind hold", "evidence": ["RESORT-NOTE"]}],
      "concerns": ["Anything the owner should know is doubtful"],
      "proposals": ["A limit you would change, with the days that show why"]}
 
 - `ok` means no changes. This is the normal case. Do not hunt for something to say.
 - `judgment` may only lower a color. `data_error` may also raise red to yellow, when you can show the input was wrong.
+- `INFO no rule uses` lines name weather alerts the rules ignore. Decide if one matters today.
 - Evidence is fact IDs. Use only numbers that are in the facts.
 - Use `problem` when the colors cannot be trusted and you could not repair them. The page then warns the owner.
 
