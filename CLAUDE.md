@@ -3,7 +3,7 @@
 Two pages, rebuilt each morning and served by GitHub Pages:
 
 - **Facts**, https://sconover.github.io/weather/facts/ : `build.py` fetches, checks and lays out the numbers. No judgment.
-- **Outlook**, https://sconover.github.io/weather/ : `judge.py` colors each hour for four questions, with the limits in `rules.json`: is it fine to drive in Reno (`reno`), is it a good time to ski Mt. Rose (`rose`), is it fine to drive I-80 over Donner Pass (`donner`), and is it fine to drive in San Francisco (`sf`)? The table at the very top shows seven days, each split into night (from 8 pm the evening before to 8 am), AM (to noon) and PM (to 8 pm), with the worst hour of each. The tables below it show each day, from the same colors as the sections below them. Today and tomorrow are hour by hour. Later days are bars for the forecast's own six-hour blocks, each showing its worst hour, and bars are pale from the fifth day. Each day has your caption and a line of NWS alerts, which the script writes. Driving is colored at every hour, skiing only from 9 am to 4 pm. A dot means the hour has passed or does not matter. A change in your review shows in both. It reads only the facts, plus `log/liquid.json` and `log/temps.json`, its own memory of recent rain and temperatures. Then you review it.
+- **Outlook**, https://sconover.github.io/weather/ : `judge.py` colors each hour for four questions, with the limits in `rules.json`: is it fine to drive in Reno (`reno`), is it a good time to ski Mt. Rose (`rose`), is it fine to drive I-80 over Donner Pass (`donner`), and is it fine to drive in San Francisco (`sf`)? The table at the very top shows seven days, each split into night (from 8 pm the evening before to 8 am), AM (to noon) and PM (to 8 pm), with the worst hour of each. The tables below it show each day, from the same colors as the sections below them. Today and tomorrow are hour by hour. Later days are bars for the forecast's own six-hour blocks, each showing its worst hour, and bars are pale from the fifth day. Each day has your caption and a line of NWS alerts, which the script writes. Driving is colored at every hour, skiing only from 10 am to 4 pm. A dot means the hour has passed or does not matter. A change in your review shows in both. It reads only the facts, plus `log/liquid.json` and `log/temps.json`, its own memory of recent rain and temperatures. Then you review it.
 
 The scripts make every number and every first color. You are the reviewer and the mechanic. Most days you look, agree and stop.
 
@@ -38,7 +38,7 @@ Review file:
     {"facts_fetched": "copied from docs/colors.json",
      "verdict": "ok | adjusted | fixed | problem",
      "captions": {"2027-01-02": "Bluebird day at Rose from 10 am. Reno ice melts by 9. Donner is still frozen. SF is sunny."},
-     "changes": [{"place": "rose", "day": "2027-01-02", "hours": [9, 10], "to": "yellow", "kind": "judgment", "why": "Resort reports a wind hold", "evidence": ["RESORT-NOTE"]}],
+     "changes": [{"place": "rose", "day": "2027-01-02", "hours": [10, 11], "to": "yellow", "kind": "judgment", "why": "Resort reports a wind hold", "evidence": ["RESORT-NOTE"]}],
      "concerns": ["Anything the owner should know is doubtful"],
      "proposals": ["A limit you would change, with the days that show why"]}
 
