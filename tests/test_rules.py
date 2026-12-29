@@ -130,6 +130,14 @@ class Glance(unittest.TestCase):
         for k in("reno","donner","sf"): self.assertEqual(self.ALL[k]["color_hours"],[0,24])
         self.assertNotIn("color_hours",self.ALL["rose"])
     def test_section_keeps_its_hours(self): self.assertEqual([h["hour"] for h in J.shown(dict(hours=[dict(hour=i) for i in range(24)]),self.ALL["reno"])],list(range(6,22)))
+class Week(unittest.TestCase):
+    def go(self,**hours):
+        P=dict(days=[dict(date=d.replace("_","-")[1:],hours=[dict(hour=h,color=c) for h,c in x.items()]) for d,x in hours.items()]); return {(d,n):x for d,n,_,_,x in J.week(P,"2027-01-02",lambda d,h:h["color"])}
+    def test_worst_hour_wins(self):
+        w=self.go(d2027_01_02={**{h:"green" for h in range(24)},11:"red",19:"yellow"}); self.assertEqual([w["2027-01-02",n][0] for n in("Night","AM","PM")],["green","red","yellow"]); self.assertEqual([h["hour"] for _,h in w["2027-01-02","AM"][1]],[11])
+    def test_night_starts_the_evening_before(self):
+        w=self.go(d2027_01_02={19:"yellow",20:"red"},d2027_01_03={7:"green",8:"yellow"}); self.assertEqual(w["2027-01-02","PM"][0],"yellow"); self.assertEqual(w["2027-01-03","Night"][0],"red"); self.assertEqual(w["2027-01-03","AM"][0],"yellow")
+    def test_blank_where_nothing_was_colored(self): w=self.go(d2027_01_02={h:"green" for h in range(9,16)}); self.assertEqual(len(w),21); self.assertIsNone(w["2027-01-02","Night"]); self.assertIsNone(w["2027-01-08","PM"])
 class Later(unittest.TestCase):
     Q=json.loads((pathlib.Path(J.__file__).parent/"rules.json").read_text())
     def slots(self,s): return [None if c=="." else ({"g":"green","y":"yellow","r":"red"}[c],dict(hour=i)) for i,c in enumerate(s)]

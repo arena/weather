@@ -170,6 +170,16 @@ def blocks(slots):
             while j<z and slots[j]: j+=1
             k=worst(x[0] for x in slots[i:j]); o.append((i,j,(k,[x[1] for x in slots[i:j] if x[0]==k]))); i=j
     return o
+PERIODS=(("Night",-4,8),("AM",8,12),("PM",12,20))   # Hours from the day's midnight. A day's night starts at 8 pm the evening before.
+def week(P,first,final):
+    """Seven days of (date, period name, start, end, (worst color, the (date, hour record) pairs with that color) or None)."""
+    by={datetime.fromisoformat(d["date"])+timedelta(hours=h["hour"]):(final(d,h),d["date"],h) for d in P["days"] for h in d["hours"]}; o=[]
+    for i in range(7):
+        t=datetime.fromisoformat(first)+timedelta(days=i)
+        for n,a,z in PERIODS:
+            s=[by[u] for u in (t+timedelta(hours=j) for j in range(a,z)) if u in by]; k=worst(x[0] for x in s) if s else None
+            o.append((t.date().isoformat(),n,a,z,(k,[x[1:] for x in s if x[0]==k]) if s else None))
+    return o
 def days_shown(C):
     """The first day, then every day with at least 18 colored hours. The feed's last day is often cut short."""
     n={}
@@ -318,7 +328,7 @@ def render(f,C,rules,rv):
         w=[("Claude: "+ch[(p,iso,h["hour"])]["why"]) if (p,iso,h["hour"]) in ch else ", ".join(h["why"]) or calm[p] for h in hs]; return "; ".join(list({re.sub(r"\d+","#",x):x for x in reversed(w)}.values())[::-1][:2])
     def day(n,iso):
         t=datetime.fromisoformat(iso); near={0:"Today",1:"Tomorrow"}.get((t.date()-at.date()).days); far=(t.date()-at.date()).days>=FAR
-        o=f'<section class="day" data-date="{iso}"><h2><b data-w="{t:%A}" data-d="{t:%B} {t.day}">{near or t.strftime("%A")}</b> <span>{f"{t:%A}, " if near else ""}{t:%B} {t.day}</span></h2>'
+        o=f'<section class="day" id="d{iso}" data-date="{iso}"><h2><b data-w="{t:%A}" data-d="{t:%B} {t.day}">{near or t.strftime("%A")}</b> <span>{f"{t:%A}, " if near else ""}{t:%B} {t.day}</span></h2>'
         if caps.get(iso): o+=f'<p class="cap">{E(caps[iso])}</p>'
         if al[iso]: o+='<p class="al"><a href="facts/#alerts">NWS</a>: '+" · ".join(f'<span class="a {k}"><b>{E(nm)}</b> {E(w)}</span>' for k,nm,w in al[iso])+"</p>"
         o+=f'<table class="gl"><thead><tr><td></td>'+"".join(f'<th colspan="4" scope="colgroup"{" class=n" if night(i) else ""}>{hh(i)}</th>' for i in range(0,24,4))+"</tr></thead><tbody>"
@@ -333,9 +343,22 @@ def render(f,C,rules,rv):
                 o+=f' title="{E(rules[p]["short"])}, {hh(a)}{"" if z-a==1 else " to "+hh(z)}: {WORD[k].lower()}{at_}. {E(reasons(p,iso,hs))}">{mark(k,far)}</td>'
             o+="</tr>"
         return o+"</tbody></table></section>"
+    def ahead():
+        first=at.date().isoformat(); ds=[at.date()+timedelta(days=i) for i in range(7)]
+        o='<section class="week"><h2><b>Next 7 days</b> <span>the worst hour in each part of the day</span></h2><table class="gl wk"><thead><tr><td></td>'+"".join(f'<th colspan="3" scope="colgroup" class="s"><a href="#d{d.isoformat()}">{d:%a} <span>{d.day}</span></a></th>' for d in ds)+"</tr><tr><td></td>"
+        o+="".join(f'<th scope="col" class="{"n s" if n=="Night" else ""}"><span class="big">{n}</span><span class="tiny" aria-hidden="true">{"N" if n=="Night" else n}</span></th>' for _ in ds for n,_,_ in PERIODS)+"</tr></thead><tbody>"
+        for p,P in C["places"].items():
+            o+=f'<tr><th scope="row"><a href="#{p}">{E(rules[p]["short"])}</a></th>'
+            for iso,n,a,z,x in week(P,first,lambda d,h:fin(p,d,h)):
+                o+=f'<td class="{"n s" if n=="Night" else ""}" data-date="{iso}" data-h="{a}" data-z="{z}"'
+                if not x: o+='><span class="x" aria-hidden="true">·</span><span class="sr">not covered</span></td>'; continue
+                k,hs=x; d0,h0=hs[0]; why=reasons(p,d0,[h for d,h in hs if d==d0])
+                o+=f' title="{E(rules[p]["short"])}, {datetime.fromisoformat(iso):%a} {n if n!="Night" else "night"}: {WORD[k].lower()}. {E(why)}">{mark(k,(datetime.fromisoformat(iso).date()-at.date()).days>=FAR)}</td>'
+            o+="</tr>"
+        return o+f'</tbody></table><p class="key"><span class="m g">{MARK[G]}</span> go <span class="m y">{MARK[Y]}</span> your call <span class="m r">{MARK[R]}</span> no <span class="x">·</span> past, or does not matter <span class="nk"></span> night, from 8 pm the evening before to 8 am</p></section>'
     def top():
         near=[d for d in dates if (datetime.fromisoformat(d).date()-at.date()).days<2]; rest=[d for d in dates if d not in near]
-        o="".join(day(n,d) for n,d in enumerate(near))+f'<p class="key"><span class="m g">{MARK[G]}</span> go <span class="m y">{MARK[Y]}</span> your call <span class="m r">{MARK[R]}</span> no <span class="x">·</span> past, or does not matter <span class="nk"></span> night, 8 pm to 8 am</p>'
+        o="".join(day(n,d) for n,d in enumerate(near))
         if rest: o+='<p class="fine coarse">Past tomorrow the forecast mostly comes in six-hour blocks. Each bar is one block and shows its worst hour. Pale bars start on the fifth day. Read them as a lean, not a promise.</p>'
         return o+"".join(day(n+2,d) for n,d in enumerate(rest))
     def block(p):
@@ -375,14 +398,15 @@ h1{font-size:34px;line-height:1.1;margin:0 0 4px}h2{font-size:22px;margin:36px 0
 .bad,#old{background:var(--rb);color:var(--r);font-weight:700;padding:10px 14px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center}th{font-weight:600;font-size:14px;white-space:nowrap}th[scope=row]{text-align:left}
 .green{color:var(--g);background:var(--gb)}.yellow{color:var(--y);background:var(--yb)}.red{color:var(--r);background:var(--rb)}.c{position:relative;display:inline-block;min-width:30px;padding:2px 6px;border-radius:5px;text-align:center;font-weight:700}.hr th[scope=row]{position:sticky;left:0;background:var(--bg);z-index:1}h3{font-size:16px;margin:18px 0 4px}
 .notes{margin-top:30px;border-top:1px solid var(--line);padding-top:6px;font-size:15px}ul{padding:0;list-style:none}li{margin:7px 0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}a{color:inherit}details{margin-top:18px}.rules{margin-top:36px}summary{cursor:pointer;font-weight:700}
-:root{--n:light-dark(#e6e9ec,#262b30)}.day{margin-top:30px}.day h2{font-size:16px;font-weight:400;color:var(--mute);margin:0}.day h2 b{color:var(--ink);font-size:20px;margin-right:4px}.cap{font-size:17px;line-height:1.4;margin:3px 0 0}.al{font-size:13px;line-height:1.45;margin:4px 0 0;max-width:none;color:var(--mute)}.a b{font-weight:600}.a.warning b{color:var(--r)}.a.advisory b{color:var(--y)}.a.watch b{color:var(--ink)}.a.shore b{font-weight:400}.coarse{margin-top:30px;border-top:1px solid var(--line);padding-top:12px}
+:root{--n:light-dark(#e6e9ec,#262b30)}.day,.week{margin-top:30px}.day h2,.week h2{font-size:16px;font-weight:400;color:var(--mute);margin:0}.day h2 b,.week h2 b{color:var(--ink);font-size:20px;margin-right:4px}.cap{font-size:17px;line-height:1.4;margin:3px 0 0}.al{font-size:13px;line-height:1.45;margin:4px 0 0;max-width:none;color:var(--mute)}.a b{font-weight:600}.a.warning b{color:var(--r)}.a.advisory b{color:var(--y)}.a.watch b{color:var(--ink)}.a.shore b{font-weight:400}.coarse{margin-top:30px;border-top:1px solid var(--line);padding-top:12px}
 .gl{table-layout:fixed;margin:8px 0 0}.gl thead td,.gl tbody th{width:84px}.gl th,.gl td{border:0;padding:3px 2px;text-align:left}.gl thead th{font-size:12px;font-weight:500;color:var(--mute);padding:4px 3px;border-left:1px solid var(--line)}
-.gl tbody tr{border-top:1px solid var(--line)}.gl tbody th{font-size:15px}.gl tbody td{text-align:center;position:relative}.gl td.s{border-left:1px solid var(--line)}.gl .n,.nk{background:var(--n)}.gl a{text-decoration:none}.gl a:hover{text-decoration:underline}
+.gl tbody tr{border-top:1px solid var(--line)}.gl tbody th{font-size:15px}.gl tbody td{text-align:center;position:relative}.gl td.s{border-left:1px solid var(--line)}.gl .n,.nk{background:var(--n)}.gl a{text-decoration:none}.gl a:hover{text-decoration:underline}.wk thead th,.wk thead tr:first-child th{text-align:center;border-left:0;padding:3px 0}.wk thead tr:first-child th{font-size:14px;font-weight:700;color:var(--ink)}.wk thead .s,.wk td.s{border-left:1px solid var(--line)}.wk .tiny{display:none}
 .m{display:block;height:26px;line-height:26px;font-size:11px;text-align:center;border-radius:3px}.m.g{background:#2ea565;color:#06311a}.m.y{background:#f6c344;color:#4a3200}.m.r{background:#d8323f;color:#fff}.m.far.g{background:var(--gb);color:var(--g)}.m.far.y{background:var(--yb);color:var(--y)}.m.far.r{background:var(--rb);color:var(--r)}.x{color:var(--mute);font-weight:700}.gl .past .m{opacity:.35}.gl .now{box-shadow:inset 2px 0 var(--ink),inset -2px 0 var(--ink)}
 .key{color:var(--mute);font-size:14px;margin:10px 0 0;max-width:none}.key .m,.nk{display:inline-block;width:20px;height:18px;line-height:18px;border-radius:3px;font-size:9px}.key>span:not(:first-child){margin-left:12px}.key .x{font-size:18px}.nk{vertical-align:-4px}
-@media(max-width:640px){.gl thead td,.gl tbody th{width:58px}.gl tbody th{font-size:13px;padding-right:0}.gl tbody td{padding:3px 0 3px 1px}.gl td.s{border-left:0}.m{font-size:7px;border-radius:2px}.gl thead th{font-size:11px;padding:4px 1px}}"""
+@media(max-width:640px){.gl thead td,.gl tbody th{width:58px}.gl tbody th{font-size:13px;padding-right:0}.gl tbody td{padding:3px 0 3px 1px}.gl td.s{border-left:0}.m{font-size:7px;border-radius:2px}.gl thead th{font-size:11px;padding:4px 1px}.wk thead td,.wk tbody th{width:56px}.wk thead th{font-size:8px;letter-spacing:-.2px}.wk thead tr:first-child th{font-size:12px;letter-spacing:0;line-height:1.25}.wk thead a span{display:block;font-weight:500}.wk td.s{border-left:1px solid var(--line)}.wk .big{display:none}.wk .tiny{display:inline}}"""
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Weather outlook</title><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><style>{css}</style></head><body data-at="{E(f['fetched'])}"><main>
 <h1>Weather outlook</h1><p class="by">Facts fetched {when} Pacific. <a href="facts/">See the facts</a></p><p id="old" hidden></p>{warn}
+{ahead()}
 {top()}
 <section class="notes">{note}</section>
 {b}
@@ -390,7 +414,7 @@ h1{font-size:34px;line-height:1.1;margin:0 0 4px}h2{font-size:22px;margin:36px 0
 <h3>Mt. Rose skiing</h3><div class="scroll"><table>{hd}<tbody>{rose}</tbody></table></div><p>Fresh snow with gusts of {q['blowing_snow']['gust_mph']} mph or more drops an hour one step. Red alerts: {E(', '.join(q['red_alerts']).lower())}. Wind chill and summit wind are shown but do not count.</p></details>
 </main><script>{{const p=document.getElementById('old'),h=(Date.now()-Date.parse(document.body.dataset.at))/36e5;if(h>26){{p.hidden=false;p.textContent=`This page is ${{Math.floor(h)}} hours old. The latest run was missed or failed.`}}}}
 {{const f=(o)=>new Intl.DateTimeFormat('en-CA',{{timeZone:'America/Los_Angeles',...o}}),day=t=>f({{year:'numeric',month:'2-digit',day:'2-digit'}}).format(t);
-const mark=()=>{{const now=new Date(),d=day(now),h=+f({{hour:'2-digit',hourCycle:'h23'}}).format(now);for(const t of document.querySelectorAll('.day')){{const x=t.dataset.date,b=t.querySelector('h2 b'),n=Math.round((Date.parse(x)-Date.parse(d))/864e5);const l=['Today','Tomorrow'][n];t.hidden=n<0;b.textContent=l??b.dataset.w;b.nextElementSibling.textContent=(l?b.dataset.w+', ':'')+b.dataset.d;for(const c of t.querySelectorAll('[data-h]')){{const k=n*24-h,a=+c.dataset.h,z=+c.dataset.z;c.classList.toggle('past',k+z<=0);c.classList.toggle('now',z-a===1&&k+a===0)}}}}}};mark();setInterval(mark,6e4)}}</script></body></html>"""
+const mark=()=>{{const now=new Date(),d=day(now),h=+f({{hour:'2-digit',hourCycle:'h23'}}).format(now);for(const t of document.querySelectorAll('.day')){{const x=t.dataset.date,b=t.querySelector('h2 b'),n=Math.round((Date.parse(x)-Date.parse(d))/864e5);const l=['Today','Tomorrow'][n];t.hidden=n<0;b.textContent=l??b.dataset.w;b.nextElementSibling.textContent=(l?b.dataset.w+', ':'')+b.dataset.d;for(const c of t.querySelectorAll('[data-h]')){{const k=n*24-h,a=+c.dataset.h,z=+c.dataset.z;c.classList.toggle('past',k+z<=0);c.classList.toggle('now',z-a===1&&k+a===0)}}}}for(const c of document.querySelectorAll('.wk [data-h]')){{const k=Math.round((Date.parse(c.dataset.date)-Date.parse(d))/864e5)*24-h,a=+c.dataset.h,z=+c.dataset.z;c.classList.toggle('past',k+z<=0);c.classList.toggle('now',k+a<=0&&k+z>0)}}}};mark();setInterval(mark,6e4)}}</script></body></html>"""
 def main(a):
     f,H,rules=load(); LOG.mkdir(exist_ok=True); C=colors(f,H,rules,remember(H)); P=C["places"]
     if not all(v["days"] for v in P.values()): print("ERROR no hours to color in the forecast"); return 1
