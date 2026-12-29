@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-28T22:51:31-08:00",
+ "fetched": "2026-12-28T22:54:24-08:00",
  "resort": {
   "RESORT-NEWSNOW": "Not given",
   "RESORT-STORM": "30-32 in",
@@ -399,47 +399,47 @@
   "ROSE-MON28-NIGHT": {
    "high_or_low": "Low 23",
    "new": "Little or no snow",
-   "weather": "Chance Snow and Very Windy"
+   "weather": "Snow Likely and Very Windy"
   },
   "ROSE-TUE29-DAY": {
-   "high_or_low": "High 33",
-   "new": "Snow: less than one inch",
-   "weather": "Very Windy. Partly Sunny then Snow Likely"
+   "high_or_low": "High 32",
+   "new": "Snow: 1 to 2 inches",
+   "weather": "Very Windy. Slight Chance Snow then Snow Likely"
   },
   "ROSE-TUE29-NIGHT": {
    "high_or_low": "Low 25",
-   "new": "Snow: 11 to 17 inches",
+   "new": "Snow: 10 to 14 inches",
    "weather": "Heavy Snow and Damaging Winds"
   },
   "ROSE-WED30-DAY": {
-   "high_or_low": "High 36",
-   "new": "Snow: 13 to 19 inches",
-   "weather": "Heavy Snow and Damaging Winds"
+   "high_or_low": "High 35",
+   "new": "Snow: 7 to 11 inches",
+   "weather": "Snow and Damaging Winds"
   },
   "ROSE-WED30-NIGHT": {
-   "high_or_low": "Low 23",
+   "high_or_low": "Low 25",
    "new": "Snow: 7 to 11 inches",
-   "weather": "Heavy Snow and Very Windy"
+   "weather": "Snow Showers and Very Windy"
   },
   "ROSE-THU31-DAY": {
-   "high_or_low": "High 30",
-   "new": "Snow: 3 to 7 inches",
+   "high_or_low": "High 32",
+   "new": "Snow: 5 to 9 inches",
    "weather": "Snow and Very Windy"
   },
   "ROSE-THU31-NIGHT": {
-   "high_or_low": "Low 21",
-   "new": "Snow: 3 to 5 inches",
-   "weather": "Snow and Very Windy"
+   "high_or_low": "Low 22",
+   "new": "Snow: 6 to 10 inches",
+   "weather": "Snow"
   },
   "ROSE-FRI01-DAY": {
-   "high_or_low": "High 27",
+   "high_or_low": "High 28",
    "new": "Not given",
-   "weather": "Snow and Windy"
+   "weather": "Snow"
   },
   "ROSE-FRI01-NIGHT": {
-   "high_or_low": "Low 20",
+   "high_or_low": "Low 19",
    "new": "Not given",
-   "weather": "Snow Likely"
+   "weather": "Snow"
   },
   "ROSE-SAT02-DAY": {
    "high_or_low": "High 23",
@@ -447,24 +447,24 @@
    "weather": "Slight Chance Snow then Mostly Sunny"
   },
   "ROSE-SAT02-NIGHT": {
-   "high_or_low": "Low 16",
+   "high_or_low": "Low 15",
    "new": "Not given",
-   "weather": "Partly Cloudy then Chance Snow"
+   "weather": "Slight Chance Snow"
   },
   "ROSE-SUN03-DAY": {
-   "high_or_low": "High 28",
+   "high_or_low": "High 27",
    "new": "Not given",
-   "weather": "Snow Likely"
+   "weather": "Chance Snow"
   },
   "ROSE-SUN03-NIGHT": {
-   "high_or_low": "Low 22",
+   "high_or_low": "Low 23",
    "new": "Not given",
    "weather": "Snow and Windy"
   },
   "ROSE-MON04-DAY": {
-   "high_or_low": "High 27",
+   "high_or_low": "High 26",
    "new": "Not given",
-   "weather": "Snow Likely and Windy"
+   "weather": "Snow Likely and Breezy"
   },
   "ROSE-MON04-NIGHT": {
    "high_or_low": "Not given",
@@ -474,42 +474,42 @@
   "SUMMIT-MON28-NIGHT": {
    "high_or_low": "Low 25",
    "new": "Not given",
-   "weather": "Snow"
+   "weather": "Snow then Snow Likely"
   },
   "SUMMIT-TUE29-DAY": {
    "high_or_low": "High 27",
-   "new": "Snow: 3 to 7 inches",
-   "weather": "Snow Likely then Snow"
+   "new": "Snow: 3 to 5 inches",
+   "weather": "Chance Snow then Snow"
   },
   "SUMMIT-TUE29-NIGHT": {
-   "high_or_low": "Low 27",
-   "new": "Snow: 15 to 21 inches",
+   "high_or_low": "Low 28",
+   "new": "Snow: 18 to 24 inches",
    "weather": "Heavy Snow and Breezy"
   },
   "SUMMIT-WED30-DAY": {
    "high_or_low": "High 32",
-   "new": "Snow: 12 to 18 inches",
+   "new": "Snow: 21 to 27 inches",
    "weather": "Heavy Snow and Breezy"
   },
   "SUMMIT-WED30-NIGHT": {
-   "high_or_low": "Low 26",
-   "new": "Snow: 14 to 20 inches",
+   "high_or_low": "Low 24",
+   "new": "Snow: 11 to 17 inches",
    "weather": "Heavy Snow and Breezy"
   },
   "SUMMIT-THU31-DAY": {
-   "high_or_low": "High 30",
-   "new": "Snow: 10 to 16 inches",
+   "high_or_low": "High 28",
+   "new": "Snow: 7 to 11 inches",
    "weather": "Heavy Snow and Breezy"
   },
   "SUMMIT-THU31-NIGHT": {
-   "high_or_low": "Low 25",
-   "new": "Snow: 8 to 12 inches",
-   "weather": "Heavy Snow"
+   "high_or_low": "Low 23",
+   "new": "Snow: 3 to 7 inches",
+   "weather": "Snow"
   },
   "SUMMIT-FRI01-DAY": {
    "high_or_low": "High 30",
    "new": "Not given",
-   "weather": "Heavy Snow"
+   "weather": "Snow"
   },
   "SUMMIT-FRI01-NIGHT": {
    "high_or_low": "Low 22",
@@ -517,24 +517,24 @@
    "weather": "Snow"
   },
   "SUMMIT-SAT02-DAY": {
-   "high_or_low": "High 28",
+   "high_or_low": "High 29",
    "new": "Not given",
-   "weather": "Chance Snow"
+   "weather": "Snow Likely"
   },
   "SUMMIT-SAT02-NIGHT": {
    "high_or_low": "Low 19",
    "new": "Not given",
-   "weather": "Chance Snow"
-  },
-  "SUMMIT-SUN03-DAY": {
-   "high_or_low": "High 30",
-   "new": "Not given",
    "weather": "Snow Likely"
   },
-  "SUMMIT-SUN03-NIGHT": {
-   "high_or_low": "Low 25",
+  "SUMMIT-SUN03-DAY": {
+   "high_or_low": "High 31",
    "new": "Not given",
-   "weather": "Heavy Snow"
+   "weather": "Snow"
+  },
+  "SUMMIT-SUN03-NIGHT": {
+   "high_or_low": "Low 24",
+   "new": "Not given",
+   "weather": "Heavy Snow and Breezy"
   },
   "SUMMIT-MON04-DAY": {
    "high_or_low": "High 29",
@@ -628,38 +628,38 @@
   },
   "DONNER-TUE29-DAY": {
    "high_or_low": "High 33",
-   "new": "Snow: 2 to 4 inches",
+   "new": "Snow: 1 to 3 inches",
    "weather": "Snow Likely then Snow"
   },
   "DONNER-TUE29-NIGHT": {
    "high_or_low": "Low 30",
-   "new": "Snow: 10 to 16 inches",
+   "new": "Snow: 13 to 19 inches",
    "weather": "Heavy Snow and Breezy"
   },
   "DONNER-WED30-DAY": {
    "high_or_low": "High 35",
-   "new": "Snow: 8 to 12 inches",
+   "new": "Snow: 14 to 20 inches",
    "weather": "Heavy Snow and Breezy"
   },
   "DONNER-WED30-NIGHT": {
-   "high_or_low": "Low 29",
-   "new": "Snow: 10 to 14 inches",
-   "weather": "Heavy Snow and Breezy"
+   "high_or_low": "Low 27",
+   "new": "Snow: 9 to 13 inches",
+   "weather": "Heavy Snow"
   },
   "DONNER-THU31-DAY": {
-   "high_or_low": "High 34",
-   "new": "Snow: 7 to 11 inches",
-   "weather": "Heavy Snow"
+   "high_or_low": "High 32",
+   "new": "Snow: 4 to 8 inches",
+   "weather": "Snow"
   },
   "DONNER-THU31-NIGHT": {
-   "high_or_low": "Low 26",
-   "new": "Snow: 8 to 12 inches",
-   "weather": "Heavy Snow"
+   "high_or_low": "Low 25",
+   "new": "Snow: 2 to 4 inches",
+   "weather": "Snow"
   },
   "DONNER-FRI01-DAY": {
    "high_or_low": "High 34",
    "new": "Not given",
-   "weather": "Heavy Snow"
+   "weather": "Snow"
   },
   "DONNER-FRI01-NIGHT": {
    "high_or_low": "Low 23",
@@ -672,7 +672,7 @@
    "weather": "Chance Snow"
   },
   "DONNER-SAT02-NIGHT": {
-   "high_or_low": "Low 20",
+   "high_or_low": "Low 21",
    "new": "Not given",
    "weather": "Chance Snow"
   },
@@ -1018,19 +1018,11 @@
   ],
   [
    "ROSE-TUE29-DAY",
-   "High is 33°F in the 7-day forecast, but the hourly peak from 6 am to 6 pm is 28°F."
+   "High is 32°F in the 7-day forecast, but the hourly peak from 6 am to 6 pm is 28°F."
   ],
   [
-   "ROSE-WED30-NIGHT",
-   "Low is 23°F in the 7-day forecast, but the hourly low from 6 pm to 6 am is 28°F."
-  ],
-  [
-   "ROSE-THU31-NIGHT",
-   "Low is 21°F in the 7-day forecast, but the hourly low from 6 pm to 6 am is 25°F."
-  ],
-  [
-   "ROSE-SUN03-DAY",
-   "High is 28°F in the 7-day forecast, but the hourly peak from 6 am to 6 pm is 24°F."
+   "ROSE-FRI01-NIGHT",
+   "Low is 19°F in the 7-day forecast, but the hourly low from 6 pm to 6 am is 23°F."
   ],
   [
    "BLUE-WED30-NIGHT",
@@ -1039,6 +1031,10 @@
   [
    "BLUE-THU31-NIGHT",
    "Low is 32°F in the 7-day forecast, but the hourly low from 6 pm to 6 am is 36°F."
+  ],
+  [
+   "DONNER-WED30-NIGHT",
+   "Low is 27°F in the 7-day forecast, but the hourly low from 6 pm to 6 am is 31°F."
   ],
   [
    "OBS-RENO",

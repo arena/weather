@@ -1,5 +1,5 @@
 {
- "facts_fetched": "2026-12-28T22:51:31-08:00",
+ "facts_fetched": "2026-12-28T22:54:24-08:00",
  "places": {
   "reno": {
    "days": [
@@ -6093,7 +6093,7 @@
      ],
      "color": "red",
      "fact": "SUMMIT-TUE29-DAY",
-     "nws": "Snow Likely then Snow"
+     "nws": "Chance Snow then Snow"
     },
     {
      "date": "2026-12-30",
@@ -8530,7 +8530,7 @@
      ],
      "color": "red",
      "fact": "SUMMIT-FRI01-DAY",
-     "nws": "Heavy Snow"
+     "nws": "Snow"
     },
     {
      "date": "2027-01-02",
@@ -9279,7 +9279,7 @@
      ],
      "color": "red",
      "fact": "SUMMIT-SAT02-DAY",
-     "nws": "Chance Snow"
+     "nws": "Snow Likely"
     },
     {
      "date": "2027-01-03",
@@ -10033,7 +10033,7 @@
      ],
      "color": "red",
      "fact": "SUMMIT-SUN03-DAY",
-     "nws": "Snow Likely"
+     "nws": "Snow"
     },
     {
      "date": "2027-01-04",
