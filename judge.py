@@ -194,6 +194,22 @@ def week(P,first,final):
             s=[by[u] for u in (t+timedelta(hours=j) for j in range(a,z)) if u in by]; k=worst(x[0] for x in s) if s else None
             o.append((t.date().isoformat(),n,a,z,(k,[x[1:] for x in s if x[0]==k]) if s else None))
     return o
+SAY={"Reno":"reno","Rose":"rose","Donner":"donner","SF":"sf"}
+def caption_errors(s,day):
+    """Telegraph style: an optional headline, then "Place: verdict when - why." for each place. day: place -> its colors that day."""
+    e=[]; seen=[]; names="|".join(SAY); parts=re.split(rf"((?:{names})(?:\+(?:{names}))*):",s)
+    for who,said in zip(parts[1::2],parts[2::2]):
+        for n in who.split("+"):
+            cs=day.get(SAY[n],[]); seen.append(n)
+            if not cs: e.append(f"{n} has no colored hours that day"); continue
+            if not re.search(r"\b(good|ok|bad|bluebird)\b",said,re.I): e.append(f"{n} needs a verdict: good, ok or bad")
+            for w,k in(("good",G),("ok",Y),("bad",R)):
+                if re.search(rf"\b{w}\b",said,re.I) and k not in cs: e.append(f"{n} is called {w}, but has no {k} hour")
+                if re.search(rf"\b{w} all day\b",said,re.I) and set(cs)!={k}: e.append(f"{n} is called {w} all day, but not every hour is {k}")
+    miss=[n for n,p in SAY.items() if day.get(p) and n not in seen]
+    if miss: e.append("no verdict for "+", ".join(miss))
+    if len(seen)!=len(set(seen)): e.append("a place appears twice")
+    return e
 def days_shown(C):
     """The first day, then every day with at least 18 colored hours. The feed's last day is often cut short."""
     n={}
@@ -292,9 +308,12 @@ def check_review(rv,f,C):
     if rv.get("facts_fetched")!=f["fetched"]: e.append("facts_fetched does not match the current facts")
     if rv.get("verdict") not in("ok","adjusted","fixed","problem"): e.append("verdict must be ok, adjusted, fixed or problem")
     cap=rv.get("captions"); want=days_shown(C)
+    new={(c.get("place"),c.get("day"),h):c.get("to") for c in (rv.get("changes") if isinstance(rv.get("changes"),list) else []) if isinstance(c,dict) for h in (c.get("hours") or [])}
+    final=lambda p,d:[new.get((p,d,h),x["color"]) for h,x in byd.get(p,{}).get(d,{}).items()]   # Captions describe the colors after the review.
     if not isinstance(cap,dict) or sorted(cap)!=want: e.append(f"captions must have one entry for each of these days: {', '.join(want)}"); cap={}
     for d,x in cap.items():
-        if not isinstance(x,str) or not 15<=len(x)<=240: e.append(f"caption {d} must be 15 to 240 characters")
+        if not isinstance(x,str) or not 15<=len(x)<=240: e.append(f"caption {d} must be 15 to 240 characters"); continue
+        e+=[f"caption {d}: {m}" for m in caption_errors(x,{p:final(p,d) for p in SAY.values()})]
     for k in("changes","concerns","proposals"):
         if not isinstance(rv.get(k),list): e.append(f"{k} must be a list")
     if e: return e
@@ -304,7 +323,7 @@ def check_review(rv,f,C):
     for d,s in cap.items():
         for x in re.findall(r"\d+",s):
             if int(x) not in ok: e.append(f"caption {d} uses the number {x}, which is not in the facts")
-        ski=[h["color"] for h in byd.get("rose",{}).get(d,{}).values()]
+        ski=final("rose",d)
         if re.search("bluebird",s,re.I) and 2*ski.count(G)<=len(ski): e.append(f"caption {d} says bluebird, but most ski hours at Mt. Rose are not green")
     for c in rv["changes"]:
         t=f"change {c.get('place')} {c.get('day')} {c.get('hours')}"
