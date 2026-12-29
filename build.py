@@ -6,6 +6,7 @@ import sys,re,csv,html,json,time,argparse,pathlib,subprocess
 from datetime import datetime,timedelta
 from zoneinfo import ZoneInfo
 import xml.etree.ElementTree as ET
+from resort_note import mountain_note
 TZ=ZoneInfo("America/Los_Angeles")
 PLACES=[("RENO","Reno","39.5269","-119.8133",4600),("LODGE","Mt. Rose lodge area","39.3286","-119.8855",7864),("ROSE","Mt. Rose summit","39.3127","-119.8838",9416),("SUMMIT","Donner Summit on I-80","39.339","-120.348",7239),("DONNER","Near Donner Lake","39.3131","-120.2442",6437),("SF","San Francisco","37.7801","-122.4202",131)]
 RESORT="https://skirose.com/snow-report/"; INN="https://donnerlakeinn.com/current-conditions/"
@@ -116,8 +117,7 @@ if rs:
     vals.append(("PARKS","Terrain parks","; ".join(f"{n}: {s}" for n,s in ps) or UN))
     pk=[(text(n),text(s)) for n,s in re.findall(r'<div class="rose-name">((?:(?!</div>).)*?Parking\s*)</div>.*?column-parking-status">(.*?)</div>',rs,re.S)]
     vals.append(("PARKING","Parking","; ".join(f"{n.replace(' Parking','')}: {s}" for n,s in pk) or UN))
-    note=pick(r'mountain-notes">.*?report-data flexy">.*?<p[^>]*>(.*?)</p>',rs) or NG
-    vals.append(("NOTE","Mountain notes, first words"," ".join(note.split()[:12])))
+    vals.append(("NOTE","Mountain notes, first words",mountain_note(rs) or NG))
     S=[("RESORT-"+i,n,v) for i,n,v in vals]
     for i,n,v in S:
         if v.startswith(UN): gap(i,f"{n} could not be read from the resort page.")

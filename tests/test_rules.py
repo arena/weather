@@ -2,6 +2,7 @@
 import json,unittest,pathlib,copy
 from datetime import datetime
 import judge as J
+from resort_note import mountain_note
 RULES=json.loads((pathlib.Path(J.__file__).parent/"rules.json").read_text())
 T=datetime(2027,1,2,11); CORE=RULES["core_lifts"]
 def go(first=True,base=48,lifts=None,new=0,alerts=(),**k):
@@ -42,4 +43,11 @@ class Review(unittest.TestCase):
         for c in(self.ch(evidence=["MADE-UP"]),self.ch(evidence=[]),self.ch(hours=[3]),self.ch(hours=[10]),self.ch(hours=[11],to="green"),self.ch(hours=[11],to="green",kind="data_error"),self.ch(to="green"),self.ch(why="")): self.assertTrue(self.errs(changes=c),c)
         self.assertTrue(self.errs(facts_fetched="old")); self.assertTrue(self.errs(summary="Wind will reach 777 mph at the lodge.")); self.assertTrue(self.errs(verdict="problem")); self.assertTrue(self.errs(verdict="ok",changes=self.ch()))
     def test_data_error_can_raise_red_to_yellow(self): self.assertEqual(self.errs(changes=self.ch(hours=[10],kind="data_error")),[])
+class Note(unittest.TestCase):
+    P='<div id="mountain-notes" class="report-block mountain-notes"><div class="report-title"><h3>Mountain Notes</h3></div>\n<div class="report-data flexy">\n<div class="flex-cell pad-12">%s</div>\n</div>\n</div><p>Other text</p>'
+    def test_heading_is_kept(self):
+        self.assertEqual(mountain_note(self.P%"<h4>Example Lift is Closed for the day.</h4>\n<p>Park at the lodge.</p>"),"Example Lift is Closed for the day. Park at the lodge.")
+    def test_paragraphs_and_empty(self):
+        self.assertEqual(mountain_note(self.P%"<p>One &amp; two.</p><p>Three.</p>"),"One & two. Three.")
+        self.assertIsNone(mountain_note(self.P%"")); self.assertIsNone(mountain_note("<p>No box</p>"))
 if __name__=="__main__": unittest.main()
