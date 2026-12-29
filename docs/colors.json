@@ -1,5 +1,5 @@
 {
- "facts_fetched": "2026-12-28T22:40:00-08:00",
+ "facts_fetched": "2026-12-28T22:51:31-08:00",
  "places": {
   "reno": {
    "days": [
@@ -1138,7 +1138,7 @@
      ],
      "color": "yellow",
      "fact": "RENO-WED30-DAY",
-     "nws": "Rain/Snow and Windy"
+     "nws": "Rain/Snow"
     },
     {
      "date": "2026-12-31",
@@ -1711,7 +1711,7 @@
      ],
      "color": "yellow",
      "fact": "RENO-THU31-DAY",
-     "nws": "Rain/Snow"
+     "nws": "Snow then Rain/Snow"
     },
     {
      "date": "2027-01-01",
@@ -3868,7 +3868,7 @@
      ],
      "color": "yellow",
      "fact": "RENO-MON04-DAY",
-     "nws": "Chance Snow then Chance Rain/Snow"
+     "nws": "Snow Likely then Chance Rain/Snow"
     }
    ]
   },
