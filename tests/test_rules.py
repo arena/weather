@@ -36,12 +36,18 @@ class Rules(unittest.TestCase):
 class Review(unittest.TestCase):
     F=dict(fetched="x",ids=["RESORT-NOTE"],resort={}); C=dict(places=dict(rose=dict(days=[dict(date="2027-01-02",hours=[dict(hour=9,color="green"),dict(hour=10,color="red"),dict(hour=11,color="yellow")])])))
     def errs(self,**k):
-        r=dict(facts_fetched="x",verdict="adjusted",summary="A calm and sunny morning is likely.",changes=[],concerns=[],proposals=[]); r.update(k); return J.check_review(r,self.F,self.C)
+        r=dict(facts_fetched="x",verdict="adjusted",captions={"2027-01-02":"A calm and sunny morning is likely."},changes=[],concerns=[],proposals=[]); r.update(k); return J.check_review(r,self.F,self.C)
     def ch(self,**k): c=dict(place="rose",day="2027-01-02",hours=[9],to="yellow",kind="judgment",why="Resort reports a wind hold",evidence=["RESORT-NOTE"]); c.update(k); return [c]
     def test_ok(self): self.assertEqual(self.errs(verdict="ok"),[]); self.assertEqual(self.errs(changes=self.ch()),[])
     def test_refuses(self):
         for c in(self.ch(evidence=["MADE-UP"]),self.ch(evidence=[]),self.ch(hours=[3]),self.ch(place="reno"),self.ch(hours=[10]),self.ch(hours=[11],to="green"),self.ch(hours=[11],to="green",kind="data_error"),self.ch(to="green"),self.ch(why="")): self.assertTrue(self.errs(changes=c),c)
-        self.assertTrue(self.errs(facts_fetched="old")); self.assertTrue(self.errs(summary="Wind will reach 777 mph at the lodge.")); self.assertTrue(self.errs(verdict="problem")); self.assertTrue(self.errs(verdict="ok",changes=self.ch()))
+        self.assertTrue(self.errs(facts_fetched="old")); self.assertTrue(self.errs(captions={"2027-01-02":"Wind will reach 777 mph at the lodge."})); self.assertTrue(self.errs(verdict="problem")); self.assertTrue(self.errs(verdict="ok",changes=self.ch()))
+    def test_captions(self):
+        d="2027-01-02"
+        for c in(None,{},"text",{d:"Short"},{d:"x"*241},{d:"A calm and sunny morning.","2027-01-03":"A day that is not shown."}): self.assertTrue(self.errs(captions=c),c)
+    def test_praise_must_be_earned(self):
+        c={"2027-01-02":"Bluebird day at Mt. Rose."}; self.assertTrue(self.errs(captions=c)); good=dict(places=dict(rose=dict(days=[dict(date="2027-01-02",hours=[dict(hour=h,color="green") for h in(9,10)])])))
+        self.assertEqual(J.check_review(dict(facts_fetched="x",verdict="ok",captions=c,changes=[],concerns=[],proposals=[]),self.F,good),[])
     def test_data_error_can_raise_red_to_yellow(self): self.assertEqual(self.errs(changes=self.ch(hours=[10],kind="data_error")),[])
 class Note(unittest.TestCase):
     P='<div id="mountain-notes" class="report-block mountain-notes"><div class="report-title"><h3>Mountain Notes</h3></div>\n<div class="report-data flexy">\n<div class="flex-cell pad-12">%s</div>\n</div>\n</div><p>Other text</p>'
@@ -124,6 +130,25 @@ class Glance(unittest.TestCase):
         for k in("reno","donner","sf"): self.assertEqual(self.ALL[k]["color_hours"],[0,24])
         self.assertNotIn("color_hours",self.ALL["rose"])
     def test_section_keeps_its_hours(self): self.assertEqual([h["hour"] for h in J.shown(dict(hours=[dict(hour=i) for i in range(24)]),self.ALL["reno"])],list(range(6,22)))
+class Later(unittest.TestCase):
+    Q=json.loads((pathlib.Path(J.__file__).parent/"rules.json").read_text())
+    def slots(self,s): return [None if c=="." else ({"g":"green","y":"yellow","r":"red"}[c],dict(hour=i)) for i,c in enumerate(s)]
+    def test_block_takes_its_worst_hour(self):
+        b=J.blocks(self.slots("r"*9+"y"+"g"*14)); self.assertEqual([(a,z,x[0]) for a,z,x in b],[(0,4,"red"),(4,10,"red"),(10,16,"green"),(16,22,"green"),(22,24,"green")]); self.assertEqual([h["hour"] for h in b[1][2][1]],[4,5,6,7,8])
+    def test_blank_hours_stay_blank(self):
+        b=J.blocks(self.slots("."*9+"y"+"g"*6+"."*8)); self.assertEqual([(a,z,x[0]) for a,z,x in b if x],[(9,10,"yellow"),(10,16,"green")]); self.assertEqual(sum(z-a for a,z,_ in b),24)
+    def test_days_shown(self):
+        mk=lambda *n:dict(places=dict(reno=dict(days=[dict(date=f"2027-01-0{i+1}",hours=[0]*k) for i,k in enumerate(n)]))); self.assertEqual(J.days_shown(mk(2,24,22,7)),["2027-01-01","2027-01-02","2027-01-03"])
+    def al(self,*a): return J.day_alerts([dict(place=p,name=n,start=s,end=e) for p,n,s,e in a],self.Q,["2027-01-01","2027-01-02","2027-01-03"])
+    def test_alerts_by_day(self):
+        z="-08:00"; g=self.al(("SUMMIT","Blizzard Warning","2027-01-01T04:00:00"+z,"2027-01-02T04:00:00"+z),("BLUE","Blizzard Warning","2027-01-01T06:00:00"+z,"2027-01-02T04:00:00"+z),("LODGE","Blizzard Warning","2027-01-01T10:00:00"+z,"2027-01-02T04:00:00"+z),("DONNER","Flood Watch",None,None))
+        self.assertEqual(g["2027-01-01"],[("warning","Blizzard Warning","Donner from 4 am, Mt. Rose from 10 am")]); self.assertIn("until 4 am",g["2027-01-02"][0][2]); self.assertEqual(g["2027-01-03"],[])
+    def test_shore_alerts_share_one_entry(self):
+        g=self.al(("SF","High Surf Warning",None,"2027-01-02T10:00:00-08:00"),("SF","Coastal Flood Watch",None,"2027-01-01T10:00:00-08:00"),("SF","High Wind Warning",None,"2027-01-01T10:00:00-08:00")); self.assertEqual([x[0] for x in g["2027-01-01"]],["warning","shore"])
+    def test_alert_with_no_times(self): g=self.al(("LODGE","Avalanche Watch",None,None)); self.assertEqual([len(g[d]) for d in sorted(g)],[1,1,0]); self.assertEqual(g["2027-01-01"][0][2],"Mt. Rose")
+    def test_advisory_gives_way_only_where_a_warning_covers_it(self):
+        g=self.al(("SUMMIT","Winter Weather Advisory",None,"2027-01-01T04:00:00-08:00"),("RENO","Winter Weather Advisory",None,"2027-01-01T04:00:00-08:00"),("SUMMIT","Blizzard Warning","2027-01-01T04:00:00-08:00","2027-01-02T04:00:00-08:00"))["2027-01-01"]
+        self.assertEqual(g,[("warning","Blizzard Warning","Donner from 4 am"),("advisory","Winter Weather Advisory","Reno until 4 am")])
 class Rain(unittest.TestCase):
     def rows(self,h0,v): 
         from datetime import timedelta

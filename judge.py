@@ -156,6 +156,48 @@ def glance(P,date,final):
     """24 slots for one place and day: (color, hour record), or None where the hour has passed or does not matter."""
     d=next((x for x in P["days"] if x["date"]==date),None); by={h["hour"]:(final(d,h),h) for h in d["hours"]} if d else {}
     return [by.get(i) for i in range(24)]
+BLOCKS=(0,4,10,16,22,24)   # The feed gives rain, snow and cloud in blocks that start at 4 am, 10 am, 4 pm and 10 pm.
+FAR=4                      # Days from today at which bars turn pale.
+def cells(slots): return [(i,i+1,(x[0],[x[1]]) if x else None) for i,x in enumerate(slots)]
+def blocks(slots):
+    """(start, end, (worst color, the hours with that color)). A bar covers only the hours that were colored. The rest stay as single blanks."""
+    o=[]
+    for a,z in zip(BLOCKS,BLOCKS[1:]):
+        i=a
+        while i<z:
+            if not slots[i]: o.append((i,i+1,None)); i+=1; continue
+            j=i
+            while j<z and slots[j]: j+=1
+            k=worst(x[0] for x in slots[i:j]); o.append((i,j,(k,[x[1] for x in slots[i:j] if x[0]==k]))); i=j
+    return o
+def days_shown(C):
+    """The first day, then every day with at least 18 colored hours. The feed's last day is often cut short."""
+    n={}
+    for P in C["places"].values():
+        for d in P["days"]: n[d["date"]]=max(n.get(d["date"],0),len(d["hours"]))
+    ds=sorted(n); return [d for d in ds if d==ds[0] or n[d]>=18]
+SHORE=re.compile(r"Surf|Coastal|Beach|Rip Current")
+def day_alerts(alerts,rules,dates,now=None):
+    """For each day, NWS alerts in few words: (kind, name, places and times). Shore alerts share one entry.
+    A Winter Weather Advisory is left out where a blizzard or winter storm warning covers the same place that day."""
+    hh=lambda t:f"{t.hour%12 or 12}{f':{t.minute:02d}' if t.minute else ''} {'am' if t.hour<12 else 'pm'}"; own={pl:q["short"] for q in rules.values() if isinstance(q,dict) for pl in q.get("points",[q["place"]])}; out={}
+    for n,iso in enumerate(dates):
+        d0=datetime.fromisoformat(iso); d1=d0+timedelta(days=1); m={}
+        for a in alerts:
+            if a["place"] not in own: continue
+            s,e=(datetime.fromisoformat(a[k]).replace(tzinfo=None) if a[k] else None for k in("start","end"))
+            if s is None and e is None and n>1: continue
+            if (s and s>=d1) or (e and e<=d0): continue
+            if s and now and s<=now: s=None
+            nm="Shore alerts" if SHORE.search(a["name"]) else a["name"]; k=(nm,own[a["place"]]); v=(s if s and s>d0 else None,e if e and e<d1 else None)
+            m[k]=v if k not in m else (None if None in(m[k][0],v[0]) else min(m[k][0],v[0]),None if None in(m[k][1],v[1]) else max(m[k][1],v[1]))
+        for nm,pl in list(m):
+            if nm=="Winter Weather Advisory" and any((x,pl) in m for x in("Blizzard Warning","Winter Storm Warning")): del m[nm,pl]
+        g={}; order=list(dict.fromkeys(own.values()))
+        for (nm,pl),(s,e) in sorted(m.items(),key=lambda x:(x[1][0] or d0,order.index(x[0][1]))): g.setdefault(nm,{}).setdefault(" ".join(x for x in(f"from {hh(s)}" if s else "",f"until {hh(e)}" if e else "") if x),[]).append(pl)
+        kind=lambda nm:"shore" if nm=="Shore alerts" else "warning" if nm.endswith("Warning") else "watch" if nm.endswith("Watch") else "advisory"
+        out[iso]=sorted(((kind(nm),nm,", ".join((", ".join(p)+" "+w).strip() for w,p in v.items())) for nm,v in g.items()),key=lambda x:("warning","advisory","watch","shore").index(x[0]))
+    return out
 def colors(f,H,rules,liquid):
     now=datetime.fromisoformat(f["fetched"]).replace(tzinfo=None,minute=0,second=0,microsecond=0); out={}
     rs=f["resort"]; base=nums(rs.get("RESORT-BASE")); new=nums(rs.get("RESORT-NEWSNOW")); q=rules["rose"]
@@ -223,16 +265,21 @@ def check_review(rv,f,C):
     e=[]; ids=set(f["ids"]); byd={p:{d["date"]:{h["hour"]:h for h in d["hours"]} for d in v["days"]} for p,v in C["places"].items()}
     if rv.get("facts_fetched")!=f["fetched"]: e.append("facts_fetched does not match the current facts")
     if rv.get("verdict") not in("ok","adjusted","fixed","problem"): e.append("verdict must be ok, adjusted, fixed or problem")
-    s=rv.get("summary","")
-    if not isinstance(s,str) or not 20<=len(s)<=900: e.append("summary must be 20 to 900 characters")
+    cap=rv.get("captions"); want=days_shown(C)
+    if not isinstance(cap,dict) or sorted(cap)!=want: e.append(f"captions must have one entry for each of these days: {', '.join(want)}"); cap={}
+    for d,x in cap.items():
+        if not isinstance(x,str) or not 15<=len(x)<=240: e.append(f"caption {d} must be 15 to 240 characters")
     for k in("changes","concerns","proposals"):
         if not isinstance(rv.get(k),list): e.append(f"{k} must be a list")
     if e: return e
     if rv["verdict"]=="ok" and rv["changes"]: e.append("verdict is ok but there are changes")
     if rv["verdict"]=="problem" and not rv["concerns"]: e.append("a problem needs at least one concern")
     ok={int(x) for x in re.findall(r"\d+",json.dumps(C)+json.dumps(f))}|set(range(0,32))
-    for x in re.findall(r"\d+",s):
-        if int(x) not in ok: e.append(f"summary uses the number {x}, which is not in the facts")
+    for d,s in cap.items():
+        for x in re.findall(r"\d+",s):
+            if int(x) not in ok: e.append(f"caption {d} uses the number {x}, which is not in the facts")
+        ski=[h["color"] for h in byd.get("rose",{}).get(d,{}).values()]
+        if re.search("bluebird",s,re.I) and 2*ski.count(G)<=len(ski): e.append(f"caption {d} says bluebird, but most ski hours at Mt. Rose are not green")
     for c in rv["changes"]:
         t=f"change {c.get('place')} {c.get('day')} {c.get('hours')}"
         if c.get("to") not in RANK or c.get("kind") not in("judgment","data_error") or len(c.get("why",""))<10 or not c.get("hours"): e.append(t+": needs hours, to, kind (judgment or data_error) and why"); continue
@@ -265,26 +312,34 @@ def render(f,C,rules,rv):
     ROWS["donner"]=[("Summit temp, °F","ice","temp"),("Summit, past 12 h, in","ice","wet12"),("Summit snow or rain, %","precip","precip"),("Summit this hour, in","precip","liquid"),("Summit wind, mph","wind","wind"),("Summit gusts, mph","gusts","gust"),("Blue Canyon temp, °F","low_ice","low_temp"),("Blue Canyon snow or rain, %","low_precip","low_precip"),("Blue Canyon this hour, in","low_precip","low_liquid")]
     val=lambda v:"–" if v is None else f"{v:.2f}" if isinstance(v,float) else v
     at=datetime.fromisoformat(f["fetched"])
+    dates=days_shown(C); caps=(rv or {}).get("captions",{}); al=day_alerts(f["alerts"],rules,dates,datetime.fromisoformat(f["fetched"]).replace(tzinfo=None))
+    def mark(k,far): return f'<span class="m {k[0]}{" far" if far else ""}" aria-hidden="true">{MARK[k]}</span><span class="sr">{WORD[k]}</span>'
+    def reasons(p,iso,hs):
+        w=[("Claude: "+ch[(p,iso,h["hour"])]["why"]) if (p,iso,h["hour"]) in ch else ", ".join(h["why"]) or calm[p] for h in hs]; return "; ".join(list({re.sub(r"\d+","#",x):x for x in reversed(w)}.values())[::-1][:2])
+    def day(n,iso):
+        t=datetime.fromisoformat(iso); near={0:"Today",1:"Tomorrow"}.get((t.date()-at.date()).days); far=(t.date()-at.date()).days>=FAR
+        o=f'<section class="day" data-date="{iso}"><h2><b data-w="{t:%A}" data-d="{t:%B} {t.day}">{near or t.strftime("%A")}</b> <span>{f"{t:%A}, " if near else ""}{t:%B} {t.day}</span></h2>'
+        if caps.get(iso): o+=f'<p class="cap">{E(caps[iso])}</p>'
+        if al[iso]: o+='<p class="al"><a href="facts/#alerts">NWS</a>: '+" · ".join(f'<span class="a {k}"><b>{E(nm)}</b> {E(w)}</span>' for k,nm,w in al[iso])+"</p>"
+        o+=f'<table class="gl"><thead><tr><td></td>'+"".join(f'<th colspan="4" scope="colgroup"{" class=n" if night(i) else ""}>{hh(i)}</th>' for i in range(0,24,4))+"</tr></thead><tbody>"
+        for p,P in C["places"].items():
+            o+=f'<tr><th scope="row"><a href="#{p}">{E(rules[p]["short"])}</a></th>'
+            for a,z,x in (cells if near else blocks)(glance(P,iso,lambda d,h:fin(p,d,h))):
+                sh=sum(night(i) for i in range(a,z)); part=0<sh<z-a; cls=("n " if sh==z-a else "")+("s" if a%4==0 else "")
+                g=f"linear-gradient(90deg,{'var(--n)' if night(a) else 'transparent'} {100*next(i-a for i in range(a,z) if night(i)!=night(a))/(z-a):.1f}%,{'transparent' if night(a) else 'var(--n)'} 0)" if part else ""
+                o+=f'<td class="{cls}" colspan="{z-a}" data-h="{a}" data-z="{z}"'+(f' style="background:{g}"' if g else "")
+                if not x: o+='><span class="x" aria-hidden="true">·</span><span class="sr">not covered</span></td>'; continue
+                k,hs=x; own=[h["hour"] for h in hs]; at_=f" (from {hh(own[0])} to {hh(own[-1]+1)})" if len(own)<z-a else ""
+                o+=f' title="{E(rules[p]["short"])}, {hh(a)}{"" if z-a==1 else " to "+hh(z)}: {WORD[k].lower()}{at_}. {E(reasons(p,iso,hs))}">{mark(k,far)}</td>'
+            o+="</tr>"
+        return o+"</tbody></table></section>"
     def top():
-        o=""
-        for n,w in((0,"Today"),(1,"Tomorrow")):
-            t=at+timedelta(days=n); iso=t.date().isoformat()
-            o+=f'<table class="gl" data-date="{iso}"><caption><b>{w}</b> {t:%A}, {t:%B} {t.day}</caption><thead><tr><td></td>'+"".join(f'<th colspan="4" scope="colgroup"{" class=n" if night(i) else ""}>{hh(i)}</th>' for i in range(0,24,4))+"</tr></thead><tbody>"
-            for p,P in C["places"].items():
-                o+=f'<tr><th scope="row"><a href="#{p}">{E(rules[p]["short"])}</a></th>'
-                for i,x in enumerate(glance(P,iso,lambda d,h:fin(p,d,h))):
-                    cls=f' class="{"n " if night(i) else ""}{"s" if i%4==0 else ""}"'
-                    if not x: o+=f'<td{cls} data-h="{i}"><span class="x" aria-hidden="true">·</span><span class="sr">not covered</span></td>'; continue
-                    k,h=x; y=ch.get((p,iso,i)); why=y["why"] if y else ", ".join(h["why"]) or calm[p]
-                    o+=f'<td{cls} data-h="{i}" title="{E(rules[p]["short"])}, {hh(i)}: {WORD[k].lower()}. {E(why)}"><span class="m {k[0]}" aria-hidden="true">{MARK[k]}</span><span class="sr">{WORD[k]}</span></td>'
-                o+="</tr>"
-            o+="</tbody></table>"
-        return o+f'<p class="key"><span class="m g">{MARK[G]}</span> go <span class="m y">{MARK[Y]}</span> your call <span class="m r">{MARK[R]}</span> no <span class="x">·</span> past, or does not matter <span class="nk"></span> night, 8 pm to 8 am</p>'
+        near=[d for d in dates if (datetime.fromisoformat(d).date()-at.date()).days<2]; rest=[d for d in dates if d not in near]
+        o="".join(day(n,d) for n,d in enumerate(near))+f'<p class="key"><span class="m g">{MARK[G]}</span> go <span class="m y">{MARK[Y]}</span> your call <span class="m r">{MARK[R]}</span> no <span class="x">·</span> past, or does not matter <span class="nk"></span> night, 8 pm to 8 am</p>'
+        if rest: o+='<p class="fine coarse">Past tomorrow the forecast mostly comes in six-hour blocks. Each bar is one block and shows its worst hour. Pale bars start on the fifth day. Read them as a lean, not a promise.</p>'
+        return o+"".join(day(n+2,d) for n,d in enumerate(rest))
     def block(p):
-        P=C["places"][p]; q=rules[p]; days=[{**d,"hours":shown(d,q)} for d in P["days"] if shown(d,q)]; o=f'<section id="{p}"><h2>{E(q["title"])}</h2><p class="nws">One mark per hour from {hh(q["hours"][0])} to {hh(q["hours"][1])}. Later days are less certain.</p><div class="scroll"><table class="wk"><tbody>'
-        for d in days:
-            m=datetime.fromisoformat(d["date"]); o+=f'<tr><th scope="row">{m:%a} {m:%b} {m.day}</th><td class="strip">{"".join(chip(fin(p,d,h)) for h in d["hours"])}</td><td>{E(d["nws"])}</td></tr>'
-        o+="</tbody></table></div>"
+        P=C["places"][p]; q=rules[p]; days=[{**d,"hours":shown(d,q)} for d in P["days"] if shown(d,q)]; o=f'<section id="{p}"><h2>{E(q["title"])}</h2>'
         for i,d in enumerate(days[:q["hourly_days"]]):
             hs=d["hours"]; o+=f'<details{" open" if i==0 else ""}><summary>{E(d["label"])}, hour by hour</summary><ul>'+"".join(f"<li>{chip(k)} <b>{hh(a)} to {hh(b)}:</b> {E(w)}</li>" for k,a,b,w,_ in runs(p,d))+'</ul><div class="scroll"><table class="hr"><thead><tr><th></th>'+"".join(f"<th>{hh(h['hour'])}</th>" for h in hs)+'</tr></thead><tbody><tr class="all"><th scope="row">Overall</th>'+"".join(f"<td>{chip(fin(p,d,h))}{'*' if (p,d['date'],h['hour']) in ch else ''}</td>" for h in hs)+"</tr>"
             for lab,k,f_ in ROWS[p]: o+=f'<tr><th scope="row">{lab}</th>'+"".join(f'<td class="{h["parts"].get(k,"") if k else ""}">{val(h[f_])}</td>' for h in hs)+"</tr>"
@@ -296,9 +351,9 @@ def render(f,C,rules,rv):
     warn='<p class="bad">Claude found a problem. Do not rely on these colors.</p>' if rv and rv["verdict"]=="problem" else ""
     b="".join(block(p) for p in C["places"])
     if rv:
-        note=f'<p class="sum">{E(rv["summary"])}</p><p class="by">Reviewed by Claude: {dict(ok="no changes",adjusted="colors adjusted, marked *",fixed="something was repaired",problem="problem found")[rv["verdict"]]}.</p>'
+        note=f'<p class="by">Reviewed by Claude: {dict(ok="no changes",adjusted="colors adjusted, marked *",fixed="something was repaired",problem="problem found")[rv["verdict"]]}.</p>'
         if rv["concerns"] or rv["proposals"]: note+="<ul>"+"".join(f"<li>{E(x)}</li>" for x in rv["concerns"])+"".join(f"<li>Suggested rule change: {E(x)}</li>" for x in rv["proposals"])+"</ul>"
-    else: note='<p class="by">Colors come from the rules alone. Claude has not reviewed this run.</p>'
+    else: note='<p class="by">Colors come from the rules alone. Claude has not reviewed this run, so the days have no captions yet.</p>'
     when=at.strftime("%A, %B ")+f"{at.day}, "+at.strftime("%I:%M %p").lstrip("0").lower()
     q=rules["rose"]; B=q["base_inches"]; tr=lambda *c:"<tr><th scope=row>"+c[0]+"</th>"+"".join(f"<td>{x}</td>" for x in c[1:])+"</tr>"; hd="<thead><tr><th></th><th>Go</th><th>Your call</th><th>No</th></tr></thead>"
     rose="".join(tr(E(x["label"]),f"{x['green_max']}{'%' if x['unit']=='%' else ' mph'} or less",f"{x['green_max']+1} to {x['red_min']-1}",f"{x['red_min']} or more") for x in q["limits"].values())+tr("Base depth",f"{B['green_min']} in or more",f"{B['red_below']} to {B['green_min']-1}",f"Under {B['red_below']}")+tr("Core lifts","All open or scheduled","Some closed or unknown","All closed")
@@ -316,25 +371,26 @@ def render(f,C,rules,rv):
         return f'<h3>{E(n["title"])}</h3><div class="scroll"><table>{hd}<tbody>{o}</tbody></table></div><p>Yellow alerts: {E(", ".join(n["yellow_alerts"]).lower())}. Red alerts: {E(", ".join(n["red_alerts"]).lower())}.</p>'
     css=""":root{color-scheme:light dark;--bg:light-dark(#fff,#101214);--ink:light-dark(#14181c,#eef1f3);--mute:light-dark(#59626b,#a3adb6);--line:light-dark(#dde2e6,#30363c);--g:light-dark(#0b7a3b,#3ecb78);--y:light-dark(#8f5c00,#f5bd3d);--r:light-dark(#c01f2e,#ff7480);--gb:light-dark(#d8f3e1,#123822);--yb:light-dark(#ffecbd,#40300a);--rb:light-dark(#fbdadd,#45171c)}
 *{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}main{max-width:860px;margin:auto;padding:24px 16px 64px}
-h1{font-size:34px;line-height:1.1;margin:0 0 4px}h2{font-size:22px;margin:36px 0 2px}p{margin:6px 0;max-width:68ch}.by,.nws,.fine{color:var(--mute);font-size:14px}.sum{font-size:19px;line-height:1.45;margin:18px 0 6px}
+h1{font-size:34px;line-height:1.1;margin:0 0 4px}h2{font-size:22px;margin:36px 0 2px}p{margin:6px 0;max-width:68ch}.by,.nws,.fine{color:var(--mute);font-size:14px}
 .bad,#old{background:var(--rb);color:var(--r);font-weight:700;padding:10px 14px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center}th{font-weight:600;font-size:14px;white-space:nowrap}th[scope=row]{text-align:left}
-.green{color:var(--g);background:var(--gb)}.yellow{color:var(--y);background:var(--yb)}.red{color:var(--r);background:var(--rb)}.c{position:relative;display:inline-block;min-width:30px;padding:2px 6px;border-radius:5px;text-align:center;font-weight:700}.strip{white-space:nowrap}.strip .c{min-width:19px;padding:2px 3px;margin-right:2px;font-size:12px;border-radius:3px}.wk td:last-child{text-align:left;font-size:14px}.hr th[scope=row]{position:sticky;left:0;background:var(--bg);z-index:1}h3{font-size:16px;margin:18px 0 4px}
-ul{padding:0;list-style:none}li{margin:7px 0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}a{color:inherit}details{margin-top:18px}.rules{margin-top:36px}@media(max-width:640px){.wk tr{display:grid;grid-template-columns:1fr;border-bottom:1px solid var(--line);padding:6px 0}.wk th,.wk td{border:0;padding:2px 0;text-align:left}.wk .strip .c{min-width:18px;padding:2px 0;margin-right:2px}}summary{cursor:pointer;font-weight:700}
-.gl{table-layout:fixed;margin:20px 0 0}.gl caption{text-align:left;padding:0 0 6px;color:var(--mute)}.gl caption b{color:var(--ink);font-size:19px;margin-right:4px}.gl thead td,.gl tbody th{width:84px}.gl th,.gl td{border:0;padding:3px 2px;text-align:left}.gl thead th{font-size:12px;font-weight:500;color:var(--mute);padding:4px 3px;border-left:1px solid var(--line)}
-.gl tbody tr{border-top:1px solid var(--line)}.gl tbody th{font-size:15px}.gl tbody td{text-align:center;position:relative}.gl td.s{border-left:1px solid var(--line)}.gl .n,.nk{background:light-dark(#e6e9ec,#262b30)}.gl a{text-decoration:none}.gl a:hover{text-decoration:underline}
-.m{display:block;height:26px;line-height:26px;font-size:11px;text-align:center;border-radius:3px}.m.g{background:#2ea565;color:#06311a}.m.y{background:#f6c344;color:#4a3200}.m.r{background:#d8323f;color:#fff}.x{color:var(--mute);font-weight:700}.gl .past .m{opacity:.35}.gl .now{box-shadow:inset 2px 0 var(--ink),inset -2px 0 var(--ink)}
+.green{color:var(--g);background:var(--gb)}.yellow{color:var(--y);background:var(--yb)}.red{color:var(--r);background:var(--rb)}.c{position:relative;display:inline-block;min-width:30px;padding:2px 6px;border-radius:5px;text-align:center;font-weight:700}.hr th[scope=row]{position:sticky;left:0;background:var(--bg);z-index:1}h3{font-size:16px;margin:18px 0 4px}
+.notes{margin-top:30px;border-top:1px solid var(--line);padding-top:6px;font-size:15px}ul{padding:0;list-style:none}li{margin:7px 0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}a{color:inherit}details{margin-top:18px}.rules{margin-top:36px}summary{cursor:pointer;font-weight:700}
+:root{--n:light-dark(#e6e9ec,#262b30)}.day{margin-top:30px}.day h2{font-size:16px;font-weight:400;color:var(--mute);margin:0}.day h2 b{color:var(--ink);font-size:20px;margin-right:4px}.cap{font-size:17px;line-height:1.4;margin:3px 0 0}.al{font-size:13px;line-height:1.45;margin:4px 0 0;max-width:none;color:var(--mute)}.a b{font-weight:600}.a.warning b{color:var(--r)}.a.advisory b{color:var(--y)}.a.watch b{color:var(--ink)}.a.shore b{font-weight:400}.coarse{margin-top:30px;border-top:1px solid var(--line);padding-top:12px}
+.gl{table-layout:fixed;margin:8px 0 0}.gl thead td,.gl tbody th{width:84px}.gl th,.gl td{border:0;padding:3px 2px;text-align:left}.gl thead th{font-size:12px;font-weight:500;color:var(--mute);padding:4px 3px;border-left:1px solid var(--line)}
+.gl tbody tr{border-top:1px solid var(--line)}.gl tbody th{font-size:15px}.gl tbody td{text-align:center;position:relative}.gl td.s{border-left:1px solid var(--line)}.gl .n,.nk{background:var(--n)}.gl a{text-decoration:none}.gl a:hover{text-decoration:underline}
+.m{display:block;height:26px;line-height:26px;font-size:11px;text-align:center;border-radius:3px}.m.g{background:#2ea565;color:#06311a}.m.y{background:#f6c344;color:#4a3200}.m.r{background:#d8323f;color:#fff}.m.far.g{background:var(--gb);color:var(--g)}.m.far.y{background:var(--yb);color:var(--y)}.m.far.r{background:var(--rb);color:var(--r)}.x{color:var(--mute);font-weight:700}.gl .past .m{opacity:.35}.gl .now{box-shadow:inset 2px 0 var(--ink),inset -2px 0 var(--ink)}
 .key{color:var(--mute);font-size:14px;margin:10px 0 0;max-width:none}.key .m,.nk{display:inline-block;width:20px;height:18px;line-height:18px;border-radius:3px;font-size:9px}.key>span:not(:first-child){margin-left:12px}.key .x{font-size:18px}.nk{vertical-align:-4px}
 @media(max-width:640px){.gl thead td,.gl tbody th{width:58px}.gl tbody th{font-size:13px;padding-right:0}.gl tbody td{padding:3px 0 3px 1px}.gl td.s{border-left:0}.m{font-size:7px;border-radius:2px}.gl thead th{font-size:11px;padding:4px 1px}}"""
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Weather outlook</title><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><style>{css}</style></head><body data-at="{E(f['fetched'])}"><main>
 <h1>Weather outlook</h1><p class="by">Facts fetched {when} Pacific. <a href="facts/">See the facts</a></p><p id="old" hidden></p>{warn}
 {top()}
-{note}
+<section class="notes">{note}</section>
 {b}
 <details class="rules"><summary>The rules</summary><p>The worst color wins. Missing data is never green.</p>{drive(rules["reno"])}{pas(rules["donner"])}{drive(rules["sf"])}
 <h3>Mt. Rose skiing</h3><div class="scroll"><table>{hd}<tbody>{rose}</tbody></table></div><p>Fresh snow with gusts of {q['blowing_snow']['gust_mph']} mph or more drops an hour one step. Red alerts: {E(', '.join(q['red_alerts']).lower())}. Wind chill and summit wind are shown but do not count.</p></details>
 </main><script>{{const p=document.getElementById('old'),h=(Date.now()-Date.parse(document.body.dataset.at))/36e5;if(h>26){{p.hidden=false;p.textContent=`This page is ${{Math.floor(h)}} hours old. The latest run was missed or failed.`}}}}
 {{const f=(o)=>new Intl.DateTimeFormat('en-CA',{{timeZone:'America/Los_Angeles',...o}}),day=t=>f({{year:'numeric',month:'2-digit',day:'2-digit'}}).format(t);
-const mark=()=>{{const now=new Date(),d=day(now),h=+f({{hour:'2-digit',hourCycle:'h23'}}).format(now);for(const t of document.querySelectorAll('.gl')){{const x=t.dataset.date,n=Math.round((Date.parse(x)-Date.parse(d))/864e5);t.querySelector('caption b').textContent={{'-1':'Yesterday',0:'Today',1:'Tomorrow'}}[n]??'';for(const c of t.querySelectorAll('[data-h]')){{const k=n*24+ +c.dataset.h-h;c.classList.toggle('past',k<0);c.classList.toggle('now',k===0)}}}}}};mark();setInterval(mark,6e4)}}</script></body></html>"""
+const mark=()=>{{const now=new Date(),d=day(now),h=+f({{hour:'2-digit',hourCycle:'h23'}}).format(now);for(const t of document.querySelectorAll('.day')){{const x=t.dataset.date,b=t.querySelector('h2 b'),n=Math.round((Date.parse(x)-Date.parse(d))/864e5);const l=['Today','Tomorrow'][n];t.hidden=n<0;b.textContent=l??b.dataset.w;b.nextElementSibling.textContent=(l?b.dataset.w+', ':'')+b.dataset.d;for(const c of t.querySelectorAll('[data-h]')){{const k=n*24-h,a=+c.dataset.h,z=+c.dataset.z;c.classList.toggle('past',k+z<=0);c.classList.toggle('now',z-a===1&&k+a===0)}}}}}};mark();setInterval(mark,6e4)}}</script></body></html>"""
 def main(a):
     f,H,rules=load(); LOG.mkdir(exist_ok=True); C=colors(f,H,rules,remember(H)); P=C["places"]
     if not all(v["days"] for v in P.values()): print("ERROR no hours to color in the forecast"); return 1
@@ -344,6 +400,9 @@ def main(a):
         print("CHECKUP"); [print("-",x) for x in checkup(f,H,C,rules,prev)]
         for n,v in P.items():
             for d in v["days"]: print(n,d["date"],f"from {d['hours'][0]['hour']}h","".join(h["color"][0].upper() for h in d["hours"]),"|",d["nws"],"|",list(dict.fromkeys(re.sub(r"\d+","#",w) for h in d["hours"] for w in h["why"]))[:5])
+        print("CAPTIONS wanted for each day below. High and NWS words by place.")
+        for d in days_shown(C):
+            print("DAY",d,"; ".join(f"{q['short']}: {x.get('high_or_low','')} {x.get('weather','no daytime forecast')}".replace(":  ",": ") for q in rules.values() if isinstance(q,dict) for x in [f["days"].get(f"{q['place']}-{datetime.fromisoformat(d).strftime('%a%d').upper()}-DAY",{})]))
         Q=rules; rules=rules["rose"]; day=lambda n:next(({**d,"hours":shown(d,Q[n])} for d in P[n]["days"] if shown(d,Q[n])),P[n]["days"][0]); reno=day("reno"); C=P["rose"]; cur=H[rules["place"]][0]; prev.append(dict(at=f["fetched"],resort_updated=f["resort_updated"],base=C["base"],first_day=C["days"][0]["date"],first_color=C["days"][0]["color"],reno_day=reno["date"],reno_hours="".join(h["color"][0] for h in reno["hours"]),sf_day=day("sf")["date"],sf_hours="".join(h["color"][0] for h in day("sf")["hours"]),donner_hours="".join(h["color"][0] for h in day("donner")["hours"]),i80_now=P["donner"]["chains"][1] or "none",i80_weather_rule=P["donner"]["weather_now"],hours="".join(h["color"][0] for h in C["days"][0]["hours"]),lodge_wind=cur["Wind mph"],lodge_gust=cur["Gust mph"],summit_wind=H[rules["also_show_wind_from"]][0]["Wind mph"],station=f["stations"].get(rules["station"],{}).get("wind"),station_at=f["stations"].get(rules["station"],{}).get("read_at")))
         p.write_text("".join(json.dumps(x)+"\n" for x in prev)); return 0
     if a[:1]==["page"]:

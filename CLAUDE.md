@@ -3,7 +3,7 @@
 Two pages, rebuilt each morning and served by GitHub Pages:
 
 - **Facts**, https://sconover.github.io/weather/facts/ : `build.py` fetches, checks and lays out the numbers. No judgment.
-- **Outlook**, https://sconover.github.io/weather/ : `judge.py` colors each hour for four questions, with the limits in `rules.json`: is it fine to drive in Reno (`reno`), is it a good time to ski Mt. Rose (`rose`), is it fine to drive I-80 over Donner Pass (`donner`), and is it fine to drive in San Francisco (`sf`)? The table at the top shows today and tomorrow, 24 hours each, from the same colors as the sections below it. Driving is colored at every hour, skiing only from 9 am to 4 pm. A dot means the hour has passed or does not matter. A change in your review shows in both. It reads only the facts, plus `log/liquid.json`, its own memory of recent rain. Then you review it.
+- **Outlook**, https://sconover.github.io/weather/ : `judge.py` colors each hour for four questions, with the limits in `rules.json`: is it fine to drive in Reno (`reno`), is it a good time to ski Mt. Rose (`rose`), is it fine to drive I-80 over Donner Pass (`donner`), and is it fine to drive in San Francisco (`sf`)? The tables at the top show each day, from the same colors as the sections below them. Today and tomorrow are hour by hour. Later days are bars for the forecast's own six-hour blocks, each showing its worst hour, and bars are pale from the fifth day. Each day has your caption and a line of NWS alerts, which the script writes. Driving is colored at every hour, skiing only from 9 am to 4 pm. A dot means the hour has passed or does not matter. A change in your review shows in both. It reads only the facts, plus `log/liquid.json`, its own memory of recent rain. Then you review it.
 
 The scripts make every number and every first color. You are the reviewer and the mechanic. Most days you look, agree and stop.
 
@@ -37,16 +37,28 @@ Review file:
 
     {"facts_fetched": "copied from docs/colors.json",
      "verdict": "ok | adjusted | fixed | problem",
-     "summary": "Four to six plain sentences for the owner, up to 900 characters. Reno driving first, then skiing, then Donner Pass, then San Francisco: when to go, when not, and why.",
+     "captions": {"2027-01-02": "Bluebird day at Rose from 10 am. Reno ice melts by 9. Donner is still frozen. SF is sunny."},
      "changes": [{"place": "rose", "day": "2027-01-02", "hours": [9, 10], "to": "yellow", "kind": "judgment", "why": "Resort reports a wind hold", "evidence": ["RESORT-NOTE"]}],
      "concerns": ["Anything the owner should know is doubtful"],
      "proposals": ["A limit you would change, with the days that show why"]}
 
+- `captions` needs one entry for every `DAY` line the script prints. See "Captions".
 - `ok` means no changes. This is the normal case. Do not hunt for something to say.
 - `judgment` may only lower a color. `data_error` may also raise red to yellow, when you can show the input was wrong.
 - `INFO no rule uses` lines name weather alerts the rules ignore. Decide if one matters today.
 - Evidence is fact IDs. Use only numbers that are in the facts.
 - Use `problem` when the colors cannot be trusted and you could not repair them. The page then warns the owner.
+
+## Captions
+
+One caption sits over each day's table. It adds color to the squares. It does not read them back.
+
+- One to three short sentences, 240 characters at most. Lead with what matters most that day.
+- Say the good as plainly as the bad. A great ski day is a "bluebird day". If Donner is dry and clear, say so: "Donner is clean and dry". If San Francisco is sunny and mild, say that too. The owner wants to know when to go, not only when to stay home.
+- Praise must be earned. Say "bluebird" only when the sky is clear, the wind is low and most ski hours are green. Praise Donner only when it is green. Call San Francisco sunny only when NWS does.
+- Give what a square cannot: why, when it turns, the best window.
+- Leave out a place that has nothing to add. Leave out the alerts, which the line below the caption already shows.
+- From the fifth day out, say "looks like" or "leaning". Do not promise.
 
 ## Repair
 
@@ -72,4 +84,4 @@ You may change `build.py`, `judge.py`, `run.sh` and the tests, and push to main,
 
 ## Report
 
-Start with `OK`, `ADJUSTED`, `FIXED` or `FAILED`, then the summary. For a fix, say what broke, what you changed and what you checked. For a failure, say what the owner must do.
+Start with `OK`, `ADJUSTED`, `FIXED` or `FAILED`, then the captions for today and tomorrow. For a fix, say what broke, what you changed and what you checked. For a failure, say what the owner must do.
