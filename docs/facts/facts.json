@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-29T08:02:04-08:00",
+ "fetched": "2026-12-29T08:05:27-08:00",
  "resort": {
   "RESORT-NEWSNOW": "1 in",
   "RESORT-STORM": "1 in",
@@ -22,7 +22,7 @@
   "ROAD-I80-WB-CHAINS": "R2: Truckee to Drum",
   "ROAD-267-CHAINS": "R2 chain controls",
   "ROAD-89-CHAINS": "R2 chain controls",
-  "ROAD-I80-SUMMARY": "As of Tue 7:57 AM PT, I-80 over Donner Pass is open with R2 chain controls in effect — R2 eastbound from Drum to Boca, R2 westbound from Truckee to Drum (Caltrans).",
+  "ROAD-I80-SUMMARY": "As of Tue 8:06 AM PT, I-80 over Donner Pass is open with R2 chain controls in effect — R2 eastbound from Drum to Boca, R2 westbound from Truckee to Drum (Caltrans).",
   "ROAD-I80-NOTICE1": "Truck chain requirements are maximum for all trucks using Donner Summit. (Truckee, eastbound)",
   "ROAD-I80-NOTICE2": "All single axle drive trucks pulling a set of doubles are being turned around at the chain control camper due to traction problems over Donner Summit. (Truckee, westbound)",
   "ROAD-I80-NOTICE3": "For Eastbound Traffic: Chains are required on all vehicles except 4-wheel-drive vehicles with snow tires on all 4 wheels from Nyack (Placer Co) to Hirschdale Rd /in Truckee/ (Nevada Co)",
@@ -32,7 +32,7 @@
   "ROAD-I80-NOTICE7": "Is closed to westbound single drive axle tractor-semitrailers towing double trailers at Mogul (Washoe Co) - Due to snow - Single drive axle tractor-semitrailers towing double trailers are advised to use an alternate route",
   "ROAD-I80-NOTICE8": "Westbound trucks are being screened 5 mi west of Reno /at Mogul/ (Washoe Co) - Drivers must have maximum chains in their possession in order to proceed - Permit loads are prohibited",
   "ROAD-I80-NOTICE9": "All westbound trucks are required to stop at the brake check area 0.5 mi west of Nyack (Placer Co) - To reduced the risk of brake fires",
-  "ROAD-I80-WIND": "No Caltrans high-wind advisory is in effect on I-80 over Donner Summit as of 7:57 AM PT.",
+  "ROAD-I80-WIND": "No Caltrans high-wind advisory is in effect on I-80 over Donner Summit as of 8:06 AM PT.",
   "ROAD-OLD40": "none listed when we last checked, September 8, 2026",
   "ROAD-431": "Unknown"
  },
@@ -197,7 +197,7 @@
    "station": "SAN FRANCISCO DOWNTOWN (SFOC1), 150 ft",
    "temp": "50°F",
    "wind": "Not given",
-   "read_at": "Tue Dec 29 6:43 am",
+   "read_at": "Tue Dec 29 7:43 am",
    "flag": "None"
   }
  },
@@ -1003,7 +1003,7 @@
   ],
   [
    "SCOPE",
-   "The hourly forecast ends Tue Jan 5 7:00 am. NWS gives snow and rain totals only for the first few days."
+   "The hourly forecast ends Tue Jan 5 8:00 am. NWS gives snow and rain totals only for the first few days."
   ]
  ]
 }

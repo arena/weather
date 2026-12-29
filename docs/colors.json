@@ -1,5 +1,5 @@
 {
- "facts_fetched": "2026-12-29T08:02:04-08:00",
+ "facts_fetched": "2026-12-29T08:05:27-08:00",
  "places": {
   "reno": {
    "days": [
@@ -4004,6 +4004,28 @@
        "weather": "",
        "wet": 0.0,
        "frozen": false
+      },
+      {
+       "hour": 7,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "ice": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 24,
+       "chill": 24,
+       "wind": 0,
+       "gust": null,
+       "clouds": 50,
+       "precip": 12,
+       "liquid": 0.0,
+       "weather": "",
+       "wet": 0.0,
+       "frozen": false
       }
      ],
      "color": "green",
@@ -4018,31 +4040,6 @@
      "date": "2026-12-29",
      "label": "Tuesday, December 29",
      "hours": [
-      {
-       "hour": 9,
-       "color": "red",
-       "parts": {
-        "wind": "yellow",
-        "clouds": "yellow",
-        "precip": "green",
-        "gusts": "red",
-        "base": "green",
-        "lifts": "green"
-       },
-       "why": [
-        "gusts 48 mph"
-       ],
-       "temp": 25,
-       "chill": 10,
-       "wind": 24,
-       "gust": 48,
-       "clouds": 55,
-       "precip": 6,
-       "liquid": 0.0,
-       "weather": "",
-       "liquid24": null,
-       "summit_wind": 44
-      },
       {
        "hour": 10,
        "color": "red",
@@ -4217,35 +4214,6 @@
      "date": "2026-12-30",
      "label": "Wednesday, December 30",
      "hours": [
-      {
-       "hour": 9,
-       "color": "red",
-       "parts": {
-        "wind": "red",
-        "clouds": "red",
-        "precip": "red",
-        "gusts": "red",
-        "base": "green",
-        "alert": "red"
-       },
-       "why": [
-        "wind 39 mph",
-        "gusts 71 mph",
-        "gray, 100% cloud",
-        "100% chance of snow or rain",
-        "blizzard warning"
-       ],
-       "temp": 30,
-       "chill": 13,
-       "wind": 39,
-       "gust": 71,
-       "clouds": 100,
-       "precip": 100,
-       "liquid": 0.1617,
-       "weather": "slight chance of thunderstorms; snow",
-       "liquid24": 2.209,
-       "summit_wind": 66
-      },
       {
        "hour": 10,
        "color": "red",
@@ -4430,35 +4398,6 @@
      "label": "Thursday, December 31",
      "hours": [
       {
-       "hour": 9,
-       "color": "red",
-       "parts": {
-        "wind": "red",
-        "clouds": "red",
-        "precip": "red",
-        "gusts": "red",
-        "base": "green",
-        "alert": "red"
-       },
-       "why": [
-        "wind 29 mph",
-        "gusts 54 mph",
-        "gray, 98% cloud",
-        "97% chance of snow or rain",
-        "blizzard warning"
-       ],
-       "temp": 27,
-       "chill": 11,
-       "wind": 29,
-       "gust": 54,
-       "clouds": 98,
-       "precip": 97,
-       "liquid": 0.0583,
-       "weather": "snow",
-       "liquid24": 2.493,
-       "summit_wind": 43
-      },
-      {
        "hour": 10,
        "color": "red",
        "parts": {
@@ -4629,33 +4568,6 @@
      "date": "2027-01-01",
      "label": "Friday, January 1",
      "hours": [
-      {
-       "hour": 9,
-       "color": "red",
-       "parts": {
-        "wind": "green",
-        "clouds": "red",
-        "precip": "red",
-        "gusts": "green",
-        "base": "green",
-        "alert": "red"
-       },
-       "why": [
-        "gray, 95% cloud",
-        "92% chance of snow or rain",
-        "blizzard warning"
-       ],
-       "temp": 25,
-       "chill": 15,
-       "wind": 10,
-       "gust": 22,
-       "clouds": 95,
-       "precip": 92,
-       "liquid": 0.0433,
-       "weather": "snow",
-       "liquid24": 0.795,
-       "summit_wind": 31
-      },
       {
        "hour": 10,
        "color": "red",
@@ -4828,30 +4740,6 @@
      "label": "Saturday, January 2",
      "hours": [
       {
-       "hour": 9,
-       "color": "red",
-       "parts": {
-        "wind": "green",
-        "clouds": "red",
-        "precip": "yellow",
-        "gusts": "green",
-        "base": "green"
-       },
-       "why": [
-        "gray, 66% cloud"
-       ],
-       "temp": 23,
-       "chill": 10,
-       "wind": 15,
-       "gust": 25,
-       "clouds": 66,
-       "precip": 20,
-       "liquid": 0.0,
-       "weather": "slight chance of snow",
-       "liquid24": 0.253,
-       "summit_wind": 14
-      },
-      {
        "hour": 10,
        "color": "green",
        "parts": {
@@ -4992,31 +4880,6 @@
      "date": "2027-01-03",
      "label": "Sunday, January 3",
      "hours": [
-      {
-       "hour": 9,
-       "color": "yellow",
-       "parts": {
-        "wind": "green",
-        "clouds": "yellow",
-        "precip": "yellow",
-        "gusts": "green",
-        "base": "green"
-       },
-       "why": [
-        "50% cloud",
-        "25% chance of snow or rain"
-       ],
-       "temp": 26,
-       "chill": 13,
-       "wind": 16,
-       "gust": 28,
-       "clouds": 50,
-       "precip": 25,
-       "liquid": 0.0017,
-       "weather": "chance of snow",
-       "liquid24": 0.008,
-       "summit_wind": 13
-      },
       {
        "hour": 10,
        "color": "red",
@@ -5176,33 +5039,6 @@
      "date": "2027-01-04",
      "label": "Monday, January 4",
      "hours": [
-      {
-       "hour": 9,
-       "color": "red",
-       "parts": {
-        "wind": "red",
-        "clouds": "red",
-        "precip": "red",
-        "gusts": "red",
-        "base": "green"
-       },
-       "why": [
-        "wind 36 mph",
-        "gusts 68 mph",
-        "gray, 78% cloud",
-        "66% chance of snow or rain"
-       ],
-       "temp": 25,
-       "chill": 7,
-       "wind": 36,
-       "gust": 68,
-       "clouds": 78,
-       "precip": 66,
-       "liquid": 0.0333,
-       "weather": "snow likely",
-       "liquid24": 0.999,
-       "summit_wind": 32
-      },
       {
        "hour": 10,
        "color": "red",
