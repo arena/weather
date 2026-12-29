@@ -1,5 +1,5 @@
 {
- "facts_fetched": "2026-12-29T08:05:27-08:00",
+ "facts_fetched": "2026-12-29T09:07:07-08:00",
  "places": {
   "reno": {
    "days": [
@@ -7,28 +7,6 @@
      "date": "2026-12-29",
      "label": "Tuesday, December 29",
      "hours": [
-      {
-       "hour": 8,
-       "color": "green",
-       "parts": {
-        "snow": "green",
-        "ice": "green",
-        "rain": "green",
-        "wind": "green",
-        "gusts": "green"
-       },
-       "why": [],
-       "temp": 31,
-       "chill": 24,
-       "wind": 7,
-       "gust": null,
-       "clouds": 61,
-       "precip": 4,
-       "liquid": 0.0,
-       "weather": "",
-       "wet": 0.0,
-       "frozen": false
-      },
       {
        "hour": 9,
        "color": "green",
@@ -4026,6 +4004,28 @@
        "weather": "",
        "wet": 0.0,
        "frozen": false
+      },
+      {
+       "hour": 8,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "ice": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 26,
+       "chill": 26,
+       "wind": 0,
+       "gust": null,
+       "clouds": 50,
+       "precip": 12,
+       "liquid": 0.0,
+       "weather": "",
+       "wet": 0.0,
+       "frozen": false
       }
      ],
      "color": "green",
@@ -5197,7 +5197,7 @@
     "Northwest Express": "open",
     "Zephyr Express": "open"
    },
-   "resort_updated": "Tue Dec 29 7:16 am"
+   "resort_updated": "Tue Dec 29 8:48 am"
   },
   "donner": {
    "days": [
@@ -5205,40 +5205,6 @@
      "date": "2026-12-29",
      "label": "Tuesday, December 29",
      "hours": [
-      {
-       "hour": 8,
-       "color": "red",
-       "parts": {
-        "alert": "red",
-        "precip": "yellow",
-        "ice": "red",
-        "wind": "green",
-        "gusts": "green",
-        "low_precip": "red",
-        "low_ice": "red",
-        "low_wind": "green",
-        "low_gusts": "green"
-       },
-       "why": [
-        "Caltrans now: R2 eastbound, R2 westbound",
-        "blizzard warning",
-        "ice likely from recent snow or rain"
-       ],
-       "temp": 25,
-       "chill": 13,
-       "wind": 16,
-       "gust": 39,
-       "clouds": 85,
-       "precip": 31,
-       "liquid": 0.0033,
-       "weather": "chance of snow",
-       "frozen": true,
-       "wet12": 0.137,
-       "wet24": null,
-       "low_temp": 32,
-       "low_precip": 42,
-       "low_liquid": 0.0183
-      },
       {
        "hour": 9,
        "color": "red",
@@ -5428,6 +5394,7 @@
         "low_gusts": "green"
        },
        "why": [
+        "Caltrans now: R2 eastbound, R2 westbound",
         "blizzard warning",
         "snow that could stick",
         "ice likely from recent snow or rain"
@@ -10855,6 +10822,37 @@
        "low_temp": 32,
        "low_precip": 45,
        "low_liquid": 0.0067
+      },
+      {
+       "hour": 8,
+       "color": "red",
+       "parts": {
+        "precip": "yellow",
+        "ice": "red",
+        "wind": "green",
+        "gusts": "green",
+        "low_precip": "yellow",
+        "low_ice": "red",
+        "low_wind": "green",
+        "low_gusts": "green"
+       },
+       "why": [
+        "ice likely from recent snow or rain"
+       ],
+       "temp": 24,
+       "chill": 17,
+       "wind": 6,
+       "gust": null,
+       "clouds": 62,
+       "precip": 36,
+       "liquid": 0.0033,
+       "weather": "chance of snow",
+       "frozen": true,
+       "wet12": 0.053,
+       "wet24": 0.396,
+       "low_temp": 32,
+       "low_precip": 45,
+       "low_liquid": 0.0067
       }
      ],
      "color": "red",
@@ -10874,27 +10872,6 @@
      "date": "2026-12-29",
      "label": "Tuesday, December 29",
      "hours": [
-      {
-       "hour": 8,
-       "color": "green",
-       "parts": {
-        "snow": "green",
-        "rain": "green",
-        "wind": "green",
-        "gusts": "green"
-       },
-       "why": [],
-       "temp": 51,
-       "chill": null,
-       "wind": 10,
-       "gust": 20,
-       "clouds": 82,
-       "precip": 43,
-       "liquid": 0.0133,
-       "weather": "chance of rain",
-       "wet": null,
-       "frozen": false
-      },
       {
        "hour": 9,
        "color": "green",
@@ -14552,6 +14529,27 @@
        "why": [],
        "temp": 50,
        "chill": 48,
+       "wind": 6,
+       "gust": null,
+       "clouds": 67,
+       "precip": 34,
+       "liquid": 0.0,
+       "weather": "chance of rain",
+       "wet": null,
+       "frozen": false
+      },
+      {
+       "hour": 8,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 52,
+       "chill": null,
        "wind": 6,
        "gust": null,
        "clouds": 67,
