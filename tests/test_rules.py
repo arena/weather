@@ -157,6 +157,25 @@ class Later(unittest.TestCase):
     def test_advisory_gives_way_only_where_a_warning_covers_it(self):
         g=self.al(("SUMMIT","Winter Weather Advisory",None,"2027-01-01T04:00:00-08:00"),("RENO","Winter Weather Advisory",None,"2027-01-01T04:00:00-08:00"),("SUMMIT","Blizzard Warning","2027-01-01T04:00:00-08:00","2027-01-02T04:00:00-08:00"))["2027-01-01"]
         self.assertEqual(g,[("warning","Blizzard Warning","Donner from 4 am"),("advisory","Winter Weather Advisory","Reno until 4 am")])
+class Frozen(unittest.TestCase):
+    def go(self,temps,wet=(0,),**k):
+        from datetime import timedelta
+        n=lambda i:(datetime(2027,1,1)+timedelta(hours=i)).strftime("%Y-%m-%d %H:%M"); L={n(i):(.1 if i in wet else 0.) for i in range(-12,len(temps))}; r=J.frozen(L,{n(i):t for i,t in enumerate(temps) if t is not None},.05,12,32,**k); return [n(i) in r for i in range(len(temps))]
+    def test_holds_until_it_thaws(self): self.assertEqual(self.go([28]*30+[33]+[28]*3),[True]*30+[False]*4)
+    def test_rain_that_freezes_later(self): self.assertEqual(self.go([40]*10+[30]*20),[False]*10+[True]*20)
+    def test_road_that_dried_before_the_cold(self): self.assertFalse(any(self.go([40]*13+[20]*20)))
+    def test_dry_cold_is_not_ice(self): self.assertFalse(any(self.go([10]*40,wet=())))
+    def test_cap(self): self.assertEqual(self.go([20]*40,at_most=24),[True]*25+[False]*15)
+    def test_unknown_temperature_does_not_end_it(self): self.assertTrue(all(self.go([28]*15+[None]*3+[28]*5)))
+    def test_colors(self):
+        h=lambda t,**k:{**dict(temp=t,wind=5,gust=None,precip=0,liquid=0.,wet=0.,wet12=0.,wet24=0.,weather="",time=T,frozen=True),**k}
+        self.assertEqual([J.score_drive(h(t),[],RENO)[0] for t in(28,30,31)],["red","red","yellow"]); self.assertEqual(J.score_drive(h(28,wet=None),[],RENO)[0],"red"); self.assertEqual(J.score_drive(h(28,frozen=False),[],RENO)[0],"green")
+        self.assertEqual(J.score_pass(h(28),[],DrivePass.Q)[0],"red")
+    def test_temperatures_are_remembered(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            p=pathlib.Path(d)/"t.json"; J.remember({"RENO":[{"Hour":"2027-01-01 20:00","Temp °F":"28"}]},("RENO",),p,col="Temp °F"); m=J.remember({"RENO":[{"Hour":"2027-01-02 07:00","Temp °F":""},{"Hour":"2027-01-02 08:00","Temp °F":"31"}]},("RENO",),p,col="Temp °F")["RENO"]
+            self.assertEqual(m,{"2027-01-01 20:00":28.,"2027-01-02 08:00":31.})
 class Rain(unittest.TestCase):
     def rows(self,h0,v): 
         from datetime import timedelta

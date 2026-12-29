@@ -13,7 +13,8 @@
   "station": "OBS-RENO",
   "wet_road": {
    "liquid_inches": 0.05,
-   "past_hours": 12
+   "past_hours": 12,
+   "frozen_until_above": 32
   },
   "ice_temp": {
    "yellow_max": 35,
@@ -146,7 +147,9 @@
   "ice": {
    "max_temp": 32,
    "liquid_inches": 0.05,
-   "past_hours": 12
+   "past_hours": 12,
+   "frozen_until_above": 32,
+   "frozen_at_most_hours": 24
   },
   "heavy_rain_inches_per_hour": 0.15,
   "limits": {

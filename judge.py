@@ -57,6 +57,8 @@ def score_drive(h,alerts,rules):
     if I: put("ice",G)
     if not I: pass
     elif t is None: put("ice",Y,"temperature unknown")
+    elif h.get("frozen") and (h["wet"] is None or h["wet"]<W["liquid_inches"]):
+        put("ice",R if t<=I["red_max"] else Y,f"ice {'likely' if t<=I['red_max'] else 'possible'}, no thaw since the storm")
     elif h["wet"] is None:
         if t<=I["yellow_max"]: put("ice",Y,"near freezing, recent rain unknown")
     elif h["wet"]>=W["liquid_inches"]:
@@ -95,7 +97,8 @@ def score_pass(h,alerts,q):
     elif "freezing fog" in wx: put("ice",Y,"freezing fog")
     if "blowing snow" in wx: put("wind",Y,"blowing snow")
     a,b=h["wet12"],h["wet24"]
-    if a is None:
+    if h.get("frozen") and (a is None or a<I["liquid_inches"]): put("ice",R,"ice likely, no thaw since the storm")
+    elif a is None:
         if t is None or t<=D["cold_temp"]: put("ice",Y,"recent rain or snow unknown")
     elif a>=I["liquid_inches"] and t is not None and t<=I["max_temp"]: put("ice",R,"ice likely from recent snow or rain")
     elif a>=D["wet_inches"]: put("ice",Y,"road may still be wet")
@@ -128,19 +131,30 @@ def pass_hour(t,pts,alerts,roads,fetched,q):
     main=[s for s in top if not s[3]] or top; why=list(dict.fromkeys((f"{s[3]}: " if s[3] else "")+s[1] for s in main))
     if i0 and why: why[0]="soon after: "+why[0]
     return k,why
-def remember(H,places=("RENO","LODGE","SUMMIT","BLUE"),path=None,keep=72):
-    """Rain by hour, kept across runs. The feed starts at the present hour, so past rain comes from earlier forecasts."""
+def remember(H,places=("RENO","LODGE","SUMMIT","BLUE"),path=None,keep=240,col="Liquid in"):
+    """Rain (or another column) by hour, kept across runs. The feed starts at the present hour, so past rain comes from earlier forecasts."""
     path=path or LOG/"liquid.json"; old=json.loads(path.read_text()) if path.exists() else {}; out={}
     for p in places:
         m=dict(old.get(p,{})); first=H[p][0]["Hour"]
         m={k:v for k,v in m.items() if k<first}
-        m.update({r["Hour"]:float(r["Liquid in"]) for r in H[p] if r["Liquid in"]!=""})
+        m.update({r["Hour"]:float(r[col]) for r in H[p] if r[col]!=""})
         cut=(datetime.strptime(first,"%Y-%m-%d %H:%M")-timedelta(hours=keep)).strftime("%Y-%m-%d %H:%M"); out[p]={k:m[k] for k in sorted(m) if k>=cut}
     path.write_text(json.dumps(out,indent=0)+"\n"); return out
 def past(liquid,t,hours,include=True):
     """Inches in the hours before t (and in t's own hour). None if more than a quarter of those hours are missing."""
     ks=[(t-timedelta(hours=i)).strftime("%Y-%m-%d %H:%M") for i in range(0 if include else 1,hours+1)]; v=[liquid[k] for k in ks if k in liquid]
     s=sum(v); return round(s,3) if len(v)>=.75*len(ks) else None
+def frozen(liquid,temps,inches,hours,above,at_most=None):
+    """The hours when water from a storm is still frozen on the road. It starts when the road is wet at or below `above` degrees
+    and ends when the air gets warmer than that, or `at_most` hours after the storm if that is given. Unknown temperatures do not end it."""
+    F="%Y-%m-%d %H:%M"; out=set(); on=None
+    for k in sorted(set(liquid)|set(temps)):
+        t=datetime.strptime(k,F); d=temps.get(k)
+        if d is not None and d>above: on=None; continue
+        if d is not None and (past(liquid,t,hours) or 0)>=inches: on=t
+        elif on and at_most is not None and t-on>timedelta(hours=at_most-hours): on=None
+        if on: out.add(k)
+    return out
 def load():
     f=json.loads((FACTS/"facts.json").read_text()); H={}
     for r in csv.DictReader(open(FACTS/"hourly.csv")): H.setdefault(r["Place"],[]).append(r)
@@ -208,7 +222,9 @@ def day_alerts(alerts,rules,dates,now=None):
         kind=lambda nm:"shore" if nm=="Shore alerts" else "warning" if nm.endswith("Warning") else "watch" if nm.endswith("Watch") else "advisory"
         out[iso]=sorted(((kind(nm),nm,", ".join((", ".join(p)+" "+w).strip() for w,p in v.items())) for nm,v in g.items()),key=lambda x:("warning","advisory","watch","shore").index(x[0]))
     return out
-def colors(f,H,rules,liquid):
+def colors(f,H,rules,liquid,temps):
+    def ice(pl,w): return frozen(liquid[pl],temps[pl],w["liquid_inches"],w["past_hours"],w["frozen_until_above"],w.get("frozen_at_most_hours"))
+    key=lambda t:t.strftime("%Y-%m-%d %H:%M")
     now=datetime.fromisoformat(f["fetched"]).replace(tzinfo=None,minute=0,second=0,microsecond=0); out={}
     rs=f["resort"]; base=nums(rs.get("RESORT-BASE")); new=nums(rs.get("RESORT-NEWSNOW")); q=rules["rose"]
     ctx=dict(base=min(base) if base else None,new_snow=max(new) if new else None,lifts=lifts(rs,q["core_lifts"]))
@@ -216,7 +232,7 @@ def colors(f,H,rules,liquid):
     for name in [k for k,v in rules.items() if isinstance(v,dict)]:
         q=rules[name]; pl=q["place"]; a,z=q.get("color_hours",q["hours"]); al=[x for x in f["alerts"] if x["place"]==pl]; days=[]
         if q["kind"]=="pass":
-            D=q["dry"]; pts={x:{h["time"]:{**h,"wet12":past(liquid[x],h["time"],D["past_hours"]),"wet24":past(liquid[x],h["time"],D["cold_past_hours"])} for h in parse(H[x])} for x in q["points"]}
+            D=q["dry"]; held={x:ice(x,q["ice"]) for x in q["points"]}; pts={x:{h["time"]:{**h,"frozen":key(h["time"]) in held[x],"wet12":past(liquid[x],h["time"],D["past_hours"]),"wet24":past(liquid[x],h["time"],D["cold_past_hours"])} for h in parse(H[x])} for x in q["points"]}
         for h in parse(H[pl]):
             if not a<=h["time"].hour<z or h["time"]<now: continue
             d=h["time"].date().isoformat()
@@ -226,7 +242,7 @@ def colors(f,H,rules,liquid):
                 parts=score_pass(h,al,q)[1]; parts.update({"low_"+k:v for k,v in score_pass(pts[low].get(h["time"]),[],q)[1].items()})
                 h={**h,**{"low_"+k:b.get(k) for k in("temp","precip","liquid")}}; c,why=pass_hour(h["time"],pts,f["alerts"],f["roads"],now,q)
             elif q["kind"]=="drive":
-                h["wet"]=past(liquid[pl],h["time"],q["wet_road"]["past_hours"]) if "wet_road" in q else None; c,parts,why=score_drive(h,al,q)
+                h["wet"]=past(liquid[pl],h["time"],q["wet_road"]["past_hours"]) if "wet_road" in q else None; h["frozen"]="wet_road" in q and key(h["time"]) in ice(pl,q["wet_road"]); c,parts,why=score_drive(h,al,q)
             else:
                 h["liquid24"]=past(liquid[pl],h["time"],24,False); h["summit_wind"]=top.get(h["time"]); c,parts,why=score_hour(h,{**ctx,"alerts":al,"first_day":len(days)==1},q)
             days[-1]["hours"].append(dict(hour=h["time"].hour,color=c,parts=parts,why=why,**{k:v for k,v in h.items() if k!="time"}))
@@ -384,11 +400,11 @@ def render(f,C,rules,rv):
         w,g=n["limits"]["wind"],n["limits"]["gusts"]; k=n["snow"]; hr=n["heavy_rain_inches_per_hour"]; I=n.get("ice_temp"); W=n.get("wet_road")
         o=tr("Ice, when roads are wet",f"Above {I['yellow_max']}°F",f"{I['red_max']+1} to {I['yellow_max']}°F",f"{I['red_max']}°F or below, or freezing rain") if I else ""
         o+=tr("Rain",f"Under {hr} in an hour",f"{hr} or more","Never by itself")+tr("Wind",f"Under {w['yellow_min']} mph",f"{w['yellow_min']} to {w['red_min']-1}",f"{w['red_min']} or more")+tr("Gusts",f"Under {g['yellow_min']} mph",f"{g['yellow_min']} to {g['red_min']-1}",f"{g['red_min']} or more")+tr("Snow","Not likely",f"Likely, above {k['red_max_temp']}°F",f"Likely, at {k['red_max_temp']}°F or below")
-        return f'<h3>{E(n["title"])}</h3><div class="scroll"><table>{hd}<tbody>{o}</tbody></table></div><p>'+(f"Roads count as wet after {W['liquid_inches']} inches in the past {W['past_hours']} hours. " if W else "There is no ice rule here. ")+f"Yellow alerts: {E(', '.join(n['yellow_alerts']).lower())}. Red alerts: {E(', '.join(n['red_alerts']).lower())}.</p>"
+        return f'<h3>{E(n["title"])}</h3><div class="scroll"><table>{hd}<tbody>{o}</tbody></table></div><p>'+(f"Roads count as wet after {W['liquid_inches']} inches in the past {W['past_hours']} hours. If that water freezes, the road counts as icy until the air gets above {W['frozen_until_above']}°F. " if W else "There is no ice rule here. ")+f"Yellow alerts: {E(', '.join(n['yellow_alerts']).lower())}. Red alerts: {E(', '.join(n['red_alerts']).lower())}.</p>"
     def pas(n):
         w,g=n["limits"]["wind"],n["limits"]["gusts"]; D,S,I,K=n["dry"],n["snow"],n["ice"],n["chain_status"]
         o=tr("Chance of rain or snow",f"{D['chance_max']}% or less, none forecast",f"{D['chance_max']+1}% or more","See snow and rain")+tr("Snow, as melted water","None",f"Flurries: under {S['red_inches_per_hour']} in an hour and under {S['red_percent']}%",f"More than that at {S['max_temp']}°F or below, or {S['heavy_inches_per_hour']} in an hour at any temperature")
-        o+=tr("Rain","None",f"Under {n['heavy_rain_inches_per_hour']} in an hour",f"{n['heavy_rain_inches_per_hour']} or more")+tr("Road",f"Dry for {D['past_hours']} hours, or {D['cold_past_hours']} at {D['cold_temp']}°F or below","Wet, above freezing",f"{I['liquid_inches']} in or more in {I['past_hours']} hours, at {I['max_temp']}°F or below")
+        o+=tr("Rain","None",f"Under {n['heavy_rain_inches_per_hour']} in an hour",f"{n['heavy_rain_inches_per_hour']} or more")+tr("Road",f"Dry for {D['past_hours']} hours, or {D['cold_past_hours']} at {D['cold_temp']}°F or below","Wet, above freezing",f"{I['liquid_inches']} in or more in {I['past_hours']} hours, at {I['max_temp']}°F or below. Holds until it thaws, or {I['frozen_at_most_hours']} hours after the snow")
         o+=tr("Wind",f"Under {w['yellow_min']} mph",f"{w['yellow_min']} to {w['red_min']-1}, dry",f"{w['red_min']} or more, or {w['yellow_min']} with rain or snow")+tr("Gusts",f"Under {g['yellow_min']} mph",f"{g['yellow_min']} to {g['red_min']-1}, dry",f"{g['red_min']} or more, or {g['yellow_min']} with rain or snow")
         o+=tr("Chain controls now","None",f"Any, {K['red_hours']} to {K['yellow_hours']} hours later",f"Any, for the next {K['red_hours']} hours")
         return f'<h3>{E(n["title"])}</h3><div class="scroll"><table>{hd}<tbody>{o}</tbody></table></div><p>Yellow alerts: {E(", ".join(n["yellow_alerts"]).lower())}. Red alerts: {E(", ".join(n["red_alerts"]).lower())}.</p>'
@@ -416,7 +432,7 @@ h1{font-size:34px;line-height:1.1;margin:0 0 4px}h2{font-size:22px;margin:36px 0
 {{const f=(o)=>new Intl.DateTimeFormat('en-CA',{{timeZone:'America/Los_Angeles',...o}}),day=t=>f({{year:'numeric',month:'2-digit',day:'2-digit'}}).format(t);
 const mark=()=>{{const now=new Date(),d=day(now),h=+f({{hour:'2-digit',hourCycle:'h23'}}).format(now);for(const t of document.querySelectorAll('.day')){{const x=t.dataset.date,b=t.querySelector('h2 b'),n=Math.round((Date.parse(x)-Date.parse(d))/864e5);const l=['Today','Tomorrow'][n];t.hidden=n<0;b.textContent=l??b.dataset.w;b.nextElementSibling.textContent=(l?b.dataset.w+', ':'')+b.dataset.d;for(const c of t.querySelectorAll('[data-h]')){{const k=n*24-h,a=+c.dataset.h,z=+c.dataset.z;c.classList.toggle('past',k+z<=0);c.classList.toggle('now',z-a===1&&k+a===0)}}}}for(const c of document.querySelectorAll('.wk [data-h]')){{const k=Math.round((Date.parse(c.dataset.date)-Date.parse(d))/864e5)*24-h,a=+c.dataset.h,z=+c.dataset.z;c.classList.toggle('past',k+z<=0);c.classList.toggle('now',k+a<=0&&k+z>0)}}}};mark();setInterval(mark,6e4)}}</script></body></html>"""
 def main(a):
-    f,H,rules=load(); LOG.mkdir(exist_ok=True); C=colors(f,H,rules,remember(H)); P=C["places"]
+    f,H,rules=load(); LOG.mkdir(exist_ok=True); C=colors(f,H,rules,remember(H),remember(H,path=LOG/"temps.json",col="Temp °F")); P=C["places"]
     if not all(v["days"] for v in P.values()): print("ERROR no hours to color in the forecast"); return 1
     if a[:1]==["colors"]:
         p=LOG/"runs.jsonl"; prev=[json.loads(x) for x in p.read_text().splitlines()] if p.exists() else []; prev=[x for x in prev if x["at"]!=f["fetched"]]
