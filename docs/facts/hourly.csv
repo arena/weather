@@ -1,6 +1,4 @@
 Place,Hour,Temp °F,Dew point °F,Wind chill °F,Wind mph,From,Gust mph,Sky %,Precip chance %,Humidity %,Liquid in,Weather
-RENO,2026-12-30 05:00,37,34,28,16,SSW,28,92,88,90,0.0683,rain; snow
-RENO,2026-12-30 06:00,38,35,29,16,SSW,28,92,88,88,0.0683,rain; snow
 RENO,2026-12-30 07:00,39,35,30,17,S,30,99,98,84,0.0683,slight chance of thunderstorms; rain; snow
 RENO,2026-12-30 08:00,38,35,29,17,S,30,99,98,89,0.0683,slight chance of thunderstorms; rain; snow
 RENO,2026-12-30 09:00,39,36,30,17,S,30,99,98,90,0.0683,slight chance of thunderstorms; rain; snow
@@ -167,8 +165,8 @@ RENO,2027-01-06 01:00,31,27,31,2,SSW,,71,18,85,0.0,slight chance of rain; slight
 RENO,2027-01-06 02:00,30,27,30,2,SSW,,71,18,88,0.0,slight chance of rain; slight chance of snow
 RENO,2027-01-06 03:00,30,27,30,2,SSW,,71,18,90,0.0,slight chance of rain; slight chance of snow
 RENO,2027-01-06 04:00,30,28,30,2,S,,75,30,92,0.0017,chance of rain; chance of snow
-LODGE,2026-12-30 05:00,33,28,17,41,SSW,75,96,93,83,0.1167,snow
-LODGE,2026-12-30 06:00,34,29,18,41,SSW,75,96,93,83,0.1167,snow
+RENO,2027-01-06 05:00,29,27,29,2,S,,75,30,94,0.0017,chance of rain; chance of snow
+RENO,2027-01-06 06:00,29,27,29,2,S,,75,30,94,0.0017,chance of rain; chance of snow
 LODGE,2026-12-30 07:00,34,29,18,41,SSW,75,100,99,83,0.1167,slight chance of thunderstorms; snow
 LODGE,2026-12-30 08:00,33,29,17,41,SSW,75,100,99,86,0.1167,slight chance of thunderstorms; snow
 LODGE,2026-12-30 09:00,30,28,13,41,SSW,75,100,99,94,0.1167,slight chance of thunderstorms; snow
@@ -335,8 +333,8 @@ LODGE,2027-01-06 01:00,29,19,19,13,SSW,22,71,26,66,0.0,chance of snow
 LODGE,2027-01-06 02:00,29,19,19,13,SSW,22,71,26,66,0.0,chance of snow
 LODGE,2027-01-06 03:00,30,20,20,13,SSW,22,71,26,66,0.0,chance of snow
 LODGE,2027-01-06 04:00,30,20,19,15,SW,28,73,38,66,0.005,chance of snow
-ROSE,2026-12-30 05:00,35,29,17,62,SW,93,96,93,77,0.115,snow
-ROSE,2026-12-30 06:00,36,29,19,62,SW,93,96,93,77,0.115,snow
+LODGE,2027-01-06 05:00,30,20,19,15,SW,28,73,38,67,0.005,chance of snow
+LODGE,2027-01-06 06:00,30,21,19,15,SW,28,73,38,68,0.005,chance of snow
 ROSE,2026-12-30 07:00,36,29,18,69,SSW,103,99,98,77,0.115,slight chance of thunderstorms; snow
 ROSE,2026-12-30 08:00,34,28,15,69,SSW,103,99,98,79,0.115,slight chance of thunderstorms; snow
 ROSE,2026-12-30 09:00,30,25,9,69,SSW,103,99,98,82,0.115,slight chance of thunderstorms; snow
@@ -503,8 +501,8 @@ ROSE,2027-01-06 01:00,30,18,21,10,SSW,22,71,26,60,0.0,chance of snow
 ROSE,2027-01-06 02:00,30,18,21,10,SSW,22,71,26,60,0.0,chance of snow
 ROSE,2027-01-06 03:00,31,19,22,10,SSW,22,71,26,60,0.0,chance of snow
 ROSE,2027-01-06 04:00,31,19,21,13,SW,26,74,38,61,0.005,chance of snow
-SUMMIT,2026-12-30 05:00,31,31,17,28,SSW,62,94,91,100,0.17,slight chance of thunderstorms; snow
-SUMMIT,2026-12-30 06:00,30,30,16,28,SSW,62,96,93,100,0.17,slight chance of thunderstorms; snow
+ROSE,2027-01-06 05:00,31,19,21,13,SW,26,74,38,61,0.005,chance of snow
+ROSE,2027-01-06 06:00,31,20,21,13,SW,26,74,38,62,0.005,chance of snow
 SUMMIT,2026-12-30 07:00,31,31,17,29,SSW,60,95,92,100,0.17,slight chance of thunderstorms; snow
 SUMMIT,2026-12-30 08:00,31,31,17,29,SSW,60,100,99,100,0.17,slight chance of thunderstorms; snow
 SUMMIT,2026-12-30 09:00,31,31,17,29,SSW,60,100,100,100,0.17,slight chance of thunderstorms; snow
@@ -671,8 +669,8 @@ SUMMIT,2027-01-06 01:00,29,25,21,8,SSW,18,74,48,85,0.0083,chance of snow
 SUMMIT,2027-01-06 02:00,29,25,21,8,SSW,18,74,48,86,0.0083,chance of snow
 SUMMIT,2027-01-06 03:00,29,26,21,8,SSW,18,74,48,87,0.0083,chance of snow
 SUMMIT,2027-01-06 04:00,29,26,20,9,SSW,23,76,54,88,0.0233,chance of snow
-BLUE,2026-12-30 05:00,40,40,32,15,SSW,43,86,66,100,0.1783,slight chance of thunderstorms; rain likely
-BLUE,2026-12-30 06:00,40,40,32,15,SSW,43,90,80,100,0.1783,slight chance of thunderstorms; rain
+SUMMIT,2027-01-06 05:00,28,25,19,9,SSW,23,76,54,90,0.0233,chance of snow
+SUMMIT,2027-01-06 06:00,28,26,19,9,SSW,23,76,54,92,0.0233,chance of snow
 BLUE,2026-12-30 07:00,41,41,32,17,SSW,47,89,80,100,0.1783,slight chance of thunderstorms; rain
 BLUE,2026-12-30 08:00,39,39,30,17,SSW,47,96,93,100,0.1783,slight chance of thunderstorms; rain
 BLUE,2026-12-30 09:00,37,37,27,17,SSW,47,100,100,100,0.1783,slight chance of thunderstorms; rain
@@ -839,8 +837,8 @@ BLUE,2027-01-06 01:00,38,31,38,2,SSE,,76,54,76,0.015,chance of rain
 BLUE,2027-01-06 02:00,38,31,38,2,SSE,,76,54,75,0.015,chance of rain
 BLUE,2027-01-06 03:00,39,31,39,2,SSE,,76,54,73,0.015,chance of rain
 BLUE,2027-01-06 04:00,39,31,37,3,SSE,,75,56,73,0.0317,rain likely
-DONNER,2026-12-30 05:00,34,32,22,22,SW,47,96,94,92,0.1667,slight chance of thunderstorms; snow
-DONNER,2026-12-30 06:00,34,33,22,22,SW,47,96,94,95,0.1667,slight chance of thunderstorms; snow
+BLUE,2027-01-06 05:00,38,31,36,3,SSE,,75,56,75,0.0317,rain likely
+BLUE,2027-01-06 06:00,38,31,36,3,SSE,,75,56,77,0.0317,rain likely
 DONNER,2026-12-30 07:00,33,32,21,22,SW,49,100,100,97,0.1667,slight chance of thunderstorms; snow
 DONNER,2026-12-30 08:00,32,32,19,22,SW,49,100,100,100,0.1667,slight chance of thunderstorms; snow
 DONNER,2026-12-30 09:00,31,31,18,22,SW,49,100,100,100,0.1667,slight chance of thunderstorms; snow
@@ -1007,8 +1005,8 @@ DONNER,2027-01-06 01:00,29,25,25,3,SSW,,71,44,85,0.005,chance of rain; chance of
 DONNER,2027-01-06 02:00,29,25,25,3,SSW,,71,44,85,0.005,chance of rain; chance of snow
 DONNER,2027-01-06 03:00,30,26,26,3,SSW,,71,44,85,0.005,chance of rain; chance of snow
 DONNER,2027-01-06 04:00,30,26,25,5,SSW,,74,52,85,0.0183,chance of rain; chance of snow
-SF,2026-12-30 05:00,55,51,,21,SSW,37,89,52,88,0.025,slight chance of thunderstorms; chance of rain
-SF,2026-12-30 06:00,55,52,,22,SSW,38,89,62,89,0.025,slight chance of thunderstorms; rain likely
+DONNER,2027-01-06 05:00,30,26,25,5,SSW,,74,52,85,0.0183,chance of rain; chance of snow
+DONNER,2027-01-06 06:00,30,26,25,5,SSW,,74,52,85,0.0183,chance of rain; chance of snow
 SF,2026-12-30 07:00,55,52,,22,SSW,38,100,99,89,0.025,rain
 SF,2026-12-30 08:00,55,52,,21,SSW,36,92,87,89,0.025,rain
 SF,2026-12-30 09:00,56,53,,18,WSW,31,89,66,88,0.025,rain likely
@@ -1175,3 +1173,5 @@ SF,2027-01-06 01:00,52,50,,11,S,20,77,51,93,0.01,chance of rain
 SF,2027-01-06 02:00,52,50,,11,S,20,77,51,93,0.01,chance of rain
 SF,2027-01-06 03:00,52,50,,11,S,20,77,51,93,0.01,chance of rain
 SF,2027-01-06 04:00,52,50,,10,S,18,84,56,92,0.025,rain likely
+SF,2027-01-06 05:00,52,50,,10,S,18,84,56,93,0.025,rain likely
+SF,2027-01-06 06:00,52,50,,10,S,18,84,56,94,0.025,rain likely
