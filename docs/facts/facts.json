@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-30T07:34:32-08:00",
+ "fetched": "2026-12-30T09:08:34-08:00",
  "resort": {
   "RESORT-NEWSNOW": "TBD",
   "RESORT-STORM": "TBD",
@@ -20,36 +20,35 @@
   "ROAD-I80-WB-CHAINS": "R2: Floriston On-ramp to Eagle Lakes",
   "ROAD-267-CHAINS": "R2 chain controls",
   "ROAD-89-CHAINS": "R2 chain controls",
-  "ROAD-I80-SUMMARY": "As of Wed 7:33 AM PT, I-80 over Donner Pass is open with R2 chain controls in effect — R2 eastbound from Cisco Grove to Floriston On-ramp, R2 westbound from Floriston On-ramp to Eagle Lakes (Caltrans).",
+  "ROAD-I80-SUMMARY": "As of Wed 9:08 AM PT, I-80 over Donner Pass is open with R2 chain controls in effect — R2 eastbound from Cisco Grove to Floriston On-ramp, R2 westbound from Floriston On-ramp to Eagle Lakes (Caltrans).",
   "ROAD-I80-NOTICE1": "Truck chain requirements are maximum for all trucks using Donner Summit. (Truckee, eastbound)",
-  "ROAD-I80-NOTICE2": "All single axle drive trucks pulling a set of doubles are being turned around at the chain control camper due to traction problems over Donner Summit. (Truckee, westbound)",
-  "ROAD-I80-NOTICE3": "For Eastbound Traffic: Is closed eastbound to single drive axle tractor-semitrailer towing double trailer at Applegate (Placer Co) - Due to snow - Single drive axle tractor-semitrailers towing double trailers are advised to use an alternate route",
-  "ROAD-I80-NOTICE4": "Chains are required on all vehicles except 4-wheel-drive vehicles with snow tires on all 4 wheels from Nyack (Placer Co) to the Nevada State Line",
-  "ROAD-I80-NOTICE5": "Eastbound trucks are being screened at Applegate (Placer Co) - Drivers must have maximum chains in their possession in order to proceed - Permit loads are prohibited",
-  "ROAD-I80-NOTICE6": "For Westbound Traffic: Is closed westbound to single drive axle tractor-semitrailer towing double trailer at Mogul (Washoe Co) - Due to snow - Single drive axle tractor-semitrailers towing double trailers are advised to use an alternate route",
-  "ROAD-I80-NOTICE7": "Chains are required on all vehicles except 4-wheel-drive vehicles with snow tires on all 4 wheels from the Nevada State Line to Nyack (Placer Co)",
-  "ROAD-I80-NOTICE8": "Westbound trucks are being screened 5 mi west of Reno /at Mogul/ (Washoe Co) - Drivers must have maximum chains in their possession in order to proceed - Permit loads are prohibited",
-  "ROAD-I80-NOTICE9": "All westbound trucks are required to stop at the brake check area 0.5 mi west of Nyack (Placer Co) - To reduced the risk of brake fires",
-  "ROAD-I80-NOTICE10": "A high wind advisory is in effect from the Yolo/Napa Co Line to Reed Ave /in West Sacramento/ - Travel is not recommended for campers, trailers, or permit loads",
-  "ROAD-I80-NOTICE11": "A high wind advisory is in effect from the Sacramento/Yolo Line to the Placer/Nevada Co line - Travel is not recommended for campers, trailers, or permit loads",
-  "ROAD-I80-WIND": "No Caltrans high-wind advisory is in effect on I-80 over Donner Summit as of 7:33 AM PT.",
+  "ROAD-I80-NOTICE2": "For Eastbound Traffic: Is closed eastbound to single drive axle tractor-semitrailer towing double trailer at Applegate (Placer Co) - Due to snow - Single drive axle tractor-semitrailers towing double trailers are advised to use an alternate route",
+  "ROAD-I80-NOTICE3": "Chains are required on all vehicles except 4-wheel-drive vehicles with snow tires on all 4 wheels from 2.5 mi east of the Jct of SR 20 (Placer Co) to the Nevada State Line",
+  "ROAD-I80-NOTICE4": "Eastbound trucks are being screened at Applegate (Placer Co) - Drivers must have maximum chains in their possession in order to proceed - Permit loads are prohibited",
+  "ROAD-I80-NOTICE5": "For Westbound Traffic: Is closed westbound to single drive axle tractor-semitrailer towing double trailer at Mogul (Washoe Co) - Due to snow - Single drive axle tractor-semitrailers towing double trailers are advised to use an alternate route",
+  "ROAD-I80-NOTICE6": "Chains are required on all vehicles except 4-wheel-drive vehicles with snow tires on all 4 wheels from the Nevada State Line to Nyack (Placer Co)",
+  "ROAD-I80-NOTICE7": "Westbound trucks are being screened 5 mi west of Reno /at Mogul/ (Washoe Co) - Drivers must have maximum chains in their possession in order to proceed - Permit loads are prohibited",
+  "ROAD-I80-NOTICE8": "All westbound trucks are required to stop at the brake check area 0.5 mi west of Nyack (Placer Co) - To reduced the risk of brake fires",
+  "ROAD-I80-NOTICE9": "A high wind advisory is in effect from the Yolo/Napa Co Line to Reed Ave /in West Sacramento/ - Travel is not recommended for campers, trailers, or permit loads",
+  "ROAD-I80-NOTICE10": "A high wind advisory is in effect from the Sacramento/Yolo Line to the Placer/Nevada Co line - Travel is not recommended for campers, trailers, or permit loads",
+  "ROAD-I80-WIND": "No Caltrans high-wind advisory is in effect on I-80 over Donner Summit as of 9:08 AM PT.",
   "ROAD-OLD40": "none listed when we last checked, September 8, 2026",
   "ROAD-431": "Unknown"
  },
  "alerts": [
-  {
-   "id": "ALERT-RENO-WSW",
-   "place": "RENO",
-   "name": "Winter Storm Warning",
-   "start": "2026-12-29T16:00:00-08:00",
-   "end": "2027-01-01T16:00:00-08:00"
-  },
   {
    "id": "ALERT-RENO-FW",
    "place": "RENO",
    "name": "Flood Watch",
    "start": "2026-12-29T22:00:00-08:00",
    "end": "2027-01-01T04:00:00-08:00"
+  },
+  {
+   "id": "ALERT-RENO-WSW",
+   "place": "RENO",
+   "name": "Winter Storm Warning",
+   "start": "2026-12-29T16:00:00-08:00",
+   "end": "2027-01-01T16:00:00-08:00"
   },
   {
    "id": "ALERT-LODGE-BW",
@@ -94,18 +93,18 @@
    "end": "2027-01-02T04:00:00-08:00"
   },
   {
-   "id": "ALERT-DONNER-AW",
-   "place": "DONNER",
-   "name": "Avalanche Warning",
-   "start": null,
-   "end": "2026-12-31T07:00:00-08:00"
-  },
-  {
    "id": "ALERT-DONNER-BW",
    "place": "DONNER",
    "name": "Blizzard Warning",
    "start": null,
    "end": "2027-01-02T04:00:00-08:00"
+  },
+  {
+   "id": "ALERT-DONNER-AW",
+   "place": "DONNER",
+   "name": "Avalanche Warning",
+   "start": null,
+   "end": "2026-12-31T07:00:00-08:00"
   },
   {
    "id": "ALERT-SF-FW",
@@ -129,13 +128,6 @@
    "end": "2026-12-31T10:00:00-08:00"
   },
   {
-   "id": "ALERT-SF-CFW",
-   "place": "SF",
-   "name": "Coastal Flood Warning",
-   "start": null,
-   "end": "2026-12-30T09:00:00-08:00"
-  },
-  {
    "id": "ALERT-SF-WA",
    "place": "SF",
    "name": "Wind Advisory",
@@ -146,51 +138,51 @@
  "stations": {
   "OBS-RENO": {
    "station": "EW6216 RENO (E6216), 4,698 ft",
-   "temp": "34°F",
-   "wind": "SSE 0 mph",
-   "read_at": "Tue Dec 29 9:46 pm",
-   "flag": "Stale, 10 hours old"
+   "temp": "38°F",
+   "wind": "SE 0 mph",
+   "read_at": "Wed Dec 30 8:56 am",
+   "flag": "None"
   },
   "OBS-LODGE": {
    "station": "SLIDE MOUNTAIN (SLIDE), 9,650 ft",
-   "temp": "25°F",
-   "wind": "SSE 9 mph",
-   "read_at": "Wed Dec 30 7:00 am",
+   "temp": "26°F",
+   "wind": "S 11 mph",
+   "read_at": "Wed Dec 30 8:20 am",
    "flag": "Station is 1,786 ft above the forecast point"
   },
   "OBS-ROSE": {
    "station": "SLIDE MOUNTAIN (SLIDE), 9,650 ft",
-   "temp": "25°F",
-   "wind": "SSE 9 mph",
-   "read_at": "Wed Dec 30 7:00 am",
+   "temp": "26°F",
+   "wind": "S 11 mph",
+   "read_at": "Wed Dec 30 8:20 am",
    "flag": "None"
   },
   "OBS-SUMMIT": {
    "station": "HELL HOLE (HLLC1), 5,240 ft",
-   "temp": "35°F",
-   "wind": "WSW 5 mph",
-   "read_at": "Wed Dec 30 7:09 am",
+   "temp": "38°F",
+   "wind": "WSW 16 mph",
+   "read_at": "Wed Dec 30 8:09 am",
    "flag": "Station is 1,955 ft below the forecast point"
   },
   "OBS-BLUE": {
    "station": "Emigrant Gap, Blue Canyon Nyack Airport (KBLU), 5,282 ft",
-   "temp": "37°F",
-   "wind": "SSW 17 mph",
-   "read_at": "Wed Dec 30 7:15 am",
+   "temp": "36°F",
+   "wind": "S 32 mph",
+   "read_at": "Wed Dec 30 8:52 am",
    "flag": "None"
   },
   "OBS-DONNER": {
    "station": "TAHOE DONNER (TADC1), 7,399 ft",
    "temp": "30°F",
-   "wind": "S 28 mph",
-   "read_at": "Wed Dec 30 6:33 am",
+   "wind": "S 42 mph",
+   "read_at": "Wed Dec 30 8:33 am",
    "flag": "Station is 962 ft above the forecast point"
   },
   "OBS-SF": {
    "station": "SAN FRANCISCO DOWNTOWN (SFOC1), 150 ft",
    "temp": "59°F",
    "wind": "Not given",
-   "read_at": "Wed Dec 30 6:43 am",
+   "read_at": "Wed Dec 30 8:43 am",
    "flag": "None"
   }
  },
@@ -497,7 +489,7 @@
    "weather": "Not given"
   },
   "BLUE-WED30-DAY": {
-   "high_or_low": "High 41",
+   "high_or_low": "High 38",
    "new": "Not given",
    "weather": "Rain/Snow"
   },
@@ -647,9 +639,9 @@
    "weather": "Not given"
   },
   "SF-WED30-DAY": {
-   "high_or_low": "High 60",
-   "new": "Rain or liquid: between a quarter and half of an inch",
-   "weather": "Rain and Breezy"
+   "high_or_low": "High 58",
+   "new": "Rain or liquid: between a tenth and quarter of an inch",
+   "weather": "Showers then Rain Likely"
   },
   "SF-WED30-NIGHT": {
    "high_or_low": "Low 49",
@@ -659,7 +651,7 @@
   "SF-THU31-DAY": {
    "high_or_low": "High 57",
    "new": "Rain or liquid: between a quarter and half of an inch",
-   "weather": "Rain"
+   "weather": "Rain Likely"
   },
   "SF-THU31-NIGHT": {
    "high_or_low": "Low 46",
@@ -689,7 +681,7 @@
   "SF-SUN03-DAY": {
    "high_or_low": "High 58",
    "new": "Not given",
-   "weather": "Showers and Breezy"
+   "weather": "Showers"
   },
   "SF-SUN03-NIGHT": {
    "high_or_low": "Low 49",
@@ -732,7 +724,6 @@
   "ALERT-RENO-WSW",
   "ALERT-ROSE-AW",
   "ALERT-ROSE-BW",
-  "ALERT-SF-CFW",
   "ALERT-SF-FW",
   "ALERT-SF-HSA",
   "ALERT-SF-HSW",
@@ -757,7 +748,7 @@
   "BLUE-TUE05-DAY",
   "BLUE-TUE05-NIGHT",
   "BLUE-WED06-DAY",
-  "BLUE-WED30-07H",
+  "BLUE-WED30-09H",
   "BLUE-WED30-10H",
   "BLUE-WED30-16H",
   "BLUE-WED30-22H",
@@ -782,7 +773,7 @@
   "DONNER-TUE05-DAY",
   "DONNER-TUE05-NIGHT",
   "DONNER-WED06-DAY",
-  "DONNER-WED30-07H",
+  "DONNER-WED30-09H",
   "DONNER-WED30-10H",
   "DONNER-WED30-16H",
   "DONNER-WED30-22H",
@@ -808,7 +799,7 @@
   "LODGE-TUE05-DAY",
   "LODGE-TUE05-NIGHT",
   "LODGE-WED06-DAY",
-  "LODGE-WED30-07H",
+  "LODGE-WED30-09H",
   "LODGE-WED30-10H",
   "LODGE-WED30-16H",
   "LODGE-WED30-22H",
@@ -840,7 +831,7 @@
   "RENO-TUE05-DAY",
   "RENO-TUE05-NIGHT",
   "RENO-WED06-DAY",
-  "RENO-WED30-07H",
+  "RENO-WED30-09H",
   "RENO-WED30-10H",
   "RENO-WED30-16H",
   "RENO-WED30-22H",
@@ -866,7 +857,6 @@
   "ROAD-I80-EB-CHAINS",
   "ROAD-I80-NOTICE1",
   "ROAD-I80-NOTICE10",
-  "ROAD-I80-NOTICE11",
   "ROAD-I80-NOTICE2",
   "ROAD-I80-NOTICE3",
   "ROAD-I80-NOTICE4",
@@ -899,7 +889,7 @@
   "ROSE-TUE05-DAY",
   "ROSE-TUE05-NIGHT",
   "ROSE-WED06-DAY",
-  "ROSE-WED30-07H",
+  "ROSE-WED30-09H",
   "ROSE-WED30-10H",
   "ROSE-WED30-16H",
   "ROSE-WED30-22H",
@@ -925,7 +915,7 @@
   "SF-TUE05-DAY",
   "SF-TUE05-NIGHT",
   "SF-WED06-DAY",
-  "SF-WED30-07H",
+  "SF-WED30-09H",
   "SF-WED30-10H",
   "SF-WED30-16H",
   "SF-WED30-22H",
@@ -950,7 +940,7 @@
   "SUMMIT-TUE05-DAY",
   "SUMMIT-TUE05-NIGHT",
   "SUMMIT-WED06-DAY",
-  "SUMMIT-WED30-07H",
+  "SUMMIT-WED30-09H",
   "SUMMIT-WED30-10H",
   "SUMMIT-WED30-16H",
   "SUMMIT-WED30-22H",
@@ -984,10 +974,6 @@
    "Low is 21°F in the 7-day forecast, but the hourly low from 6 pm to 6 am is 25°F."
   ],
   [
-   "OBS-RENO",
-   "The station reading is 10 hours old."
-  ],
-  [
    "OBS-LODGE",
    "The station sits 1,786 ft above the forecast point."
   ],
@@ -1001,7 +987,7 @@
   ],
   [
    "SCOPE",
-   "The hourly forecast ends Wed Jan 6 7:00 am. NWS gives snow and rain totals only for the first few days."
+   "The hourly forecast ends Wed Jan 6 9:00 am. NWS gives snow and rain totals only for the first few days."
   ]
  ]
 }
