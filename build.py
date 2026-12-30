@@ -235,14 +235,15 @@ for k,nm,la,lo,el in PLACES:
     body+=table(["ID","Period","High or low °F","Hourly temp °F","Wind mph","Wind from","Peak gust mph","Top precip chance %","Liquid, in","New snow or rain","Weather"],D)
     body+=f'<details data-k="{k}"><summary>Every hourly value</summary><p>From hourly.csv, published with this page. A blank cell is blank in the source.</p><div class="scroll"></div></details></section>\n'
 if errors: print("DO NOT PUBLISH\n"+"\n".join("ERROR "+e for e in errors)); sys.exit(1)
-A=[]; AJ=[]
+import alert_ends
+A=[]; AJ=[]; ENDS=alert_ends.inn_ends(inn or "",start)
 for k,nm,*_ in PLACES:
     seen={}
     for x in W[k]["al"]:
         m=re.match(r"(.*?)(?: in effect)?(?: from (.*?))? until (.*)",x); f=lambda s:datetime.strptime(re.sub(r" P[SD]T$","",s)+f" {start.year+(1 if start.month==12 and s.startswith('January') else 0)}","%B %d, %I:%M %p %Y").replace(tzinfo=TZ)
-        n=m[1] if m else x; ab="".join(c[0] for c in n.split()).upper(); seen[ab]=seen.get(ab,0)+1
-        A.append((f"ALERT-{k}-{ab}"+(str(seen[ab]) if seen[ab]>1 else ""),nm,n,(when(f(m[2])) if m[2] else "In effect") if m else NG,when(f(m[3])) if m else NG,k+"-7DAY"))
-        AJ.append(dict(id=A[-1][0],place=k,name=n,start=f(m[2]).isoformat() if m and m[2] else None,end=f(m[3]).isoformat() if m else None))
+        n=m[1] if m else x; ab="".join(c[0] for c in n.split()).upper(); seen[ab]=seen.get(ab,0)+1; e2=None if m else alert_ends.end_for(ENDS,k,n)
+        A.append((f"ALERT-{k}-{ab}"+(str(seen[ab]) if seen[ab]>1 else ""),nm,n,(when(f(m[2])) if m[2] else "In effect") if m else NG,when(f(m[3])) if m else when(e2) if e2 else NG,k+"-7DAY"+(", INN for the end" if e2 else "")))
+        AJ.append(dict(id=A[-1][0],place=k,name=n,start=f(m[2]).isoformat() if m and m[2] else None,end=f(m[3]).isoformat() if m else e2.isoformat() if e2 else None))
 O=[]
 for k,nm,*_ in PLACES:
     o=W[k]["obs"]; fl="None"

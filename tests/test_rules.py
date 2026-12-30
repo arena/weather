@@ -167,7 +167,7 @@ class Later(unittest.TestCase):
         self.assertEqual(g["2027-01-01"],[("warning","Blizzard Warning","Donner from 4 am, Mt. Rose from 10 am")]); self.assertIn("until 4 am",g["2027-01-02"][0][2]); self.assertEqual(g["2027-01-03"],[])
     def test_shore_alerts_share_one_entry(self):
         g=self.al(("SF","High Surf Warning",None,"2027-01-02T10:00:00-08:00"),("SF","Coastal Flood Watch",None,"2027-01-01T10:00:00-08:00"),("SF","High Wind Warning",None,"2027-01-01T10:00:00-08:00")); self.assertEqual([x[0] for x in g["2027-01-01"]],["warning","shore"])
-    def test_alert_with_no_times(self): g=self.al(("LODGE","Avalanche Watch",None,None)); self.assertEqual([len(g[d]) for d in sorted(g)],[1,1,0]); self.assertEqual(g["2027-01-01"][0][2],"Mt. Rose")
+    def test_alert_with_no_times(self): g=J.day_alerts(J.bounded([dict(place="LODGE",name="Avalanche Watch",start=None,end=None)],datetime.fromisoformat("2027-01-01T07:30:00-08:00")),self.Q,["2027-01-01","2027-01-02","2027-01-03"]); self.assertEqual([len(g[d]) for d in sorted(g)],[1,1,0]); self.assertEqual(g["2027-01-01"][0][2],"Mt. Rose")
     def test_advisory_gives_way_only_where_a_warning_covers_it(self):
         g=self.al(("SUMMIT","Winter Weather Advisory",None,"2027-01-01T04:00:00-08:00"),("RENO","Winter Weather Advisory",None,"2027-01-01T04:00:00-08:00"),("SUMMIT","Blizzard Warning","2027-01-01T04:00:00-08:00","2027-01-02T04:00:00-08:00"))["2027-01-01"]
         self.assertEqual(g,[("warning","Blizzard Warning","Donner from 4 am"),("advisory","Winter Weather Advisory","Reno until 4 am")])
@@ -190,6 +190,16 @@ class Frozen(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             p=pathlib.Path(d)/"t.json"; J.remember({"RENO":[{"Hour":"2027-01-01 20:00","Temp °F":"28"}]},("RENO",),p,col="Temp °F"); m=J.remember({"RENO":[{"Hour":"2027-01-02 07:00","Temp °F":""},{"Hour":"2027-01-02 08:00","Temp °F":"31"}]},("RENO",),p,col="Temp °F")["RENO"]
             self.assertEqual(m,{"2027-01-01 20:00":28.,"2027-01-02 08:00":31.})
+class AlertEnds(unittest.TestCase):
+    PAGE='<ul class="cc-list cc-list--alerts"><li><strong>Blizzard Warning</strong> until Sat 4:00 AM PT &mdash; Sierra (NWS Sacramento)</li><li><strong>Avalanche Warning</strong> until Thu 7:00 AM PT &mdash; Greater Lake Tahoe area (NWS Reno)</li></ul>'
+    def end(self,now,place="LODGE",name="Avalanche Warning"): import alert_ends as A; return A.end_for(A.inn_ends(self.PAGE,now),place,name)
+    def test_reads_the_end(self):
+        w=datetime(2026,12,30,7,40); self.assertEqual(self.end(w),datetime(2026,12,31,7)); self.assertEqual(self.end(w,"SUMMIT","Blizzard Warning"),datetime(2027,1,2,4)); self.assertIsNone(self.end(w,"SUMMIT")); self.assertIsNone(self.end(w,"RENO"))
+    def test_one_that_just_ended(self): self.assertEqual(self.end(datetime(2026,12,31,7,40)),datetime(2026,12,31,7))
+    def test_no_list(self): import alert_ends as A; self.assertEqual(A.inn_ends("<p>None</p>",T),{})
+    def test_no_times_counts_through_tomorrow(self):
+        a=J.bounded([dict(name="Avalanche Warning",place="LODGE",start=None,end=None),dict(name="Flood Watch",place="LODGE",start=None,end="2027-01-09T04:00:00-08:00")],datetime.fromisoformat("2027-01-02T07:30:00-08:00"))
+        n=["Avalanche Warning"]; self.assertTrue(J.active(a,n,datetime(2027,1,3,23))); self.assertFalse(J.active(a,n,datetime(2027,1,4,0))); self.assertEqual(a[1]["end"],"2027-01-09T04:00:00-08:00")
 class Rain(unittest.TestCase):
     def rows(self,h0,v): 
         from datetime import timedelta

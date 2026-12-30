@@ -49,6 +49,8 @@ Review file:
 - Evidence is fact IDs. Use only numbers that are in the facts.
 - Use `problem` when the colors cannot be trusted and you could not repair them. The page then warns the owner.
 
+- The NWS page gives no end for some alerts, such as avalanche warnings. `alert_ends.py` takes the end from the inn's page. With no end anywhere, an alert counts only through tomorrow.
+
 ## Captions
 
 One caption sits over each day's table. Write it like a telegram: what is going on, then a verdict for each place, then why.

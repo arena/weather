@@ -47,6 +47,9 @@ def active(alerts,names,t):
     for a in alerts:
         s,e=(datetime.fromisoformat(a[k]).replace(tzinfo=None) if a[k] else None for k in("start","end"))
         if a["name"] in names and (s is None or t>=s-timedelta(minutes=59)) and (e is None or t<e): return a["name"]
+def bounded(alerts,now):
+    """An alert with no times at all would color the whole week. Count it only through tomorrow."""
+    end=(now.replace(hour=0,minute=0,second=0,microsecond=0)+timedelta(days=2)).isoformat(); return [{**a,"end":end} if not a["start"] and not a["end"] else a for a in alerts]
 def score_drive(h,alerts,rules):
     """h: temp, wind, gust, precip, liquid, wet, weather, time. wet: inches in the past hours, None if not known."""
     c={}; why=[]; t=h["temp"]; W=rules.get("wet_road"); I=rules.get("ice_temp"); S=rules["snow"]; L=rules["limits"]; p=h["precip"]
@@ -227,7 +230,6 @@ def day_alerts(alerts,rules,dates,now=None):
         for a in alerts:
             if a["place"] not in own: continue
             s,e=(datetime.fromisoformat(a[k]).replace(tzinfo=None) if a[k] else None for k in("start","end"))
-            if s is None and e is None and n>1: continue
             if (s and s>=d1) or (e and e<=d0): continue
             if s and now and s<=now: s=None
             nm="Shore alerts" if SHORE.search(a["name"]) else a["name"]; k=(nm,own[a["place"]]); v=(s if s and s>d0 else None,e if e and e<d1 else None)
@@ -452,7 +454,7 @@ h1{font-size:34px;line-height:1.1;margin:0 0 4px}h2{font-size:22px;margin:36px 0
 {{const f=(o)=>new Intl.DateTimeFormat('en-CA',{{timeZone:'America/Los_Angeles',...o}}),day=t=>f({{year:'numeric',month:'2-digit',day:'2-digit'}}).format(t);
 const mark=()=>{{const now=new Date(),d=day(now),h=+f({{hour:'2-digit',hourCycle:'h23'}}).format(now);for(const t of document.querySelectorAll('.day')){{const x=t.dataset.date,b=t.querySelector('h2 b'),n=Math.round((Date.parse(x)-Date.parse(d))/864e5);const l=['Today','Tomorrow'][n];t.hidden=n<0;b.textContent=l??b.dataset.w;b.nextElementSibling.textContent=(l?b.dataset.w+', ':'')+b.dataset.d;for(const c of t.querySelectorAll('[data-h]')){{const k=n*24-h,a=+c.dataset.h,z=+c.dataset.z;c.classList.toggle('past',k+z<=0);c.classList.toggle('now',z-a===1&&k+a===0)}}}}for(const c of document.querySelectorAll('.wk [data-h]')){{const k=Math.round((Date.parse(c.dataset.date)-Date.parse(d))/864e5)*24-h,a=+c.dataset.h,z=+c.dataset.z;c.classList.toggle('past',k+z<=0);c.classList.toggle('now',k+a<=0&&k+z>0)}}}};mark();setInterval(mark,6e4)}}</script></body></html>"""
 def main(a):
-    f,H,rules=load(); LOG.mkdir(exist_ok=True); C=colors(f,H,rules,remember(H),remember(H,path=LOG/"temps.json",col="Temp °F")); P=C["places"]
+    f,H,rules=load(); f["alerts"]=bounded(f["alerts"],datetime.fromisoformat(f["fetched"])); LOG.mkdir(exist_ok=True); C=colors(f,H,rules,remember(H),remember(H,path=LOG/"temps.json",col="Temp °F")); P=C["places"]
     if not all(v["days"] for v in P.values()): print("ERROR no hours to color in the forecast"); return 1
     if a[:1]==["colors"]:
         p=LOG/"runs.jsonl"; prev=[json.loads(x) for x in p.read_text().splitlines()] if p.exists() else []; prev=[x for x in prev if x["at"]!=f["fetched"]]
