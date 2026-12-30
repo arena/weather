@@ -91,7 +91,8 @@ class DriveSF(unittest.TestCase):
     def test_no_ice_rule(self): self.color("green",temp=30,wet=2.0); self.color("green",temp=None); self.color("green",temp=33,wet=None)
     def test_same_as_reno_otherwise(self):
         self.color("green",liquid=.03,precip=95,weather="rain"); self.color("yellow",liquid=.05,precip=95,weather="rain"); self.color("green",wind=29,gust=44); self.color("yellow",wind=30); self.color("yellow",gust=45); self.color("red",wind=40); self.color("red",gust=58)
-        for k in("limits","heavy_rain_inches_per_hour","hours","snow"): self.assertEqual(SF[k],RENO[k])
+        for k in("limits","heavy_rain_inches_per_hour","hours"): self.assertEqual(SF[k],RENO[k])
+        self.assertEqual({**SF["snow"],"cold_chance_percent":30},RENO["snow"])   # The owner asked for this one limit in Reno only.
     def test_missing(self):
         for f in("wind","precip","liquid"): self.color("yellow",**{f:None})
     def test_alerts(self):
