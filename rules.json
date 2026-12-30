@@ -22,7 +22,8 @@
   },
   "snow": {
    "likely_percent": 50,
-   "red_max_temp": 32
+   "red_max_temp": 32,
+   "cold_chance_percent": 30
   },
   "heavy_rain_inches_per_hour": 0.05,
   "limits": {
@@ -37,6 +38,7 @@
   },
   "yellow_alerts": [
    "Wind Advisory",
+   "Winter Storm Warning",
    "Winter Weather Advisory",
    "Dense Fog Advisory",
    "Freezing Fog Advisory",
@@ -45,7 +47,6 @@
   ],
   "red_alerts": [
    "High Wind Warning",
-   "Winter Storm Warning",
    "Blizzard Warning",
    "Ice Storm Warning",
    "Snow Squall Warning",

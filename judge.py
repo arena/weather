@@ -68,6 +68,7 @@ def score_drive(h,alerts,rules):
     else:
         if re.search(r"freezing|sleet|ice pellets",h["weather"]): put("ice" if I else "snow",R if p>=S["likely_percent"] else Y,"freezing rain or sleet")
         if "snow" in h["weather"] and p>=S["likely_percent"]: put("snow",R if t is not None and t<=S["red_max_temp"] else Y,"snow likely" if t is not None and t<=S["red_max_temp"] else "snow in the mix")
+        elif "snow" in h["weather"] and p>=S.get("cold_chance_percent",101) and t is not None and t<=S["red_max_temp"]: put("snow",Y,"chance of snow below freezing")
     if h["liquid"] is None: put("rain",Y,"rain amount unknown")
     else: put("rain",Y if h["liquid"]>=rules["heavy_rain_inches_per_hour"] and c["snow"]==G else G,"steady rain")
     for k,v in(("wind",h["wind"]),("gusts",h["gust"] if h["gust"] is not None else h["wind"])):
@@ -418,7 +419,7 @@ def render(f,C,rules,rv):
     def drive(n):
         w,g=n["limits"]["wind"],n["limits"]["gusts"]; k=n["snow"]; hr=n["heavy_rain_inches_per_hour"]; I=n.get("ice_temp"); W=n.get("wet_road")
         o=tr("Ice, when roads are wet",f"Above {I['yellow_max']}°F",f"{I['red_max']+1} to {I['yellow_max']}°F",f"{I['red_max']}°F or below, or freezing rain") if I else ""
-        o+=tr("Rain",f"Under {hr} in an hour",f"{hr} or more","Never by itself")+tr("Wind",f"Under {w['yellow_min']} mph",f"{w['yellow_min']} to {w['red_min']-1}",f"{w['red_min']} or more")+tr("Gusts",f"Under {g['yellow_min']} mph",f"{g['yellow_min']} to {g['red_min']-1}",f"{g['red_min']} or more")+tr("Snow","Not likely",f"Likely, above {k['red_max_temp']}°F",f"Likely, at {k['red_max_temp']}°F or below")
+        o+=tr("Rain",f"Under {hr} in an hour",f"{hr} or more","Never by itself")+tr("Wind",f"Under {w['yellow_min']} mph",f"{w['yellow_min']} to {w['red_min']-1}",f"{w['red_min']} or more")+tr("Gusts",f"Under {g['yellow_min']} mph",f"{g['yellow_min']} to {g['red_min']-1}",f"{g['red_min']} or more")+tr("Snow",f"Under {k.get('cold_chance_percent',k['likely_percent'])}% chance",f"{k['likely_percent']}% or more, above {k['red_max_temp']}°F"+(f", or {k['cold_chance_percent']}% at {k['red_max_temp']}°F or below" if "cold_chance_percent" in k else ""),f"{k['likely_percent']}% or more, at {k['red_max_temp']}°F or below")
         return f'<h3>{E(n["title"])}</h3><div class="scroll"><table>{hd}<tbody>{o}</tbody></table></div><p>'+(f"Roads count as wet after {W['liquid_inches']} inches in the past {W['past_hours']} hours. If that water freezes, the road counts as icy until the air gets above {W['frozen_until_above']}°F. " if W else "There is no ice rule here. ")+f"Yellow alerts: {E(', '.join(n['yellow_alerts']).lower())}. Red alerts: {E(', '.join(n['red_alerts']).lower())}.</p>"
     def pas(n):
         w,g=n["limits"]["wind"],n["limits"]["gusts"]; D,S,I,K=n["dry"],n["snow"],n["ice"],n["chain_status"]

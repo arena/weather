@@ -71,6 +71,7 @@ class Drive(unittest.TestCase):
     def test_heavy_rain(self): self.color("yellow",liquid=.05,wet=.2,precip=90,weather="rain"); self.color("yellow",liquid=.5,wet=2.,precip=100,weather="rain")
     def test_black_ice_under_clear_sky(self): self.color("red",temp=30,wet=.05); self.color("yellow",temp=31,wet=.05); self.color("yellow",temp=35,wet=.05); self.color("green",temp=36,wet=.05); self.color("green",temp=20,wet=.04)
     def test_snow(self): self.color("red",temp=32,precip=50,weather="snow likely"); self.color("yellow",temp=33,precip=50,weather="rain; snow"); self.color("green",temp=40,precip=49,weather="chance of snow")
+    def test_chance_of_snow_in_the_cold(self): self.color("yellow",temp=26,precip=41,weather="chance of snow"); self.color("yellow",temp=32,precip=30,weather="chance of snow"); self.color("green",temp=32,precip=29,weather="chance of snow"); self.color("green",temp=33,precip=41,weather="chance of snow"); self.color("red",temp=32,precip=50,weather="snow likely")
     def test_freezing_rain(self): self.color("red",temp=34,precip=60,weather="freezing rain likely")
     def test_wind(self): self.color("green",wind=29); self.color("yellow",wind=30); self.color("red",wind=40); self.color("green",gust=44); self.color("yellow",gust=45); self.color("red",gust=58)
     def test_missing(self):
@@ -78,7 +79,12 @@ class Drive(unittest.TestCase):
         self.color("yellow",temp=33,wet=None); self.color("green",temp=50,wet=None)
     def test_alerts(self):
         w=lambda n:[dict(name=n,start="2027-01-02T10:00:00-08:00",end="2027-01-02T18:00:00-08:00")]
-        self.color("yellow",w("Wind Advisory")); self.color("red",w("Winter Storm Warning")); self.color("green",w("Winter Storm Watch")); self.color("green",w("Lake Wind Advisory")); self.color("green",w("Wind Advisory"),time=datetime(2027,1,2,19))
+        self.color("yellow",w("Wind Advisory")); self.color("red",w("Blizzard Warning")); self.color("green",w("Winter Storm Watch")); self.color("green",w("Lake Wind Advisory")); self.color("green",w("Wind Advisory"),time=datetime(2027,1,2,19))
+class StormWarning(unittest.TestCase):
+    W=[dict(name="Winter Storm Warning",start=None,end=None)]
+    def go(self,**k): h=dict(temp=38,wind=5,gust=None,precip=90,liquid=.02,wet=.3,weather="rain; snow",time=T); h.update(k); return J.score_drive(h,self.W,RENO)[0]
+    def test_alone_is_yellow(self): self.assertEqual(self.go(),"yellow"); self.assertEqual(self.go(precip=0,liquid=0.,wet=0.,weather=""),"yellow")
+    def test_red_with_likely_snow_or_ice(self): self.assertEqual(self.go(temp=32),"red"); self.assertEqual(self.go(temp=30,precip=0,liquid=0.,weather=""),"red")
 class DriveSF(unittest.TestCase):
     def color(self,want,alerts=(),**k):
         h=dict(temp=55,wind=5,gust=None,precip=0,liquid=0.0,wet=None,weather="",time=T); h.update(k); r=J.score_drive(h,list(alerts),SF); self.assertEqual(r[0],want,(k,r)); self.assertTrue(want=="green" or r[2])
