@@ -1,5 +1,5 @@
 {
- "facts_fetched": "2026-12-30T05:07:48-08:00",
+ "facts_fetched": "2026-12-30T07:33:26-08:00",
  "places": {
   "reno": {
    "days": [
@@ -8,67 +8,18 @@
      "label": "Wednesday, December 30",
      "hours": [
       {
-       "hour": 5,
-       "color": "red",
-       "parts": {
-        "snow": "yellow",
-        "ice": "green",
-        "rain": "green",
-        "wind": "green",
-        "gusts": "green",
-        "alert": "red"
-       },
-       "why": [
-        "winter storm warning"
-       ],
-       "temp": 37,
-       "chill": 28,
-       "wind": 16,
-       "gust": 28,
-       "clouds": 92,
-       "precip": 88,
-       "liquid": 0.0683,
-       "weather": "rain; snow",
-       "wet": 0.84,
-       "frozen": false
-      },
-      {
-       "hour": 6,
-       "color": "red",
-       "parts": {
-        "snow": "yellow",
-        "ice": "green",
-        "rain": "green",
-        "wind": "green",
-        "gusts": "green",
-        "alert": "red"
-       },
-       "why": [
-        "winter storm warning"
-       ],
-       "temp": 38,
-       "chill": 29,
-       "wind": 16,
-       "gust": 28,
-       "clouds": 92,
-       "precip": 88,
-       "liquid": 0.0683,
-       "weather": "rain; snow",
-       "wet": 0.893,
-       "frozen": false
-      },
-      {
        "hour": 7,
-       "color": "red",
+       "color": "yellow",
        "parts": {
         "snow": "yellow",
         "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
+        "snow in the mix",
         "winter storm warning"
        ],
        "temp": 39,
@@ -84,16 +35,17 @@
       },
       {
        "hour": 8,
-       "color": "red",
+       "color": "yellow",
        "parts": {
         "snow": "yellow",
         "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
+        "snow in the mix",
         "winter storm warning"
        ],
        "temp": 38,
@@ -109,16 +61,17 @@
       },
       {
        "hour": 9,
-       "color": "red",
+       "color": "yellow",
        "parts": {
         "snow": "yellow",
         "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
+        "snow in the mix",
         "winter storm warning"
        ],
        "temp": 39,
@@ -134,16 +87,17 @@
       },
       {
        "hour": 10,
-       "color": "red",
+       "color": "yellow",
        "parts": {
         "snow": "yellow",
         "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
+        "snow in the mix",
         "winter storm warning"
        ],
        "temp": 40,
@@ -159,16 +113,17 @@
       },
       {
        "hour": 11,
-       "color": "red",
+       "color": "yellow",
        "parts": {
         "snow": "yellow",
         "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
+        "snow in the mix",
         "winter storm warning"
        ],
        "temp": 41,
@@ -184,16 +139,17 @@
       },
       {
        "hour": 12,
-       "color": "red",
+       "color": "yellow",
        "parts": {
         "snow": "yellow",
         "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
+        "snow in the mix",
         "winter storm warning"
        ],
        "temp": 41,
@@ -209,16 +165,17 @@
       },
       {
        "hour": 13,
-       "color": "red",
+       "color": "yellow",
        "parts": {
         "snow": "yellow",
         "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
+        "snow in the mix",
         "winter storm warning"
        ],
        "temp": 43,
@@ -234,16 +191,17 @@
       },
       {
        "hour": 14,
-       "color": "red",
+       "color": "yellow",
        "parts": {
         "snow": "yellow",
         "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
+        "snow in the mix",
         "winter storm warning"
        ],
        "temp": 42,
@@ -259,16 +217,17 @@
       },
       {
        "hour": 15,
-       "color": "red",
+       "color": "yellow",
        "parts": {
         "snow": "yellow",
         "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
+        "snow in the mix",
         "winter storm warning"
        ],
        "temp": 42,
@@ -284,16 +243,17 @@
       },
       {
        "hour": 16,
-       "color": "red",
+       "color": "yellow",
        "parts": {
         "snow": "yellow",
         "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
+        "snow in the mix",
         "winter storm warning"
        ],
        "temp": 42,
@@ -309,16 +269,17 @@
       },
       {
        "hour": 17,
-       "color": "red",
+       "color": "yellow",
        "parts": {
         "snow": "yellow",
         "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
+        "snow in the mix",
         "winter storm warning"
        ],
        "temp": 39,
@@ -334,16 +295,17 @@
       },
       {
        "hour": 18,
-       "color": "red",
+       "color": "yellow",
        "parts": {
         "snow": "yellow",
         "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
+        "snow in the mix",
         "winter storm warning"
        ],
        "temp": 38,
@@ -359,16 +321,17 @@
       },
       {
        "hour": 19,
-       "color": "red",
+       "color": "yellow",
        "parts": {
         "snow": "yellow",
         "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
+        "snow in the mix",
         "winter storm warning"
        ],
        "temp": 37,
@@ -384,16 +347,17 @@
       },
       {
        "hour": 20,
-       "color": "red",
+       "color": "yellow",
        "parts": {
         "snow": "yellow",
         "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
+        "snow in the mix",
         "winter storm warning"
        ],
        "temp": 36,
@@ -409,16 +373,17 @@
       },
       {
        "hour": 21,
-       "color": "red",
+       "color": "yellow",
        "parts": {
         "snow": "yellow",
         "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
+        "snow in the mix",
         "winter storm warning"
        ],
        "temp": 36,
@@ -434,16 +399,18 @@
       },
       {
        "hour": 22,
-       "color": "red",
+       "color": "yellow",
        "parts": {
         "snow": "yellow",
         "ice": "yellow",
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
+        "ice possible, wet roads at 35\u00b0F",
+        "snow in the mix",
         "winter storm warning"
        ],
        "temp": 35,
@@ -459,16 +426,18 @@
       },
       {
        "hour": 23,
-       "color": "red",
+       "color": "yellow",
        "parts": {
         "snow": "yellow",
         "ice": "yellow",
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
+        "ice possible, wet roads at 35\u00b0F",
+        "snow in the mix",
         "winter storm warning"
        ],
        "temp": 35,
@@ -483,7 +452,7 @@
        "frozen": false
       }
      ],
-     "color": "red",
+     "color": "yellow",
      "fact": "RENO-WED30-DAY",
      "nws": "Rain/Snow"
     },
@@ -493,16 +462,18 @@
      "hours": [
       {
        "hour": 0,
-       "color": "red",
+       "color": "yellow",
        "parts": {
         "snow": "yellow",
         "ice": "yellow",
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
+        "ice possible, wet roads at 34\u00b0F",
+        "snow in the mix",
         "winter storm warning"
        ],
        "temp": 34,
@@ -518,16 +489,18 @@
       },
       {
        "hour": 1,
-       "color": "red",
+       "color": "yellow",
        "parts": {
         "snow": "yellow",
         "ice": "yellow",
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
+        "ice possible, wet roads at 33\u00b0F",
+        "snow in the mix",
         "winter storm warning"
        ],
        "temp": 33,
@@ -550,11 +523,10 @@
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
-        "snow likely",
-        "winter storm warning"
+        "snow likely"
        ],
        "temp": 32,
        "chill": 26,
@@ -576,11 +548,10 @@
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
-        "snow likely",
-        "winter storm warning"
+        "snow likely"
        ],
        "temp": 32,
        "chill": 26,
@@ -602,11 +573,10 @@
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
-        "snow likely",
-        "winter storm warning"
+        "snow likely"
        ],
        "temp": 31,
        "chill": 25,
@@ -628,11 +598,10 @@
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
-        "snow likely",
-        "winter storm warning"
+        "snow likely"
        ],
        "temp": 31,
        "chill": 25,
@@ -654,11 +623,10 @@
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
-        "snow likely",
-        "winter storm warning"
+        "snow likely"
        ],
        "temp": 31,
        "chill": 25,
@@ -680,12 +648,11 @@
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
         "ice likely, wet roads at 30\u00b0F",
-        "snow likely",
-        "winter storm warning"
+        "snow likely"
        ],
        "temp": 30,
        "chill": 25,
@@ -707,11 +674,10 @@
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
-        "snow likely",
-        "winter storm warning"
+        "snow likely"
        ],
        "temp": 31,
        "chill": 26,
@@ -726,16 +692,18 @@
       },
       {
        "hour": 9,
-       "color": "red",
+       "color": "yellow",
        "parts": {
         "snow": "yellow",
         "ice": "yellow",
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
+        "ice possible, wet roads at 34\u00b0F",
+        "snow in the mix",
         "winter storm warning"
        ],
        "temp": 34,
@@ -751,16 +719,18 @@
       },
       {
        "hour": 10,
-       "color": "red",
+       "color": "yellow",
        "parts": {
         "snow": "yellow",
         "ice": "yellow",
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
+        "ice possible, wet roads at 35\u00b0F",
+        "snow in the mix",
         "winter storm warning"
        ],
        "temp": 35,
@@ -776,16 +746,17 @@
       },
       {
        "hour": 11,
-       "color": "red",
+       "color": "yellow",
        "parts": {
         "snow": "yellow",
         "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
+        "snow in the mix",
         "winter storm warning"
        ],
        "temp": 38,
@@ -801,16 +772,17 @@
       },
       {
        "hour": 12,
-       "color": "red",
+       "color": "yellow",
        "parts": {
         "snow": "yellow",
         "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
+        "snow in the mix",
         "winter storm warning"
        ],
        "temp": 39,
@@ -826,16 +798,17 @@
       },
       {
        "hour": 13,
-       "color": "red",
+       "color": "yellow",
        "parts": {
         "snow": "yellow",
         "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
+        "snow in the mix",
         "winter storm warning"
        ],
        "temp": 39,
@@ -851,16 +824,17 @@
       },
       {
        "hour": 14,
-       "color": "red",
+       "color": "yellow",
        "parts": {
         "snow": "yellow",
         "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
+        "snow in the mix",
         "winter storm warning"
        ],
        "temp": 40,
@@ -876,16 +850,17 @@
       },
       {
        "hour": 15,
-       "color": "red",
+       "color": "yellow",
        "parts": {
         "snow": "yellow",
         "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
+        "snow in the mix",
         "winter storm warning"
        ],
        "temp": 39,
@@ -901,14 +876,14 @@
       },
       {
        "hour": 16,
-       "color": "red",
+       "color": "yellow",
        "parts": {
         "snow": "green",
         "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
         "winter storm warning"
@@ -926,14 +901,14 @@
       },
       {
        "hour": 17,
-       "color": "red",
+       "color": "yellow",
        "parts": {
         "snow": "green",
         "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
         "winter storm warning"
@@ -951,16 +926,17 @@
       },
       {
        "hour": 18,
-       "color": "red",
+       "color": "yellow",
        "parts": {
         "snow": "green",
         "ice": "yellow",
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
+        "ice possible, wet roads at 35\u00b0F",
         "winter storm warning"
        ],
        "temp": 35,
@@ -976,16 +952,17 @@
       },
       {
        "hour": 19,
-       "color": "red",
+       "color": "yellow",
        "parts": {
         "snow": "green",
         "ice": "yellow",
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
+        "ice possible, wet roads at 33\u00b0F",
         "winter storm warning"
        ],
        "temp": 33,
@@ -1001,16 +978,18 @@
       },
       {
        "hour": 20,
-       "color": "red",
+       "color": "yellow",
        "parts": {
-        "snow": "green",
+        "snow": "yellow",
         "ice": "yellow",
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
+        "ice possible, wet roads at 32\u00b0F",
+        "chance of snow below freezing",
         "winter storm warning"
        ],
        "temp": 32,
@@ -1026,16 +1005,18 @@
       },
       {
        "hour": 21,
-       "color": "red",
+       "color": "yellow",
        "parts": {
-        "snow": "green",
+        "snow": "yellow",
         "ice": "yellow",
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
+        "ice possible, wet roads at 32\u00b0F",
+        "chance of snow below freezing",
         "winter storm warning"
        ],
        "temp": 32,
@@ -1058,11 +1039,10 @@
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
-        "snow likely",
-        "winter storm warning"
+        "snow likely"
        ],
        "temp": 31,
        "chill": 31,
@@ -1084,12 +1064,11 @@
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
         "ice likely, no thaw since the storm",
-        "snow likely",
-        "winter storm warning"
+        "snow likely"
        ],
        "temp": 30,
        "chill": 30,
@@ -1103,7 +1082,7 @@
        "frozen": true
       }
      ],
-     "color": "red",
+     "color": "yellow",
      "fact": "RENO-THU31-DAY",
      "nws": "Snow then Rain/Snow Likely"
     },
@@ -1120,12 +1099,11 @@
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
         "ice likely, no thaw since the storm",
-        "snow likely",
-        "winter storm warning"
+        "snow likely"
        ],
        "temp": 28,
        "chill": 28,
@@ -1147,12 +1125,11 @@
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
         "ice likely, wet roads at 27\u00b0F",
-        "snow likely",
-        "winter storm warning"
+        "snow likely"
        ],
        "temp": 27,
        "chill": 27,
@@ -1174,12 +1151,11 @@
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
         "ice likely, wet roads at 26\u00b0F",
-        "snow likely",
-        "winter storm warning"
+        "snow likely"
        ],
        "temp": 26,
        "chill": 26,
@@ -1201,12 +1177,11 @@
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
         "ice likely, wet roads at 25\u00b0F",
-        "snow likely",
-        "winter storm warning"
+        "snow likely"
        ],
        "temp": 25,
        "chill": 25,
@@ -1228,12 +1203,11 @@
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
         "ice likely, wet roads at 25\u00b0F",
-        "snow likely",
-        "winter storm warning"
+        "snow likely"
        ],
        "temp": 25,
        "chill": 25,
@@ -1255,12 +1229,11 @@
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
         "ice likely, wet roads at 25\u00b0F",
-        "snow likely",
-        "winter storm warning"
+        "snow likely"
        ],
        "temp": 25,
        "chill": 25,
@@ -1282,12 +1255,11 @@
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
         "ice likely, wet roads at 25\u00b0F",
-        "snow likely",
-        "winter storm warning"
+        "snow likely"
        ],
        "temp": 25,
        "chill": 25,
@@ -1309,12 +1281,11 @@
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
         "ice likely, wet roads at 26\u00b0F",
-        "snow likely",
-        "winter storm warning"
+        "snow likely"
        ],
        "temp": 26,
        "chill": 26,
@@ -1336,12 +1307,11 @@
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
         "ice likely, wet roads at 28\u00b0F",
-        "snow likely",
-        "winter storm warning"
+        "snow likely"
        ],
        "temp": 28,
        "chill": 28,
@@ -1363,12 +1333,11 @@
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
         "ice likely, wet roads at 30\u00b0F",
-        "snow likely",
-        "winter storm warning"
+        "snow likely"
        ],
        "temp": 30,
        "chill": 30,
@@ -1390,11 +1359,10 @@
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
-        "snow likely",
-        "winter storm warning"
+        "snow likely"
        ],
        "temp": 32,
        "chill": 32,
@@ -1409,16 +1377,18 @@
       },
       {
        "hour": 11,
-       "color": "red",
+       "color": "yellow",
        "parts": {
         "snow": "yellow",
         "ice": "yellow",
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
+        "ice possible, wet roads at 34\u00b0F",
+        "snow in the mix",
         "winter storm warning"
        ],
        "temp": 34,
@@ -1434,16 +1404,18 @@
       },
       {
        "hour": 12,
-       "color": "red",
+       "color": "yellow",
        "parts": {
         "snow": "yellow",
         "ice": "yellow",
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
+        "ice possible, wet roads at 35\u00b0F",
+        "snow in the mix",
         "winter storm warning"
        ],
        "temp": 35,
@@ -1459,16 +1431,17 @@
       },
       {
        "hour": 13,
-       "color": "red",
+       "color": "yellow",
        "parts": {
         "snow": "yellow",
         "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
+        "snow in the mix",
         "winter storm warning"
        ],
        "temp": 37,
@@ -1484,16 +1457,17 @@
       },
       {
        "hour": 14,
-       "color": "red",
+       "color": "yellow",
        "parts": {
         "snow": "yellow",
         "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
+        "snow in the mix",
         "winter storm warning"
        ],
        "temp": 38,
@@ -1509,16 +1483,17 @@
       },
       {
        "hour": 15,
-       "color": "red",
+       "color": "yellow",
        "parts": {
         "snow": "yellow",
         "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green",
-        "alert": "red"
+        "alert": "yellow"
        },
        "why": [
+        "snow in the mix",
         "winter storm warning"
        ],
        "temp": 38,
@@ -1719,7 +1694,7 @@
        "frozen": true
       }
      ],
-     "color": "red",
+     "color": "yellow",
      "fact": "RENO-FRI01-DAY",
      "nws": "Snow then Rain/Snow"
     },
@@ -2374,15 +2349,17 @@
       },
       {
        "hour": 4,
-       "color": "green",
+       "color": "yellow",
        "parts": {
-        "snow": "green",
+        "snow": "yellow",
         "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
        },
-       "why": [],
+       "why": [
+        "chance of snow below freezing"
+       ],
        "temp": 25,
        "chill": 19,
        "wind": 5,
@@ -2396,15 +2373,17 @@
       },
       {
        "hour": 5,
-       "color": "green",
+       "color": "yellow",
        "parts": {
-        "snow": "green",
+        "snow": "yellow",
         "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
        },
-       "why": [],
+       "why": [
+        "chance of snow below freezing"
+       ],
        "temp": 25,
        "chill": 19,
        "wind": 5,
@@ -2418,15 +2397,17 @@
       },
       {
        "hour": 6,
-       "color": "green",
+       "color": "yellow",
        "parts": {
-        "snow": "green",
+        "snow": "yellow",
         "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
        },
-       "why": [],
+       "why": [
+        "chance of snow below freezing"
+       ],
        "temp": 26,
        "chill": 20,
        "wind": 5,
@@ -2440,15 +2421,17 @@
       },
       {
        "hour": 7,
-       "color": "green",
+       "color": "yellow",
        "parts": {
-        "snow": "green",
+        "snow": "yellow",
         "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
        },
-       "why": [],
+       "why": [
+        "chance of snow below freezing"
+       ],
        "temp": 27,
        "chill": 20,
        "wind": 6,
@@ -2464,7 +2447,7 @@
        "hour": 8,
        "color": "red",
        "parts": {
-        "snow": "green",
+        "snow": "yellow",
         "ice": "red",
         "rain": "green",
         "wind": "green",
@@ -3948,7 +3931,7 @@
      ],
      "color": "green",
      "fact": "RENO-TUE05-DAY",
-     "nws": "Partly Sunny"
+     "nws": "Slight Chance Snow then Slight Chance Rain/Snow"
     },
     {
      "date": "2027-01-06",
@@ -4044,15 +4027,17 @@
       },
       {
        "hour": 4,
-       "color": "green",
+       "color": "yellow",
        "parts": {
-        "snow": "green",
+        "snow": "yellow",
         "ice": "green",
         "rain": "green",
         "wind": "green",
         "gusts": "green"
        },
-       "why": [],
+       "why": [
+        "chance of snow below freezing"
+       ],
        "temp": 30,
        "chill": 30,
        "wind": 2,
@@ -4062,6 +4047,54 @@
        "liquid": 0.0017,
        "weather": "chance of rain; chance of snow",
        "wet": 0.002,
+       "frozen": false
+      },
+      {
+       "hour": 5,
+       "color": "yellow",
+       "parts": {
+        "snow": "yellow",
+        "ice": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [
+        "chance of snow below freezing"
+       ],
+       "temp": 29,
+       "chill": 29,
+       "wind": 2,
+       "gust": null,
+       "clouds": 75,
+       "precip": 30,
+       "liquid": 0.0017,
+       "weather": "chance of rain; chance of snow",
+       "wet": 0.003,
+       "frozen": false
+      },
+      {
+       "hour": 6,
+       "color": "yellow",
+       "parts": {
+        "snow": "yellow",
+        "ice": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [
+        "chance of snow below freezing"
+       ],
+       "temp": 29,
+       "chill": 29,
+       "wind": 2,
+       "gust": null,
+       "clouds": 75,
+       "precip": 30,
+       "liquid": 0.0017,
+       "weather": "chance of rain; chance of snow",
+       "wet": 0.005,
        "frozen": false
       }
      ],
@@ -4616,16 +4649,17 @@
      "hours": [
       {
        "hour": 10,
-       "color": "yellow",
+       "color": "red",
        "parts": {
         "wind": "green",
         "clouds": "yellow",
         "precip": "green",
         "gusts": "green",
-        "base": "green"
+        "base": "green",
+        "alert": "red"
        },
        "why": [
-        "40% cloud"
+        "avalanche warning"
        ],
        "temp": 25,
        "chill": 16,
@@ -4640,16 +4674,17 @@
       },
       {
        "hour": 11,
-       "color": "yellow",
+       "color": "red",
        "parts": {
         "wind": "green",
         "clouds": "yellow",
         "precip": "green",
         "gusts": "green",
-        "base": "green"
+        "base": "green",
+        "alert": "red"
        },
        "why": [
-        "40% cloud"
+        "avalanche warning"
        ],
        "temp": 26,
        "chill": 18,
@@ -4664,16 +4699,17 @@
       },
       {
        "hour": 12,
-       "color": "yellow",
+       "color": "red",
        "parts": {
         "wind": "green",
         "clouds": "yellow",
         "precip": "green",
         "gusts": "green",
-        "base": "green"
+        "base": "green",
+        "alert": "red"
        },
        "why": [
-        "40% cloud"
+        "avalanche warning"
        ],
        "temp": 27,
        "chill": 19,
@@ -4688,15 +4724,18 @@
       },
       {
        "hour": 13,
-       "color": "green",
+       "color": "red",
        "parts": {
         "wind": "green",
         "clouds": "green",
         "precip": "green",
         "gusts": "green",
-        "base": "green"
+        "base": "green",
+        "alert": "red"
        },
-       "why": [],
+       "why": [
+        "avalanche warning"
+       ],
        "temp": 27,
        "chill": 19,
        "wind": 8,
@@ -4710,15 +4749,18 @@
       },
       {
        "hour": 14,
-       "color": "green",
+       "color": "red",
        "parts": {
         "wind": "green",
         "clouds": "green",
         "precip": "green",
         "gusts": "green",
-        "base": "green"
+        "base": "green",
+        "alert": "red"
        },
-       "why": [],
+       "why": [
+        "avalanche warning"
+       ],
        "temp": 27,
        "chill": 19,
        "wind": 8,
@@ -4732,15 +4774,18 @@
       },
       {
        "hour": 15,
-       "color": "green",
+       "color": "red",
        "parts": {
         "wind": "green",
         "clouds": "green",
         "precip": "green",
         "gusts": "green",
-        "base": "green"
+        "base": "green",
+        "alert": "red"
        },
-       "why": [],
+       "why": [
+        "avalanche warning"
+       ],
        "temp": 25,
        "chill": 16,
        "wind": 8,
@@ -4753,7 +4798,7 @@
        "summit_wind": 25
       }
      ],
-     "color": "yellow",
+     "color": "red",
      "fact": "LODGE-SAT02-DAY",
      "nws": "Chance Snow then Mostly Sunny"
     },
@@ -4769,12 +4814,14 @@
         "clouds": "red",
         "precip": "red",
         "gusts": "red",
-        "base": "green"
+        "base": "green",
+        "alert": "red"
        },
        "why": [
         "gusts 49 mph",
         "gray, 92% cloud",
-        "87% chance of snow or rain"
+        "87% chance of snow or rain",
+        "avalanche warning"
        ],
        "temp": 28,
        "chill": 14,
@@ -4795,12 +4842,14 @@
         "clouds": "red",
         "precip": "red",
         "gusts": "red",
-        "base": "green"
+        "base": "green",
+        "alert": "red"
        },
        "why": [
         "gusts 49 mph",
         "gray, 92% cloud",
-        "87% chance of snow or rain"
+        "87% chance of snow or rain",
+        "avalanche warning"
        ],
        "temp": 29,
        "chill": 15,
@@ -4821,12 +4870,14 @@
         "clouds": "red",
         "precip": "red",
         "gusts": "red",
-        "base": "green"
+        "base": "green",
+        "alert": "red"
        },
        "why": [
         "gusts 49 mph",
         "gray, 92% cloud",
-        "87% chance of snow or rain"
+        "87% chance of snow or rain",
+        "avalanche warning"
        ],
        "temp": 29,
        "chill": 15,
@@ -4847,11 +4898,13 @@
         "clouds": "red",
         "precip": "red",
         "gusts": "yellow",
-        "base": "green"
+        "base": "green",
+        "alert": "red"
        },
        "why": [
         "gray, 92% cloud",
-        "87% chance of snow or rain"
+        "87% chance of snow or rain",
+        "avalanche warning"
        ],
        "temp": 29,
        "chill": 17,
@@ -4872,11 +4925,13 @@
         "clouds": "red",
         "precip": "red",
         "gusts": "yellow",
-        "base": "green"
+        "base": "green",
+        "alert": "red"
        },
        "why": [
         "gray, 92% cloud",
-        "87% chance of snow or rain"
+        "87% chance of snow or rain",
+        "avalanche warning"
        ],
        "temp": 28,
        "chill": 16,
@@ -4897,11 +4952,13 @@
         "clouds": "red",
         "precip": "red",
         "gusts": "yellow",
-        "base": "green"
+        "base": "green",
+        "alert": "red"
        },
        "why": [
         "gray, 92% cloud",
-        "87% chance of snow or rain"
+        "87% chance of snow or rain",
+        "avalanche warning"
        ],
        "temp": 28,
        "chill": 16,
@@ -4925,17 +4982,17 @@
      "hours": [
       {
        "hour": 10,
-       "color": "yellow",
+       "color": "red",
        "parts": {
         "wind": "green",
         "clouds": "yellow",
         "precip": "yellow",
         "gusts": "green",
-        "base": "green"
+        "base": "green",
+        "alert": "red"
        },
        "why": [
-        "55% cloud",
-        "19% chance of snow or rain"
+        "avalanche warning"
        ],
        "temp": 25,
        "chill": 16,
@@ -4950,17 +5007,17 @@
       },
       {
        "hour": 11,
-       "color": "yellow",
+       "color": "red",
        "parts": {
         "wind": "green",
         "clouds": "yellow",
         "precip": "yellow",
         "gusts": "green",
-        "base": "green"
+        "base": "green",
+        "alert": "red"
        },
        "why": [
-        "55% cloud",
-        "19% chance of snow or rain"
+        "avalanche warning"
        ],
        "temp": 26,
        "chill": 18,
@@ -4975,17 +5032,17 @@
       },
       {
        "hour": 12,
-       "color": "yellow",
+       "color": "red",
        "parts": {
         "wind": "green",
         "clouds": "yellow",
         "precip": "yellow",
         "gusts": "green",
-        "base": "green"
+        "base": "green",
+        "alert": "red"
        },
        "why": [
-        "55% cloud",
-        "19% chance of snow or rain"
+        "avalanche warning"
        ],
        "temp": 27,
        "chill": 19,
@@ -5000,17 +5057,17 @@
       },
       {
        "hour": 13,
-       "color": "yellow",
+       "color": "red",
        "parts": {
         "wind": "green",
         "clouds": "yellow",
         "precip": "yellow",
         "gusts": "green",
-        "base": "green"
+        "base": "green",
+        "alert": "red"
        },
        "why": [
-        "55% cloud",
-        "19% chance of snow or rain"
+        "avalanche warning"
        ],
        "temp": 28,
        "chill": 23,
@@ -5025,17 +5082,17 @@
       },
       {
        "hour": 14,
-       "color": "yellow",
+       "color": "red",
        "parts": {
         "wind": "green",
         "clouds": "yellow",
         "precip": "yellow",
         "gusts": "green",
-        "base": "green"
+        "base": "green",
+        "alert": "red"
        },
        "why": [
-        "55% cloud",
-        "19% chance of snow or rain"
+        "avalanche warning"
        ],
        "temp": 27,
        "chill": 22,
@@ -5050,17 +5107,17 @@
       },
       {
        "hour": 15,
-       "color": "yellow",
+       "color": "red",
        "parts": {
         "wind": "green",
         "clouds": "yellow",
         "precip": "yellow",
         "gusts": "green",
-        "base": "green"
+        "base": "green",
+        "alert": "red"
        },
        "why": [
-        "55% cloud",
-        "19% chance of snow or rain"
+        "avalanche warning"
        ],
        "temp": 26,
        "chill": 20,
@@ -5074,7 +5131,7 @@
        "summit_wind": 5
       }
      ],
-     "color": "yellow",
+     "color": "red",
      "fact": "LODGE-MON04-DAY",
      "nws": "Chance Snow"
     },
@@ -5084,17 +5141,17 @@
      "hours": [
       {
        "hour": 10,
-       "color": "yellow",
+       "color": "red",
        "parts": {
         "wind": "green",
         "clouds": "yellow",
         "precip": "yellow",
         "gusts": "green",
-        "base": "green"
+        "base": "green",
+        "alert": "red"
        },
        "why": [
-        "62% cloud",
-        "19% chance of snow or rain"
+        "avalanche warning"
        ],
        "temp": 28,
        "chill": 24,
@@ -5109,17 +5166,17 @@
       },
       {
        "hour": 11,
-       "color": "yellow",
+       "color": "red",
        "parts": {
         "wind": "green",
         "clouds": "yellow",
         "precip": "yellow",
         "gusts": "green",
-        "base": "green"
+        "base": "green",
+        "alert": "red"
        },
        "why": [
-        "62% cloud",
-        "19% chance of snow or rain"
+        "avalanche warning"
        ],
        "temp": 29,
        "chill": 25,
@@ -5134,17 +5191,17 @@
       },
       {
        "hour": 12,
-       "color": "yellow",
+       "color": "red",
        "parts": {
         "wind": "green",
         "clouds": "yellow",
         "precip": "yellow",
         "gusts": "green",
-        "base": "green"
+        "base": "green",
+        "alert": "red"
        },
        "why": [
-        "62% cloud",
-        "19% chance of snow or rain"
+        "avalanche warning"
        ],
        "temp": 30,
        "chill": 26,
@@ -5159,17 +5216,17 @@
       },
       {
        "hour": 13,
-       "color": "yellow",
+       "color": "red",
        "parts": {
         "wind": "green",
         "clouds": "yellow",
         "precip": "yellow",
         "gusts": "green",
-        "base": "green"
+        "base": "green",
+        "alert": "red"
        },
        "why": [
-        "62% cloud",
-        "19% chance of snow or rain"
+        "avalanche warning"
        ],
        "temp": 31,
        "chill": 31,
@@ -5184,17 +5241,17 @@
       },
       {
        "hour": 14,
-       "color": "yellow",
+       "color": "red",
        "parts": {
         "wind": "green",
         "clouds": "yellow",
         "precip": "yellow",
         "gusts": "green",
-        "base": "green"
+        "base": "green",
+        "alert": "red"
        },
        "why": [
-        "62% cloud",
-        "19% chance of snow or rain"
+        "avalanche warning"
        ],
        "temp": 31,
        "chill": 31,
@@ -5209,17 +5266,17 @@
       },
       {
        "hour": 15,
-       "color": "yellow",
+       "color": "red",
        "parts": {
         "wind": "green",
         "clouds": "yellow",
         "precip": "yellow",
         "gusts": "green",
-        "base": "green"
+        "base": "green",
+        "alert": "red"
        },
        "why": [
-        "62% cloud",
-        "19% chance of snow or rain"
+        "avalanche warning"
        ],
        "temp": 30,
        "chill": 30,
@@ -5233,9 +5290,9 @@
        "summit_wind": 2
       }
      ],
-     "color": "yellow",
+     "color": "red",
      "fact": "LODGE-TUE05-DAY",
-     "nws": "Partly Sunny"
+     "nws": "Slight Chance Snow"
     }
    ],
    "base": 48,
@@ -5251,78 +5308,6 @@
      "date": "2026-12-30",
      "label": "Wednesday, December 30",
      "hours": [
-      {
-       "hour": 5,
-       "color": "red",
-       "parts": {
-        "alert": "red",
-        "precip": "red",
-        "ice": "red",
-        "wind": "green",
-        "gusts": "red",
-        "low_precip": "red",
-        "low_ice": "yellow",
-        "low_wind": "green",
-        "low_gusts": "green"
-       },
-       "why": [
-        "Caltrans now: R2 eastbound, R2 westbound",
-        "blizzard warning",
-        "heavy snow",
-        "ice likely from recent snow or rain",
-        "gusts 62 mph"
-       ],
-       "temp": 31,
-       "chill": 17,
-       "wind": 28,
-       "gust": 62,
-       "clouds": 94,
-       "precip": 91,
-       "liquid": 0.17,
-       "weather": "slight chance of thunderstorms; snow",
-       "frozen": true,
-       "wet12": 2.218,
-       "wet24": 2.51,
-       "low_temp": 40,
-       "low_precip": 66,
-       "low_liquid": 0.1783
-      },
-      {
-       "hour": 6,
-       "color": "red",
-       "parts": {
-        "alert": "red",
-        "precip": "red",
-        "ice": "red",
-        "wind": "green",
-        "gusts": "red",
-        "low_precip": "red",
-        "low_ice": "yellow",
-        "low_wind": "green",
-        "low_gusts": "green"
-       },
-       "why": [
-        "Caltrans now: R2 eastbound, R2 westbound",
-        "blizzard warning",
-        "heavy snow",
-        "ice likely from recent snow or rain",
-        "gusts 62 mph"
-       ],
-       "temp": 30,
-       "chill": 16,
-       "wind": 28,
-       "gust": 62,
-       "clouds": 96,
-       "precip": 93,
-       "liquid": 0.17,
-       "weather": "slight chance of thunderstorms; snow",
-       "frozen": true,
-       "wet12": 2.273,
-       "wet24": 2.677,
-       "low_temp": 40,
-       "low_precip": 80,
-       "low_liquid": 0.1783
-      },
       {
        "hour": 7,
        "color": "red",
@@ -5482,6 +5467,7 @@
         "low_gusts": "red"
        },
        "why": [
+        "Caltrans now: R2 eastbound, R2 westbound",
         "blizzard warning",
         "heavy snow",
         "ice likely from recent snow or rain",
@@ -5517,6 +5503,7 @@
         "low_gusts": "red"
        },
        "why": [
+        "Caltrans now: R2 eastbound, R2 westbound",
         "blizzard warning",
         "heavy snow",
         "ice likely from recent snow or rain",
@@ -10831,6 +10818,70 @@
        "low_temp": 39,
        "low_precip": 56,
        "low_liquid": 0.0317
+      },
+      {
+       "hour": 5,
+       "color": "red",
+       "parts": {
+        "precip": "red",
+        "ice": "red",
+        "wind": "green",
+        "gusts": "green",
+        "low_precip": "yellow",
+        "low_ice": "yellow",
+        "low_wind": "green",
+        "low_gusts": "green"
+       },
+       "why": [
+        "snow that could stick",
+        "ice likely from recent snow or rain"
+       ],
+       "temp": 28,
+       "chill": 19,
+       "wind": 9,
+       "gust": 23,
+       "clouds": 76,
+       "precip": 54,
+       "liquid": 0.0233,
+       "weather": "chance of snow",
+       "frozen": true,
+       "wet12": 0.121,
+       "wet24": 0.146,
+       "low_temp": 38,
+       "low_precip": 56,
+       "low_liquid": 0.0317
+      },
+      {
+       "hour": 6,
+       "color": "red",
+       "parts": {
+        "precip": "red",
+        "ice": "red",
+        "wind": "green",
+        "gusts": "green",
+        "low_precip": "yellow",
+        "low_ice": "yellow",
+        "low_wind": "green",
+        "low_gusts": "green"
+       },
+       "why": [
+        "snow that could stick",
+        "ice likely from recent snow or rain"
+       ],
+       "temp": 28,
+       "chill": 19,
+       "wind": 9,
+       "gust": 23,
+       "clouds": 76,
+       "precip": 54,
+       "liquid": 0.0233,
+       "weather": "chance of snow",
+       "frozen": true,
+       "wet12": 0.14,
+       "wet24": 0.17,
+       "low_temp": 38,
+       "low_precip": 56,
+       "low_liquid": 0.0317
       }
      ],
      "color": "red",
@@ -10850,54 +10901,6 @@
      "date": "2026-12-30",
      "label": "Wednesday, December 30",
      "hours": [
-      {
-       "hour": 5,
-       "color": "yellow",
-       "parts": {
-        "snow": "green",
-        "rain": "green",
-        "wind": "green",
-        "gusts": "green",
-        "alert": "yellow"
-       },
-       "why": [
-        "wind advisory"
-       ],
-       "temp": 55,
-       "chill": null,
-       "wind": 21,
-       "gust": 37,
-       "clouds": 89,
-       "precip": 52,
-       "liquid": 0.025,
-       "weather": "slight chance of thunderstorms; chance of rain",
-       "wet": null,
-       "frozen": false
-      },
-      {
-       "hour": 6,
-       "color": "yellow",
-       "parts": {
-        "snow": "green",
-        "rain": "green",
-        "wind": "green",
-        "gusts": "green",
-        "alert": "yellow"
-       },
-       "why": [
-        "wind advisory"
-       ],
-       "temp": 55,
-       "chill": null,
-       "wind": 22,
-       "gust": 38,
-       "clouds": 89,
-       "precip": 62,
-       "liquid": 0.025,
-       "weather": "slight chance of thunderstorms; rain likely",
-       "wet": null,
-       "frozen": false
-      },
       {
        "hour": 7,
        "color": "yellow",
@@ -11276,7 +11279,7 @@
      ],
      "color": "green",
      "fact": "SF-WED30-DAY",
-     "nws": "Rain"
+     "nws": "Rain and Breezy"
     },
     {
      "date": "2026-12-31",
@@ -14482,6 +14485,48 @@
       },
       {
        "hour": 4,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 52,
+       "chill": null,
+       "wind": 10,
+       "gust": 18,
+       "clouds": 84,
+       "precip": 56,
+       "liquid": 0.025,
+       "weather": "rain likely",
+       "wet": null,
+       "frozen": false
+      },
+      {
+       "hour": 5,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 52,
+       "chill": null,
+       "wind": 10,
+       "gust": 18,
+       "clouds": 84,
+       "precip": 56,
+       "liquid": 0.025,
+       "weather": "rain likely",
+       "wet": null,
+       "frozen": false
+      },
+      {
+       "hour": 6,
        "color": "green",
        "parts": {
         "snow": "green",
