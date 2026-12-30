@@ -1,5 +1,5 @@
 {
- "facts_fetched": "2026-12-30T07:33:26-08:00",
+ "facts_fetched": "2026-12-30T07:34:32-08:00",
  "places": {
   "reno": {
    "days": [
@@ -4649,17 +4649,16 @@
      "hours": [
       {
        "hour": 10,
-       "color": "red",
+       "color": "yellow",
        "parts": {
         "wind": "green",
         "clouds": "yellow",
         "precip": "green",
         "gusts": "green",
-        "base": "green",
-        "alert": "red"
+        "base": "green"
        },
        "why": [
-        "avalanche warning"
+        "40% cloud"
        ],
        "temp": 25,
        "chill": 16,
@@ -4674,17 +4673,16 @@
       },
       {
        "hour": 11,
-       "color": "red",
+       "color": "yellow",
        "parts": {
         "wind": "green",
         "clouds": "yellow",
         "precip": "green",
         "gusts": "green",
-        "base": "green",
-        "alert": "red"
+        "base": "green"
        },
        "why": [
-        "avalanche warning"
+        "40% cloud"
        ],
        "temp": 26,
        "chill": 18,
@@ -4699,17 +4697,16 @@
       },
       {
        "hour": 12,
-       "color": "red",
+       "color": "yellow",
        "parts": {
         "wind": "green",
         "clouds": "yellow",
         "precip": "green",
         "gusts": "green",
-        "base": "green",
-        "alert": "red"
+        "base": "green"
        },
        "why": [
-        "avalanche warning"
+        "40% cloud"
        ],
        "temp": 27,
        "chill": 19,
@@ -4724,18 +4721,15 @@
       },
       {
        "hour": 13,
-       "color": "red",
+       "color": "green",
        "parts": {
         "wind": "green",
         "clouds": "green",
         "precip": "green",
         "gusts": "green",
-        "base": "green",
-        "alert": "red"
+        "base": "green"
        },
-       "why": [
-        "avalanche warning"
-       ],
+       "why": [],
        "temp": 27,
        "chill": 19,
        "wind": 8,
@@ -4749,18 +4743,15 @@
       },
       {
        "hour": 14,
-       "color": "red",
+       "color": "green",
        "parts": {
         "wind": "green",
         "clouds": "green",
         "precip": "green",
         "gusts": "green",
-        "base": "green",
-        "alert": "red"
+        "base": "green"
        },
-       "why": [
-        "avalanche warning"
-       ],
+       "why": [],
        "temp": 27,
        "chill": 19,
        "wind": 8,
@@ -4774,18 +4765,15 @@
       },
       {
        "hour": 15,
-       "color": "red",
+       "color": "green",
        "parts": {
         "wind": "green",
         "clouds": "green",
         "precip": "green",
         "gusts": "green",
-        "base": "green",
-        "alert": "red"
+        "base": "green"
        },
-       "why": [
-        "avalanche warning"
-       ],
+       "why": [],
        "temp": 25,
        "chill": 16,
        "wind": 8,
@@ -4798,7 +4786,7 @@
        "summit_wind": 25
       }
      ],
-     "color": "red",
+     "color": "yellow",
      "fact": "LODGE-SAT02-DAY",
      "nws": "Chance Snow then Mostly Sunny"
     },
@@ -4814,14 +4802,12 @@
         "clouds": "red",
         "precip": "red",
         "gusts": "red",
-        "base": "green",
-        "alert": "red"
+        "base": "green"
        },
        "why": [
         "gusts 49 mph",
         "gray, 92% cloud",
-        "87% chance of snow or rain",
-        "avalanche warning"
+        "87% chance of snow or rain"
        ],
        "temp": 28,
        "chill": 14,
@@ -4842,14 +4828,12 @@
         "clouds": "red",
         "precip": "red",
         "gusts": "red",
-        "base": "green",
-        "alert": "red"
+        "base": "green"
        },
        "why": [
         "gusts 49 mph",
         "gray, 92% cloud",
-        "87% chance of snow or rain",
-        "avalanche warning"
+        "87% chance of snow or rain"
        ],
        "temp": 29,
        "chill": 15,
@@ -4870,14 +4854,12 @@
         "clouds": "red",
         "precip": "red",
         "gusts": "red",
-        "base": "green",
-        "alert": "red"
+        "base": "green"
        },
        "why": [
         "gusts 49 mph",
         "gray, 92% cloud",
-        "87% chance of snow or rain",
-        "avalanche warning"
+        "87% chance of snow or rain"
        ],
        "temp": 29,
        "chill": 15,
@@ -4898,13 +4880,11 @@
         "clouds": "red",
         "precip": "red",
         "gusts": "yellow",
-        "base": "green",
-        "alert": "red"
+        "base": "green"
        },
        "why": [
         "gray, 92% cloud",
-        "87% chance of snow or rain",
-        "avalanche warning"
+        "87% chance of snow or rain"
        ],
        "temp": 29,
        "chill": 17,
@@ -4925,13 +4905,11 @@
         "clouds": "red",
         "precip": "red",
         "gusts": "yellow",
-        "base": "green",
-        "alert": "red"
+        "base": "green"
        },
        "why": [
         "gray, 92% cloud",
-        "87% chance of snow or rain",
-        "avalanche warning"
+        "87% chance of snow or rain"
        ],
        "temp": 28,
        "chill": 16,
@@ -4952,13 +4930,11 @@
         "clouds": "red",
         "precip": "red",
         "gusts": "yellow",
-        "base": "green",
-        "alert": "red"
+        "base": "green"
        },
        "why": [
         "gray, 92% cloud",
-        "87% chance of snow or rain",
-        "avalanche warning"
+        "87% chance of snow or rain"
        ],
        "temp": 28,
        "chill": 16,
@@ -4982,17 +4958,17 @@
      "hours": [
       {
        "hour": 10,
-       "color": "red",
+       "color": "yellow",
        "parts": {
         "wind": "green",
         "clouds": "yellow",
         "precip": "yellow",
         "gusts": "green",
-        "base": "green",
-        "alert": "red"
+        "base": "green"
        },
        "why": [
-        "avalanche warning"
+        "55% cloud",
+        "19% chance of snow or rain"
        ],
        "temp": 25,
        "chill": 16,
@@ -5007,17 +4983,17 @@
       },
       {
        "hour": 11,
-       "color": "red",
+       "color": "yellow",
        "parts": {
         "wind": "green",
         "clouds": "yellow",
         "precip": "yellow",
         "gusts": "green",
-        "base": "green",
-        "alert": "red"
+        "base": "green"
        },
        "why": [
-        "avalanche warning"
+        "55% cloud",
+        "19% chance of snow or rain"
        ],
        "temp": 26,
        "chill": 18,
@@ -5032,17 +5008,17 @@
       },
       {
        "hour": 12,
-       "color": "red",
+       "color": "yellow",
        "parts": {
         "wind": "green",
         "clouds": "yellow",
         "precip": "yellow",
         "gusts": "green",
-        "base": "green",
-        "alert": "red"
+        "base": "green"
        },
        "why": [
-        "avalanche warning"
+        "55% cloud",
+        "19% chance of snow or rain"
        ],
        "temp": 27,
        "chill": 19,
@@ -5057,17 +5033,17 @@
       },
       {
        "hour": 13,
-       "color": "red",
+       "color": "yellow",
        "parts": {
         "wind": "green",
         "clouds": "yellow",
         "precip": "yellow",
         "gusts": "green",
-        "base": "green",
-        "alert": "red"
+        "base": "green"
        },
        "why": [
-        "avalanche warning"
+        "55% cloud",
+        "19% chance of snow or rain"
        ],
        "temp": 28,
        "chill": 23,
@@ -5082,17 +5058,17 @@
       },
       {
        "hour": 14,
-       "color": "red",
+       "color": "yellow",
        "parts": {
         "wind": "green",
         "clouds": "yellow",
         "precip": "yellow",
         "gusts": "green",
-        "base": "green",
-        "alert": "red"
+        "base": "green"
        },
        "why": [
-        "avalanche warning"
+        "55% cloud",
+        "19% chance of snow or rain"
        ],
        "temp": 27,
        "chill": 22,
@@ -5107,17 +5083,17 @@
       },
       {
        "hour": 15,
-       "color": "red",
+       "color": "yellow",
        "parts": {
         "wind": "green",
         "clouds": "yellow",
         "precip": "yellow",
         "gusts": "green",
-        "base": "green",
-        "alert": "red"
+        "base": "green"
        },
        "why": [
-        "avalanche warning"
+        "55% cloud",
+        "19% chance of snow or rain"
        ],
        "temp": 26,
        "chill": 20,
@@ -5131,7 +5107,7 @@
        "summit_wind": 5
       }
      ],
-     "color": "red",
+     "color": "yellow",
      "fact": "LODGE-MON04-DAY",
      "nws": "Chance Snow"
     },
@@ -5141,17 +5117,17 @@
      "hours": [
       {
        "hour": 10,
-       "color": "red",
+       "color": "yellow",
        "parts": {
         "wind": "green",
         "clouds": "yellow",
         "precip": "yellow",
         "gusts": "green",
-        "base": "green",
-        "alert": "red"
+        "base": "green"
        },
        "why": [
-        "avalanche warning"
+        "62% cloud",
+        "19% chance of snow or rain"
        ],
        "temp": 28,
        "chill": 24,
@@ -5166,17 +5142,17 @@
       },
       {
        "hour": 11,
-       "color": "red",
+       "color": "yellow",
        "parts": {
         "wind": "green",
         "clouds": "yellow",
         "precip": "yellow",
         "gusts": "green",
-        "base": "green",
-        "alert": "red"
+        "base": "green"
        },
        "why": [
-        "avalanche warning"
+        "62% cloud",
+        "19% chance of snow or rain"
        ],
        "temp": 29,
        "chill": 25,
@@ -5191,17 +5167,17 @@
       },
       {
        "hour": 12,
-       "color": "red",
+       "color": "yellow",
        "parts": {
         "wind": "green",
         "clouds": "yellow",
         "precip": "yellow",
         "gusts": "green",
-        "base": "green",
-        "alert": "red"
+        "base": "green"
        },
        "why": [
-        "avalanche warning"
+        "62% cloud",
+        "19% chance of snow or rain"
        ],
        "temp": 30,
        "chill": 26,
@@ -5216,17 +5192,17 @@
       },
       {
        "hour": 13,
-       "color": "red",
+       "color": "yellow",
        "parts": {
         "wind": "green",
         "clouds": "yellow",
         "precip": "yellow",
         "gusts": "green",
-        "base": "green",
-        "alert": "red"
+        "base": "green"
        },
        "why": [
-        "avalanche warning"
+        "62% cloud",
+        "19% chance of snow or rain"
        ],
        "temp": 31,
        "chill": 31,
@@ -5241,17 +5217,17 @@
       },
       {
        "hour": 14,
-       "color": "red",
+       "color": "yellow",
        "parts": {
         "wind": "green",
         "clouds": "yellow",
         "precip": "yellow",
         "gusts": "green",
-        "base": "green",
-        "alert": "red"
+        "base": "green"
        },
        "why": [
-        "avalanche warning"
+        "62% cloud",
+        "19% chance of snow or rain"
        ],
        "temp": 31,
        "chill": 31,
@@ -5266,17 +5242,17 @@
       },
       {
        "hour": 15,
-       "color": "red",
+       "color": "yellow",
        "parts": {
         "wind": "green",
         "clouds": "yellow",
         "precip": "yellow",
         "gusts": "green",
-        "base": "green",
-        "alert": "red"
+        "base": "green"
        },
        "why": [
-        "avalanche warning"
+        "62% cloud",
+        "19% chance of snow or rain"
        ],
        "temp": 30,
        "chill": 30,
@@ -5290,7 +5266,7 @@
        "summit_wind": 2
       }
      ],
-     "color": "red",
+     "color": "yellow",
      "fact": "LODGE-TUE05-DAY",
      "nws": "Slight Chance Snow"
     }

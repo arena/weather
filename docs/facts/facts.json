@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-30T07:33:26-08:00",
+ "fetched": "2026-12-30T07:34:32-08:00",
  "resort": {
   "RESORT-NEWSNOW": "TBD",
   "RESORT-STORM": "TBD",
@@ -20,7 +20,7 @@
   "ROAD-I80-WB-CHAINS": "R2: Floriston On-ramp to Eagle Lakes",
   "ROAD-267-CHAINS": "R2 chain controls",
   "ROAD-89-CHAINS": "R2 chain controls",
-  "ROAD-I80-SUMMARY": "As of Wed 7:32 AM PT, I-80 over Donner Pass is open with R2 chain controls in effect — R2 eastbound from Cisco Grove to Floriston On-ramp, R2 westbound from Floriston On-ramp to Eagle Lakes (Caltrans).",
+  "ROAD-I80-SUMMARY": "As of Wed 7:33 AM PT, I-80 over Donner Pass is open with R2 chain controls in effect — R2 eastbound from Cisco Grove to Floriston On-ramp, R2 westbound from Floriston On-ramp to Eagle Lakes (Caltrans).",
   "ROAD-I80-NOTICE1": "Truck chain requirements are maximum for all trucks using Donner Summit. (Truckee, eastbound)",
   "ROAD-I80-NOTICE2": "All single axle drive trucks pulling a set of doubles are being turned around at the chain control camper due to traction problems over Donner Summit. (Truckee, westbound)",
   "ROAD-I80-NOTICE3": "For Eastbound Traffic: Is closed eastbound to single drive axle tractor-semitrailer towing double trailer at Applegate (Placer Co) - Due to snow - Single drive axle tractor-semitrailers towing double trailers are advised to use an alternate route",
@@ -32,7 +32,7 @@
   "ROAD-I80-NOTICE9": "All westbound trucks are required to stop at the brake check area 0.5 mi west of Nyack (Placer Co) - To reduced the risk of brake fires",
   "ROAD-I80-NOTICE10": "A high wind advisory is in effect from the Yolo/Napa Co Line to Reed Ave /in West Sacramento/ - Travel is not recommended for campers, trailers, or permit loads",
   "ROAD-I80-NOTICE11": "A high wind advisory is in effect from the Sacramento/Yolo Line to the Placer/Nevada Co line - Travel is not recommended for campers, trailers, or permit loads",
-  "ROAD-I80-WIND": "No Caltrans high-wind advisory is in effect on I-80 over Donner Summit as of 7:32 AM PT.",
+  "ROAD-I80-WIND": "No Caltrans high-wind advisory is in effect on I-80 over Donner Summit as of 7:33 AM PT.",
   "ROAD-OLD40": "none listed when we last checked, September 8, 2026",
   "ROAD-431": "Unknown"
  },
@@ -63,7 +63,7 @@
    "place": "LODGE",
    "name": "Avalanche Warning",
    "start": null,
-   "end": null
+   "end": "2026-12-31T07:00:00-08:00"
   },
   {
    "id": "ALERT-ROSE-BW",
@@ -77,7 +77,7 @@
    "place": "ROSE",
    "name": "Avalanche Warning",
    "start": null,
-   "end": null
+   "end": "2026-12-31T07:00:00-08:00"
   },
   {
    "id": "ALERT-SUMMIT-BW",
@@ -94,18 +94,18 @@
    "end": "2027-01-02T04:00:00-08:00"
   },
   {
+   "id": "ALERT-DONNER-AW",
+   "place": "DONNER",
+   "name": "Avalanche Warning",
+   "start": null,
+   "end": "2026-12-31T07:00:00-08:00"
+  },
+  {
    "id": "ALERT-DONNER-BW",
    "place": "DONNER",
    "name": "Blizzard Warning",
    "start": null,
    "end": "2027-01-02T04:00:00-08:00"
-  },
-  {
-   "id": "ALERT-DONNER-AW",
-   "place": "DONNER",
-   "name": "Avalanche Warning",
-   "start": null,
-   "end": null
   },
   {
    "id": "ALERT-SF-FW",
