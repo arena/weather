@@ -394,7 +394,7 @@ def render(f,C,rules,rv):
                 sh=sum(night(i) for i in range(a,z)); part=0<sh<z-a; cls=("n " if sh==z-a else "")+("s" if a%4==0 else "")
                 g=f"linear-gradient(90deg,{'var(--n)' if night(a) else 'transparent'} {100*next(i-a for i in range(a,z) if night(i)!=night(a))/(z-a):.1f}%,{'transparent' if night(a) else 'var(--n)'} 0)" if part else ""
                 o+=f'<td class="{cls}" colspan="{z-a}" data-h="{a}" data-z="{z}"'+(f' style="background:{g}"' if g else "")
-                if not x: o+='><span class="x" aria-hidden="true">·</span><span class="sr">not covered</span></td>'; continue
+                if not x: o+='><span class="x" aria-hidden="true">–</span><span class="sr">not covered</span></td>'; continue
                 k,hs=x; own=[h["hour"] for h in hs]; at_=f" (from {hh(own[0])} to {hh(own[-1]+1)})" if len(own)<z-a else ""
                 o+=f' title="{E(rules[p]["short"])}, {hh(a)}{"" if z-a==1 else " to "+hh(z)}: {WORD[k].lower()}{at_}. {E(reasons(p,iso,hs))}">{mark(k,far)}</td>'
             o+="</tr>"
@@ -410,11 +410,11 @@ def render(f,C,rules,rv):
             o+=f'<tr><th scope="row"><a href="#{p}"><span class="big">{E(rules[p]["title"])}</span><span class="tiny">{E(rules[p]["short_title"])}</span></a></th>'
             for iso,n,a,z,x in week(P,first,lambda d,h:fin(p,d,h)):
                 o+=f'<td class="{"n s" if n=="Night" else ""}" data-date="{iso}" data-h="{a}" data-z="{z}"'
-                if not x: o+='><span class="x" aria-hidden="true">·</span><span class="sr">not covered</span></td>'; continue
+                if not x: o+='><span class="x" aria-hidden="true">–</span><span class="sr">not covered</span></td>'; continue
                 k,hs=x; d0,h0=hs[0]; why=reasons(p,d0,[h for d,h in hs if d==d0])
                 o+=f' title="{E(rules[p]["short"])}, {datetime.fromisoformat(iso):%a} {n if n!="Night" else "night"}: {WORD[k].lower()}. {E(why)}">{mark(k,(datetime.fromisoformat(iso).date()-at.date()).days>=FAR)}</td>'
             o+="</tr>"
-        return o+f'</tbody></table><p class="fine why">Each square shows the worst hour of that period. Small gray dots are times already past, or when the ski lifts are closed.</p><p class="fine why">Updated <span id="upd" data-date="{at.date().isoformat()}">{at:%A}</span> at {hh(at.hour).replace(" ",f":{at:%M} ")} from <a href="facts/">weather and road reports</a>. <i>I&rsquo;m not a weather professional, check official NWS info before traveling, please refrain from suing me.</i> <a href="#rules" id="how">How it decides</a> <button id="fresh" type="button"><span aria-hidden="true">↻</span> <span id="fresh-say" role="status">Refresh</span></button></p></section>'
+        return o+f'</tbody></table><p class="fine why">Each square shows the worst hour of that night, morning, or afternoon. Pale squares are further-out forecasts and less certain. A dash means the time has passed or the lifts are closed. The black line is now.</p><p class="fine why">Updated <span id="upd" data-date="{at.date().isoformat()}">{at:%A}</span> at {hh(at.hour).replace(" ",f":{at:%M} ")} from <a href="facts/">weather and road reports</a>. <i>I&rsquo;m not a weather professional, check official NWS info before traveling, please refrain from suing me.</i> <a href="#rules" id="how">How it decides</a> <button id="fresh" type="button"><span aria-hidden="true">↻</span> <span id="fresh-say" role="status">Refresh</span></button></p></section>'
     def top():
         near=[d for d in dates if (datetime.fromisoformat(d).date()-at.date()).days<2]; rest=[d for d in dates if d not in near]
         o="".join(day(n,d) for n,d in enumerate(near))
