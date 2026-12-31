@@ -348,7 +348,7 @@ def check_review(rv,f,C):
             elif c["to"]==old["color"]: e.append(t+": that is already the color")
     return e
 MARK={G:"●",Y:"▲",R:"■"}; WORD={G:"Go",Y:"Unclear",R:"No"}
-INTRO="Weather and road conditions"
+INTRO="Based on weather and road conditions"
 def render(f,C,rules,rv):
     E=lambda s:html.escape(str(s)); hh=lambda h:f"{h%12 or 12} {'am' if h<12 else 'pm'}"; ch={}
     for c in (rv or {}).get("changes",[]):
@@ -377,8 +377,6 @@ def render(f,C,rules,rv):
     def day(n,iso):
         t=datetime.fromisoformat(iso); near={0:"Today",1:"Tomorrow"}.get((t.date()-at.date()).days); far=(t.date()-at.date()).days>=FAR
         o=f'<section class="day" id="d{iso}" data-date="{iso}"><h2><b data-w="{t:%A}" data-d="{t:%B} {t.day}">{near or t.strftime("%A")}</b> <span>{f"{t:%A}, " if near else ""}{t:%B} {t.day}</span></h2>'
-        if caps.get(iso): o+='<div class="cap">'+"".join(f"<p><b>{E(x)}</b></p>" if ":" not in x else f"<p><b>{E(x.split(':',1)[0])}:</b>{E(x.split(':',1)[1])}</p>" for x in caps[iso].split("\n"))+"</div>"
-        if al[iso]: o+='<p class="al"><a href="facts/#alerts">NWS</a>: '+" ".join(f'<span class="a {k}">{E(pl)}: <b>{E(nm)}</b>{" "+E(w) if w else ""}</span>' for k,pl,nm,w in al[iso])+"</p>"
         o+=f'<table class="gl"><thead><tr><td></td>'+"".join(f'<th colspan="4" scope="colgroup"{" class=n" if night(i) else ""}>{hh(i)}</th>' for i in range(0,24,4))+"</tr></thead><tbody>"
         for p,P in C["places"].items():
             o+=f'<tr><th scope="row"><a href="#{p}">{E(rules[p]["short"])}</a></th>'
@@ -390,10 +388,13 @@ def render(f,C,rules,rv):
                 k,hs=x; own=[h["hour"] for h in hs]; at_=f" (from {hh(own[0])} to {hh(own[-1]+1)})" if len(own)<z-a else ""
                 o+=f' title="{E(rules[p]["short"])}, {hh(a)}{"" if z-a==1 else " to "+hh(z)}: {WORD[k].lower()}{at_}. {E(reasons(p,iso,hs))}">{mark(k,far)}</td>'
             o+="</tr>"
-        return o+"</tbody></table></section>"
+        o+="</tbody></table>"
+        if al[iso]: o+='<p class="al"><a href="facts/#alerts">NWS</a>: '+" ".join(f'<span class="a {k}">{E(pl)}: <b>{E(nm)}</b>{" "+E(w) if w else ""}</span>' for k,pl,nm,w in al[iso])+"</p>"
+        if caps.get(iso): o+='<div class="cap">'+"".join(f"<p><b>{E(x)}</b></p>" if ":" not in x else f"<p><b>{E(x.split(':',1)[0])}:</b>{E(x.split(':',1)[1])}</p>" for x in caps[iso].split("\n"))+"</div>"
+        return o+"</section>"
     def ahead():
         first=at.date().isoformat(); ds=[at.date()+timedelta(days=i) for i in range(7)]
-        o='<section class="week" aria-label="The next 7 days"><p class="key"><span class="m g">'+MARK[G]+'</span> go <span class="m y">'+MARK[Y]+'</span> unclear <span class="m r">'+MARK[R]+'</span> no</p><table class="gl wk"><thead><tr><td></td>'+"".join(f'<th colspan="3" scope="colgroup" class="s"><a href="#d{d.isoformat()}">{d:%a} <span>{d.day}</span></a></th>' for d in ds)+"</tr><tr><td></td>"
+        o='<section class="week"><h2><b>This week</b></h2><table class="gl wk"><thead><tr><td></td>'+"".join(f'<th colspan="3" scope="colgroup" class="s"><a href="#d{d.isoformat()}">{d:%a} <span>{d.day}</span></a></th>' for d in ds)+"</tr><tr><td></td>"
         o+="".join(f'<th scope="col" class="{"n s" if n=="Night" else ""}"><span class="big">{n}</span><span class="tiny">{"N" if n=="Night" else n}</span></th>' for _ in ds for n,_,_ in PERIODS)+"</tr></thead><tbody>"
         for p,P in C["places"].items():
             o+=f'<tr><th scope="row"><a href="#{p}"><span class="big">{E(rules[p]["title"])}</span><span class="tiny">{E(rules[p]["short_title"])}</span></a></th>'
@@ -448,12 +449,12 @@ h1{font-size:34px;line-height:1.1;margin:0 0 4px}h2{font-size:22px;margin:36px 0
 .notes{margin-top:30px;border-top:1px solid var(--line);padding-top:6px;font-size:15px}ul{padding:0;list-style:none}li{margin:7px 0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}a{color:inherit}details{margin-top:18px}.rules{margin-top:36px}summary{cursor:pointer;font-weight:700}
 :root{--n:light-dark(#e6e9ec,#262b30)}.day,.week{margin-top:30px}.day h2,.week h2{font-size:16px;font-weight:400;color:var(--mute);margin:0}.day h2 b,.week h2 b{color:var(--ink);font-size:20px;margin-right:4px}.cap{font-size:17px;line-height:1.4;margin:4px 0 0}.cap p{margin:0;max-width:none}.al{font-size:13px;line-height:1.45;margin:4px 0 0;max-width:none;color:var(--mute)}.a{display:inline-block;margin-right:12px}.a b{font-weight:600}.a.warning b{color:var(--r)}.a.advisory b{color:var(--y)}.a.watch b{color:var(--ink)}.a.shore b{font-weight:400}.coarse{margin-top:30px;border-top:1px solid var(--line);padding-top:12px}
 .gl{table-layout:fixed;margin:8px 0 0}.gl thead td,.gl tbody th{width:84px}.gl th,.gl td{border:0;padding:3px 2px;text-align:left}.gl thead th{font-size:12px;font-weight:500;color:var(--mute);padding:4px 3px;border-left:1px solid var(--line)}
-.gl tbody tr{border-top:1px solid var(--line)}.gl tbody th{font-size:15px}.gl tbody td{text-align:center;position:relative}.gl td.s{border-left:1px solid var(--line)}.gl .n,.nk{background:var(--n)}.gl a{text-decoration:none}.gl a:hover{text-decoration:underline}.wk thead th,.wk thead tr:first-child th{text-align:center;border-left:0;padding:3px 0}.wk thead tr:first-child th{font-size:14px;font-weight:700;color:var(--ink)}.wk thead .s,.wk td.s{border-left:1px solid var(--line)}.wk thead th{font-size:11px}.wk .tiny{display:none}.wk thead td,.wk tbody th{width:196px}.intro{font-size:18px;line-height:1.4;margin:4px 0 0;color:var(--mute)}.why{margin:8px 0 0;max-width:none}.week{margin-top:18px}.week .key{margin:0 0 6px;font-size:15px;color:var(--ink)}
+.gl tbody tr{border-top:1px solid var(--line)}.gl tbody th{font-size:15px}.gl tbody td{text-align:center;position:relative}.gl td.s{border-left:1px solid var(--line)}.gl .n,.nk{background:var(--n)}.gl a{text-decoration:none}.gl a:hover{text-decoration:underline}.wk thead th,.wk thead tr:first-child th{text-align:center;border-left:0;padding:3px 0}.wk thead tr:first-child th{font-size:14px;font-weight:700;color:var(--ink)}.wk thead .s,.wk td.s{border-left:1px solid var(--line)}.wk thead th{font-size:11px}.wk .tiny{display:none}.wk thead td,.wk tbody th{width:196px}.intro{font-size:18px;line-height:1.4;margin:4px 0 0;color:var(--mute)}.why{margin:8px 0 0;max-width:none}header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}header .key{flex:none;margin:2px 0 0;font-size:15px;line-height:1.3;color:var(--ink)}header .key li{margin:0 0 4px;white-space:nowrap}header .key .m{margin-right:4px}.day .al{margin-top:8px}.day .cap{margin-top:6px}
 .m{display:block;height:26px;line-height:26px;font-size:11px;text-align:center;border-radius:3px}.m.g{background:#2ea565;color:#06311a}.m.y{background:#f6c344;color:#4a3200}.m.r{background:#d8323f;color:#fff}.m.far.g{background:var(--gb);color:var(--g)}.m.far.y{background:var(--yb);color:var(--y)}.m.far.r{background:var(--rb);color:var(--r)}.x{color:var(--mute);font-weight:700}.gl .past .m{opacity:.35}.gl .now{box-shadow:inset 2px 0 var(--ink),inset -2px 0 var(--ink)}
 .key{color:var(--mute);font-size:14px;margin:10px 0 0;max-width:none}.key .m,.nk{display:inline-block;width:20px;height:18px;line-height:18px;border-radius:3px;font-size:9px}.key>span:not(:first-child){margin-left:12px}.key .x{font-size:18px}.nk{vertical-align:-4px}
 @media(max-width:640px){.gl thead td,.gl tbody th{width:58px}.gl tbody th{font-size:13px;padding-right:0}.gl tbody td{padding:3px 0 3px 1px}.gl td.s{border-left:0}.m{font-size:7px;border-radius:2px}.gl thead th{font-size:11px;padding:4px 1px}.wk thead td,.wk tbody th{width:58px}.wk tbody th{line-height:1.2;white-space:normal}.wk thead th{font-size:8px;letter-spacing:-.2px}.wk thead tr:first-child th{font-size:12px;letter-spacing:0;line-height:1.25}.wk thead a span{display:block;font-weight:500}.wk td.s{border-left:1px solid var(--line)}.wk .big{display:none}.wk .tiny{display:inline}}"""
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Should I go? Reno, Mt. Rose, Donner, SF</title><meta name="description" content="{INTRO}"><meta property="og:title" content="Should I go? Reno, Mt. Rose, Donner, SF"><meta property="og:description" content="{INTRO}"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><style>{css}</style></head><body data-at="{E(f['fetched'])}"><main>
-<h1>Should I go?</h1><p class="intro">{INTRO}</p><p id="old" hidden></p>{warn}
+<header><div><h1>Should I go?</h1><p class="intro">{INTRO}</p></div><ul class="key" aria-label="What the colors mean"><li><span class="m g" aria-hidden="true">{MARK[G]}</span> go</li><li><span class="m y" aria-hidden="true">{MARK[Y]}</span> unclear</li><li><span class="m r" aria-hidden="true">{MARK[R]}</span> no</li></ul></header><p id="old" hidden></p>{warn}
 {ahead()}
 {top()}
 <section class="notes">{note}</section>

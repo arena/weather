@@ -53,7 +53,7 @@ Review file:
 
 ## Captions
 
-One caption sits over each day's table. Strangers scan it, so give each place its own line. In the JSON, put `\n` between lines.
+One caption sits under each day's table, after the alerts. Strangers scan it, so give each place its own line. In the JSON, put `\n` between lines.
 
     Severe storm
     Reno: unclear all day (wet, some snow)
@@ -73,7 +73,7 @@ One caption sits over each day's table. Strangers scan it, so give each place it
 - Name every place that has colored hours, in the order of the table: Reno, Rose, Donner, SF. Join neighbors with the same story: `Rose and Donner`.
 - No full sentences and no advice. No jargon: say `chains required`, not `R2`. Keep a line under 95 characters. Aim for 60.
 - Praise must be earned. `bluebird` needs a clear sky, low wind and mostly green hours. Call San Francisco sunny only when NWS does.
-- Leave out the alerts, which the line below already shows. Do mention chain controls or a hold on I-80 now.
+- Leave out the alerts, which the line above already shows. Do mention chain controls or a hold on I-80 now.
 - From the fifth day on, put `likely` in the headline. Do not promise.
 
 ## Repair
