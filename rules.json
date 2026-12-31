@@ -4,7 +4,7 @@
   "kind": "drive",
   "about": "Is it fine to drive in Reno? Clouds, heat and cold do not matter on dry roads. Light rain is fine.",
   "place": "RENO",
-  "title": "Driving in Reno",
+  "title": "Drive in Reno?",
   "hours": [
    6,
    22
@@ -57,13 +57,14 @@
   "color_hours": [
    0,
    24
-  ]
+  ],
+  "short_title": "Drive Reno?"
  },
  "rose": {
   "kind": "ski",
   "about": "A good ski day: sunny, not too windy, open lifts, solid base. Cold does not matter.",
   "place": "LODGE",
-  "title": "Mt. Rose skiing",
+  "title": "Ski Mt. Rose?",
   "hourly_days": 2,
   "also_show_wind_from": "ROSE",
   "station": "OBS-ROSE",
@@ -115,7 +116,8 @@
    10,
    16
   ],
-  "short": "Mt. Rose"
+  "short": "Mt. Rose",
+  "short_title": "Ski Rose?"
  },
  "donner": {
   "kind": "pass",
@@ -125,7 +127,7 @@
    "SUMMIT": "Summit",
    "BLUE": "Blue Canyon"
   },
-  "title": "Driving over Donner Pass",
+  "title": "Drive over Donner Pass?",
   "hours": [
    6,
    22
@@ -190,13 +192,14 @@
   "color_hours": [
    0,
    24
-  ]
+  ],
+  "short_title": "Drive Donner?"
  },
  "sf": {
   "kind": "drive",
   "about": "Is it fine to drive in San Francisco? Same as Reno, but streets there do not ice up, so there is no ice rule.",
   "place": "SF",
-  "title": "Driving in San Francisco",
+  "title": "Drive in San Francisco?",
   "hours": [
    6,
    22
@@ -234,6 +237,7 @@
   "color_hours": [
    0,
    24
-  ]
+  ],
+  "short_title": "Drive SF?"
  }
 }
