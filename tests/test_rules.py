@@ -36,25 +36,25 @@ class Rules(unittest.TestCase):
 class Review(unittest.TestCase):
     F=dict(fetched="x",ids=["RESORT-NOTE"],resort={}); C=dict(places=dict(rose=dict(days=[dict(date="2027-01-02",hours=[dict(hour=9,color="green"),dict(hour=10,color="red"),dict(hour=11,color="yellow")])])))
     def errs(self,**k):
-        r=dict(facts_fetched="x",verdict="adjusted",captions={"2027-01-02":"Sunny start. Rose: ok by 11am - wind."},changes=[],concerns=[],proposals=[]); r.update(k); return J.check_review(r,self.F,self.C)
+        r=dict(facts_fetched="x",verdict="adjusted",captions={"2027-01-02":"Sunny start\nRose: unclear by 11am (wind)"},changes=[],concerns=[],proposals=[]); r.update(k); return J.check_review(r,self.F,self.C)
     def ch(self,**k): c=dict(place="rose",day="2027-01-02",hours=[9],to="yellow",kind="judgment",why="Resort reports a wind hold",evidence=["RESORT-NOTE"]); c.update(k); return [c]
     def test_ok(self): self.assertEqual(self.errs(verdict="ok"),[]); self.assertEqual(self.errs(changes=self.ch()),[])
     def test_refuses(self):
         for c in(self.ch(evidence=["MADE-UP"]),self.ch(evidence=[]),self.ch(hours=[3]),self.ch(place="reno"),self.ch(hours=[10]),self.ch(hours=[11],to="green"),self.ch(hours=[11],to="green",kind="data_error"),self.ch(to="green"),self.ch(why="")): self.assertTrue(self.errs(changes=c),c)
-        self.assertTrue(self.errs(facts_fetched="old")); self.assertTrue(self.errs(captions={"2027-01-02":"Rose: ok by 11am - wind to 777 mph."})); self.assertTrue(self.errs(verdict="problem")); self.assertTrue(self.errs(verdict="ok",changes=self.ch()))
+        self.assertTrue(self.errs(facts_fetched="old")); self.assertTrue(self.errs(captions={"2027-01-02":"Rose: unclear by 11am (wind to 777 mph)"})); self.assertTrue(self.errs(verdict="problem")); self.assertTrue(self.errs(verdict="ok",changes=self.ch()))
     def test_captions(self):
         d="2027-01-02"
-        for c in(None,{},"text",{d:"Short"},{d:"x"*241},{d:"Rose: ok by 11am - wind.","2027-01-03":"Rose: ok by 11am - wind."}): self.assertTrue(self.errs(captions=c),c)
+        for c in(None,{},"text",{d:"Short"},{d:"Rose: unclear by 11am ("+"x"*300+")"},{d:"Rose: unclear by 11am (wind)","2027-01-03":"Rose: unclear by 11am (wind)"}): self.assertTrue(self.errs(captions=c),c)
     def test_praise_must_be_earned(self):
-        c={"2027-01-02":"Sunny break. Rose: bluebird day."}; self.assertTrue(self.errs(captions=c)); good=dict(places=dict(rose=dict(days=[dict(date="2027-01-02",hours=[dict(hour=h,color="green") for h in(9,10)])])))
+        c={"2027-01-02":"Sunny break\nRose: bluebird day"}; self.assertTrue(self.errs(captions=c)); good=dict(places=dict(rose=dict(days=[dict(date="2027-01-02",hours=[dict(hour=h,color="green") for h in(9,10)])])))
         self.assertEqual(J.check_review(dict(facts_fetched="x",verdict="ok",captions=c,changes=[],concerns=[],proposals=[]),self.F,good),[])
     def test_caption_style(self):
         day=dict(reno=["green","yellow"],rose=["red"]*3,donner=["red"]*3,sf=["green"]*3); err=lambda s:J.caption_errors(s,day)
-        for s in("Severe storm. Reno: good until 5pm, then ok - rain+snow. Rose+Donner: bad all day - snow+wind. SF: good all day - sunny.","Reno: good until 5pm. Rose: bad all day. Donner: bad all day - chains. SF: good."): self.assertEqual(err(s),[],s)
-        tail=" Rose+Donner: bad all day - snow. SF: good all day - sunny."
-        for s in("Heavy snow buries Rose and Donner. SF is fine.","Reno: good all day - dry."+tail,"Reno: bad early - ice."+tail,"Reno: wet with snow."+tail,"Reno: good early."+" Rose+Donner: bad all day - snow.","Reno: good early. Rose+Donner: ok - snow. SF: good all day.","Reno: good early. Reno: ok later."+tail): self.assertTrue(err(s),s)
+        for s in("Severe storm\nReno: good until 5pm, then unclear (rain, snow)\nRose and Donner: bad all day (snow, wind)\nSF: good all day (sunny)","Reno: good until 5pm\nRose: bad all day\nDonner: bad all day (chains required)\nSF: good"): self.assertEqual(err(s),[],s)
+        tail="\nRose and Donner: bad all day (snow)\nSF: good all day (sunny)"; self.assertEqual(err("Reno: good early (dry)"+tail),[])
+        for s in("Heavy snow buries Rose and Donner. SF is fine.","Reno: good all day (dry)"+tail,"Reno: bad early (ice)"+tail,"Reno: wet with snow"+tail,"Reno: good early\nRose and Donner: bad all day (snow)","Reno: good early\nRose and Donner: unclear (snow)\nSF: good all day","Reno: good early\nReno: unclear later"+tail,"Reno: good early - dry"+tail,"Reno: good early (dry+calm)"+tail,"Reno: good early (R2 chains)"+tail,"Reno: ok later (wet)"+tail,"Two\nheadlines\nReno: good early"+tail,"Reno: good early ("+"x"*90+")"+tail): self.assertTrue(err(s),s)
     def test_caption_follows_the_review(self):
-        c={"2027-01-02":"Rose: ok early - wind hold, then bad."}; x=dict(changes=self.ch(),captions=c); self.assertEqual(self.errs(**x),[]); g={"2027-01-02":"Rose: good early - sunny, then bad."}; self.assertEqual(self.errs(captions=g),[]); self.assertTrue(self.errs(changes=self.ch(),captions=g))
+        c={"2027-01-02":"Rose: unclear early (wind hold), then bad"}; x=dict(changes=self.ch(),captions=c); self.assertEqual(self.errs(**x),[]); g={"2027-01-02":"Rose: good early (sunny), then bad"}; self.assertEqual(self.errs(captions=g),[]); self.assertTrue(self.errs(changes=self.ch(),captions=g))
     def test_data_error_can_raise_red_to_yellow(self): self.assertEqual(self.errs(changes=self.ch(hours=[10],kind="data_error")),[])
 class Note(unittest.TestCase):
     P='<div id="mountain-notes" class="report-block mountain-notes"><div class="report-title"><h3>Mountain Notes</h3></div>\n<div class="report-data flexy">\n<div class="flex-cell pad-12">%s</div>\n</div>\n</div><p>Other text</p>'
@@ -164,13 +164,13 @@ class Later(unittest.TestCase):
     def al(self,*a): return J.day_alerts([dict(place=p,name=n,start=s,end=e) for p,n,s,e in a],self.Q,["2027-01-01","2027-01-02","2027-01-03"])
     def test_alerts_by_day(self):
         z="-08:00"; g=self.al(("SUMMIT","Blizzard Warning","2027-01-01T04:00:00"+z,"2027-01-02T04:00:00"+z),("BLUE","Blizzard Warning","2027-01-01T06:00:00"+z,"2027-01-02T04:00:00"+z),("LODGE","Blizzard Warning","2027-01-01T10:00:00"+z,"2027-01-02T04:00:00"+z),("DONNER","Flood Watch",None,None))
-        self.assertEqual(g["2027-01-01"],[("warning","Blizzard Warning","Donner from 4 am, Mt. Rose from 10 am")]); self.assertIn("until 4 am",g["2027-01-02"][0][2]); self.assertEqual(g["2027-01-03"],[])
+        self.assertEqual(g["2027-01-01"],[("warning","Mt. Rose","Blizzard Warning","from 10 am"),("warning","Donner","Blizzard Warning","from 4 am")]); self.assertEqual(g["2027-01-02"],[("warning","Mt. Rose and Donner","Blizzard Warning","until 4 am")]); self.assertEqual(g["2027-01-03"],[])
     def test_shore_alerts_share_one_entry(self):
         g=self.al(("SF","High Surf Warning",None,"2027-01-02T10:00:00-08:00"),("SF","Coastal Flood Watch",None,"2027-01-01T10:00:00-08:00"),("SF","High Wind Warning",None,"2027-01-01T10:00:00-08:00")); self.assertEqual([x[0] for x in g["2027-01-01"]],["warning","shore"])
-    def test_alert_with_no_times(self): g=J.day_alerts(J.bounded([dict(place="LODGE",name="Avalanche Watch",start=None,end=None)],datetime.fromisoformat("2027-01-01T07:30:00-08:00")),self.Q,["2027-01-01","2027-01-02","2027-01-03"]); self.assertEqual([len(g[d]) for d in sorted(g)],[1,1,0]); self.assertEqual(g["2027-01-01"][0][2],"Mt. Rose")
+    def test_alert_with_no_times(self): g=J.day_alerts(J.bounded([dict(place="LODGE",name="Avalanche Watch",start=None,end=None)],datetime.fromisoformat("2027-01-01T07:30:00-08:00")),self.Q,["2027-01-01","2027-01-02","2027-01-03"]); self.assertEqual([len(g[d]) for d in sorted(g)],[1,1,0]); self.assertEqual(g["2027-01-01"][0][1:3],("Mt. Rose","Avalanche Watch"))
     def test_advisory_gives_way_only_where_a_warning_covers_it(self):
         g=self.al(("SUMMIT","Winter Weather Advisory",None,"2027-01-01T04:00:00-08:00"),("RENO","Winter Weather Advisory",None,"2027-01-01T04:00:00-08:00"),("SUMMIT","Blizzard Warning","2027-01-01T04:00:00-08:00","2027-01-02T04:00:00-08:00"))["2027-01-01"]
-        self.assertEqual(g,[("warning","Blizzard Warning","Donner from 4 am"),("advisory","Winter Weather Advisory","Reno until 4 am")])
+        self.assertEqual(g,[("advisory","Reno","Winter Weather Advisory","until 4 am"),("warning","Donner","Blizzard Warning","from 4 am")])
 class Frozen(unittest.TestCase):
     def go(self,temps,wet=(0,),**k):
         from datetime import timedelta

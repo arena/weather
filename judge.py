@@ -200,14 +200,22 @@ def week(P,first,final):
     return o
 SAY={"Reno":"reno","Rose":"rose","Donner":"donner","SF":"sf"}
 def caption_errors(s,day):
-    """Telegraph style: an optional headline, then "Place: verdict when - why." for each place. day: place -> its colors that day."""
-    e=[]; seen=[]; names="|".join(SAY); parts=re.split(rf"((?:{names})(?:\+(?:{names}))*):",s)
-    for who,said in zip(parts[1::2],parts[2::2]):
-        for n in who.split("+"):
+    """One line per place: an optional headline, then "Place: verdict when (why)". day: place -> its colors that day."""
+    e=[]; seen=[]; names="|".join(SAY); L=s.split("\n")
+    if ":" not in L[0]: L=L[1:]
+    if re.search(r" [-\u2013\u2014] ",s): e.append("put the reason in parentheses, not after a dash")
+    if "+" in s: e.append("use a comma or 'and', not a plus sign")
+    if re.search(r"\bR[123]\b",s): e.append("say 'chains required', not the Caltrans level")
+    for x in L:
+        m=re.match(rf"((?:{names})(?:(?:, | and )(?:{names}))*): (.+)$",x)
+        if not m: e.append(f"this line does not start with a place and a colon: {x[:40]!r}"); continue
+        said=m[2]
+        if len(x)>95: e.append(f"the line for {m[1]} is over 95 characters")
+        for n in re.findall(names,m[1]):
             cs=day.get(SAY[n],[]); seen.append(n)
             if not cs: e.append(f"{n} has no colored hours that day"); continue
-            if not re.search(r"\b(good|ok|bad|bluebird)\b",said,re.I): e.append(f"{n} needs a verdict: good, ok or bad")
-            for w,k in(("good",G),("ok",Y),("bad",R)):
+            if not re.search(r"\b(good|unclear|bad|bluebird)\b",said,re.I): e.append(f"{n} needs a verdict: good, unclear or bad")
+            for w,k in(("good",G),("unclear",Y),("bad",R)):
                 if re.search(rf"\b{w}\b",said,re.I) and k not in cs: e.append(f"{n} is called {w}, but has no {k} hour")
                 if re.search(rf"\b{w} all day\b",said,re.I) and set(cs)!={k}: e.append(f"{n} is called {w} all day, but not every hour is {k}")
     miss=[n for n,p in SAY.items() if day.get(p) and n not in seen]
@@ -222,7 +230,7 @@ def days_shown(C):
     ds=sorted(n); return [d for d in ds if d==ds[0] or n[d]>=18]
 SHORE=re.compile(r"Surf|Coastal|Beach|Rip Current")
 def day_alerts(alerts,rules,dates,now=None):
-    """For each day, NWS alerts in few words: (kind, name, places and times). Shore alerts share one entry.
+    """For each day, NWS alerts in few words: (kind, places, name, times), in the order of the table. Shore alerts share one entry.
     A Winter Weather Advisory is left out where a blizzard or winter storm warning covers the same place that day."""
     hh=lambda t:f"{t.hour%12 or 12}{f':{t.minute:02d}' if t.minute else ''} {'am' if t.hour<12 else 'pm'}"; own={pl:q["short"] for q in rules.values() if isinstance(q,dict) for pl in q.get("points",[q["place"]])}; out={}
     for n,iso in enumerate(dates):
@@ -232,14 +240,15 @@ def day_alerts(alerts,rules,dates,now=None):
             s,e=(datetime.fromisoformat(a[k]).replace(tzinfo=None) if a[k] else None for k in("start","end"))
             if (s and s>=d1) or (e and e<=d0): continue
             if s and now and s<=now: s=None
-            nm="Shore alerts" if SHORE.search(a["name"]) else a["name"]; k=(nm,own[a["place"]]); v=(s if s and s>d0 else None,e if e and e<d1 else None)
+            nm="shore alerts" if SHORE.search(a["name"]) else a["name"]; k=(nm,own[a["place"]]); v=(s if s and s>d0 else None,e if e and e<d1 else None)
             m[k]=v if k not in m else (None if None in(m[k][0],v[0]) else min(m[k][0],v[0]),None if None in(m[k][1],v[1]) else max(m[k][1],v[1]))
         for nm,pl in list(m):
             if nm=="Winter Weather Advisory" and any((x,pl) in m for x in("Blizzard Warning","Winter Storm Warning")): del m[nm,pl]
         g={}; order=list(dict.fromkeys(own.values()))
         for (nm,pl),(s,e) in sorted(m.items(),key=lambda x:(x[1][0] or d0,order.index(x[0][1]))): g.setdefault(nm,{}).setdefault(" ".join(x for x in(f"from {hh(s)}" if s else "",f"until {hh(e)}" if e else "") if x),[]).append(pl)
-        kind=lambda nm:"shore" if nm=="Shore alerts" else "warning" if nm.endswith("Warning") else "watch" if nm.endswith("Watch") else "advisory"
-        out[iso]=sorted(((kind(nm),nm,", ".join((", ".join(p)+" "+w).strip() for w,p in v.items())) for nm,v in g.items()),key=lambda x:("warning","advisory","watch","shore").index(x[0]))
+        kind=lambda nm:"shore" if nm=="shore alerts" else "warning" if nm.endswith("Warning") else "watch" if nm.endswith("Watch") else "advisory"
+        rank=("warning","advisory","watch","shore"); say=lambda p:p[0] if len(p)==1 else ", ".join(p[:-1])+" and "+p[-1]
+        out[iso]=[(k,say(p),nm,w) for _,_,k,p,nm,w in sorted((order.index(p[0]),rank.index(kind(nm)),kind(nm),sorted(p,key=order.index),nm,w) for nm,v in g.items() for w,q in v.items() for p in [sorted(q,key=order.index)])]
     return out
 def colors(f,H,rules,liquid,temps):
     def ice(pl,w): return frozen(liquid[pl],temps[pl],w["liquid_inches"],w["past_hours"],w["frozen_until_above"],w.get("frozen_at_most_hours"))
@@ -315,7 +324,7 @@ def check_review(rv,f,C):
     final=lambda p,d:[new.get((p,d,h),x["color"]) for h,x in byd.get(p,{}).get(d,{}).items()]   # Captions describe the colors after the review.
     if not isinstance(cap,dict) or sorted(cap)!=want: e.append(f"captions must have one entry for each of these days: {', '.join(want)}"); cap={}
     for d,x in cap.items():
-        if not isinstance(x,str) or not 15<=len(x)<=240: e.append(f"caption {d} must be 15 to 240 characters"); continue
+        if not isinstance(x,str) or not 15<=len(x)<=320: e.append(f"caption {d} must be 15 to 320 characters"); continue
         e+=[f"caption {d}: {m}" for m in caption_errors(x,{p:final(p,d) for p in SAY.values()})]
     for k in("changes","concerns","proposals"):
         if not isinstance(rv.get(k),list): e.append(f"{k} must be a list")
@@ -338,7 +347,7 @@ def check_review(rv,f,C):
             elif RANK[c["to"]]<RANK[old["color"]] and (c["kind"]!="data_error" or c["to"]==G): e.append(t+": a color may be raised only to yellow, and only for a data_error")
             elif c["to"]==old["color"]: e.append(t+": that is already the color")
     return e
-MARK={G:"●",Y:"▲",R:"■"}; WORD={G:"Go",Y:"Your call",R:"No"}
+MARK={G:"●",Y:"▲",R:"■"}; WORD={G:"Go",Y:"Unclear",R:"No"}
 INTRO="Four questions a Northern California local asks every day, answered for the next 7 days."
 def render(f,C,rules,rv):
     E=lambda s:html.escape(str(s)); hh=lambda h:f"{h%12 or 12} {'am' if h<12 else 'pm'}"; ch={}
@@ -368,8 +377,8 @@ def render(f,C,rules,rv):
     def day(n,iso):
         t=datetime.fromisoformat(iso); near={0:"Today",1:"Tomorrow"}.get((t.date()-at.date()).days); far=(t.date()-at.date()).days>=FAR
         o=f'<section class="day" id="d{iso}" data-date="{iso}"><h2><b data-w="{t:%A}" data-d="{t:%B} {t.day}">{near or t.strftime("%A")}</b> <span>{f"{t:%A}, " if near else ""}{t:%B} {t.day}</span></h2>'
-        if caps.get(iso): o+=f'<p class="cap">{E(caps[iso])}</p>'
-        if al[iso]: o+='<p class="al"><a href="facts/#alerts">NWS</a>: '+" · ".join(f'<span class="a {k}"><b>{E(nm)}</b> {E(w)}</span>' for k,nm,w in al[iso])+"</p>"
+        if caps.get(iso): o+='<div class="cap">'+"".join(f"<p><b>{E(x)}</b></p>" if ":" not in x else f"<p><b>{E(x.split(':',1)[0])}:</b>{E(x.split(':',1)[1])}</p>" for x in caps[iso].split("\n"))+"</div>"
+        if al[iso]: o+='<p class="al"><a href="facts/#alerts">NWS</a>: '+" ".join(f'<span class="a {k}">{E(pl)}: <b>{E(nm)}</b>{" "+E(w) if w else ""}</span>' for k,pl,nm,w in al[iso])+"</p>"
         o+=f'<table class="gl"><thead><tr><td></td>'+"".join(f'<th colspan="4" scope="colgroup"{" class=n" if night(i) else ""}>{hh(i)}</th>' for i in range(0,24,4))+"</tr></thead><tbody>"
         for p,P in C["places"].items():
             o+=f'<tr><th scope="row"><a href="#{p}">{E(rules[p]["short"])}</a></th>'
@@ -384,7 +393,7 @@ def render(f,C,rules,rv):
         return o+"</tbody></table></section>"
     def ahead():
         first=at.date().isoformat(); ds=[at.date()+timedelta(days=i) for i in range(7)]
-        o='<section class="week" aria-label="The next 7 days"><p class="key"><span class="m g">'+MARK[G]+'</span> go <span class="m y">'+MARK[Y]+'</span> your call <span class="m r">'+MARK[R]+'</span> no</p><table class="gl wk"><thead><tr><td></td>'+"".join(f'<th colspan="3" scope="colgroup" class="s"><a href="#d{d.isoformat()}">{d:%a} <span>{d.day}</span></a></th>' for d in ds)+"</tr><tr><td></td>"
+        o='<section class="week" aria-label="The next 7 days"><p class="key"><span class="m g">'+MARK[G]+'</span> go <span class="m y">'+MARK[Y]+'</span> unclear <span class="m r">'+MARK[R]+'</span> no</p><table class="gl wk"><thead><tr><td></td>'+"".join(f'<th colspan="3" scope="colgroup" class="s"><a href="#d{d.isoformat()}">{d:%a} <span>{d.day}</span></a></th>' for d in ds)+"</tr><tr><td></td>"
         o+="".join(f'<th scope="col" class="{"n s" if n=="Night" else ""}"><span class="big">{n}</span><span class="tiny">{"N" if n=="Night" else n}</span></th>' for _ in ds for n,_,_ in PERIODS)+"</tr></thead><tbody>"
         for p,P in C["places"].items():
             o+=f'<tr><th scope="row"><a href="#{p}"><span class="big">{E(rules[p]["title"])}</span><span class="tiny">{E(rules[p]["short_title"])}</span></a></th>'
@@ -417,7 +426,7 @@ def render(f,C,rules,rv):
         if rv["concerns"] or rv["proposals"]: note+="<ul>"+"".join(f"<li>{E(x)}</li>" for x in rv["concerns"])+"".join(f"<li>Suggested rule change: {E(x)}</li>" for x in rv["proposals"])+"</ul>"
     else: note='<p class="by">Colors come from the rules alone. Claude has not reviewed this run, so the days have no captions yet.</p>'
     when=at.strftime("%A, %B ")+f"{at.day}, "+at.strftime("%I:%M %p").lstrip("0").lower()
-    q=rules["rose"]; B=q["base_inches"]; tr=lambda *c:"<tr><th scope=row>"+c[0]+"</th>"+"".join(f"<td>{x}</td>" for x in c[1:])+"</tr>"; hd="<thead><tr><th></th><th>Go</th><th>Your call</th><th>No</th></tr></thead>"
+    q=rules["rose"]; B=q["base_inches"]; tr=lambda *c:"<tr><th scope=row>"+c[0]+"</th>"+"".join(f"<td>{x}</td>" for x in c[1:])+"</tr>"; hd="<thead><tr><th></th><th>Go</th><th>Unclear</th><th>No</th></tr></thead>"
     rose="".join(tr(E(x["label"]),f"{x['green_max']}{'%' if x['unit']=='%' else ' mph'} or less",f"{x['green_max']+1} to {x['red_min']-1}",f"{x['red_min']} or more") for x in q["limits"].values())+tr("Base depth",f"{B['green_min']} in or more",f"{B['red_below']} to {B['green_min']-1}",f"Under {B['red_below']}")+tr("Core lifts","All open or scheduled","Some closed or unknown","All closed")
     def drive(n):
         w,g=n["limits"]["wind"],n["limits"]["gusts"]; k=n["snow"]; hr=n["heavy_rain_inches_per_hour"]; I=n.get("ice_temp"); W=n.get("wet_road")
@@ -437,7 +446,7 @@ h1{font-size:34px;line-height:1.1;margin:0 0 4px}h2{font-size:22px;margin:36px 0
 .bad,#old{background:var(--rb);color:var(--r);font-weight:700;padding:10px 14px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center}th{font-weight:600;font-size:14px;white-space:nowrap}th[scope=row]{text-align:left}
 .green{color:var(--g);background:var(--gb)}.yellow{color:var(--y);background:var(--yb)}.red{color:var(--r);background:var(--rb)}.c{position:relative;display:inline-block;min-width:30px;padding:2px 6px;border-radius:5px;text-align:center;font-weight:700}.hr th[scope=row]{position:sticky;left:0;background:var(--bg);z-index:1}h3{font-size:16px;margin:18px 0 4px}
 .notes{margin-top:30px;border-top:1px solid var(--line);padding-top:6px;font-size:15px}ul{padding:0;list-style:none}li{margin:7px 0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}a{color:inherit}details{margin-top:18px}.rules{margin-top:36px}summary{cursor:pointer;font-weight:700}
-:root{--n:light-dark(#e6e9ec,#262b30)}.day,.week{margin-top:30px}.day h2,.week h2{font-size:16px;font-weight:400;color:var(--mute);margin:0}.day h2 b,.week h2 b{color:var(--ink);font-size:20px;margin-right:4px}.cap{font-size:17px;line-height:1.4;margin:3px 0 0}.al{font-size:13px;line-height:1.45;margin:4px 0 0;max-width:none;color:var(--mute)}.a b{font-weight:600}.a.warning b{color:var(--r)}.a.advisory b{color:var(--y)}.a.watch b{color:var(--ink)}.a.shore b{font-weight:400}.coarse{margin-top:30px;border-top:1px solid var(--line);padding-top:12px}
+:root{--n:light-dark(#e6e9ec,#262b30)}.day,.week{margin-top:30px}.day h2,.week h2{font-size:16px;font-weight:400;color:var(--mute);margin:0}.day h2 b,.week h2 b{color:var(--ink);font-size:20px;margin-right:4px}.cap{font-size:17px;line-height:1.4;margin:4px 0 0}.cap p{margin:0;max-width:none}.al{font-size:13px;line-height:1.45;margin:4px 0 0;max-width:none;color:var(--mute)}.a{display:inline-block;margin-right:12px}.a b{font-weight:600}.a.warning b{color:var(--r)}.a.advisory b{color:var(--y)}.a.watch b{color:var(--ink)}.a.shore b{font-weight:400}.coarse{margin-top:30px;border-top:1px solid var(--line);padding-top:12px}
 .gl{table-layout:fixed;margin:8px 0 0}.gl thead td,.gl tbody th{width:84px}.gl th,.gl td{border:0;padding:3px 2px;text-align:left}.gl thead th{font-size:12px;font-weight:500;color:var(--mute);padding:4px 3px;border-left:1px solid var(--line)}
 .gl tbody tr{border-top:1px solid var(--line)}.gl tbody th{font-size:15px}.gl tbody td{text-align:center;position:relative}.gl td.s{border-left:1px solid var(--line)}.gl .n,.nk{background:var(--n)}.gl a{text-decoration:none}.gl a:hover{text-decoration:underline}.wk thead th,.wk thead tr:first-child th{text-align:center;border-left:0;padding:3px 0}.wk thead tr:first-child th{font-size:14px;font-weight:700;color:var(--ink)}.wk thead .s,.wk td.s{border-left:1px solid var(--line)}.wk thead th{font-size:11px}.wk .tiny{display:none}.wk thead td,.wk tbody th{width:196px}.intro{font-size:18px;line-height:1.4;margin:4px 0 0;color:var(--mute)}.why{margin:8px 0 0;max-width:none}.week{margin-top:18px}.week .key{margin:0 0 6px;font-size:15px;color:var(--ink)}
 .m{display:block;height:26px;line-height:26px;font-size:11px;text-align:center;border-radius:3px}.m.g{background:#2ea565;color:#06311a}.m.y{background:#f6c344;color:#4a3200}.m.r{background:#d8323f;color:#fff}.m.far.g{background:var(--gb);color:var(--g)}.m.far.y{background:var(--yb);color:var(--y)}.m.far.r{background:var(--rb);color:var(--r)}.x{color:var(--mute);font-weight:700}.gl .past .m{opacity:.35}.gl .now{box-shadow:inset 2px 0 var(--ink),inset -2px 0 var(--ink)}

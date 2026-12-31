@@ -37,7 +37,7 @@ Review file:
 
     {"facts_fetched": "copied from docs/colors.json",
      "verdict": "ok | adjusted | fixed | problem",
-     "captions": {"2027-01-02": "Likely a sunny break. Reno: bad until 10am - ice, then good. Rose: bluebird day. Donner: bad all day - ice. SF: good all day - sunny."},
+     "captions": {"2027-01-02": "Sunny break\nReno: bad until 10am (ice), then good (sunny)\nRose: bluebird day\nDonner: bad all day (ice)\nSF: good all day (sunny)"},
      "changes": [{"place": "rose", "day": "2027-01-02", "hours": [10, 11], "to": "yellow", "kind": "judgment", "why": "Resort reports a wind hold", "evidence": ["RESORT-NOTE"]}],
      "concerns": ["Anything the owner should know is doubtful"],
      "proposals": ["A limit you would change, with the days that show why"]}
@@ -53,19 +53,25 @@ Review file:
 
 ## Captions
 
-One caption sits over each day's table. Write it like a telegram: what is going on, then a verdict for each place, then why.
+One caption sits over each day's table. Strangers scan it, so give each place its own line. In the JSON, put `\n` between lines.
 
-    Headline. Place: verdict when - why. Place: verdict when - why.
+    Severe storm
+    Reno: unclear all day (wet, some snow)
+    Rose and Donner: bad all day (snow, wind, chains required on I-80)
+    SF: good after 4am (light rain)
 
-    Severe storm. Reno: ok all day - wet, some snow. Rose+Donner: bad all day - snow+wind. SF: good after 4am - light rain.
-    Sunny break. Reno: bad until 10am - ice, then good. Rose: bluebird day. Donner: good all day - clean+dry. SF: good all day - sunny+mild.
+    Sunny break
+    Reno: bad until 10am (ice), then good (sunny)
+    Rose: bluebird day (fresh snow, light wind)
+    Donner: good all day (clean, dry)
+    SF: good all day (sunny, mild)
 
-- **Headline:** two to five words on the big picture, good or bad. Leave it out if there is none.
-- **Verdict:** `good` is green, `ok` is yellow, `bad` is red. The words must match the squares, and the script checks. For a great ski day write `bluebird day`.
-- **When:** `all day`, `until 5pm`, `after 4am`, `4-10am`. Give the turn if there is one: `good until 7pm, then ok - rain+snow`.
-- **Why:** one to three words, such as `ice`, `snow+wind`, `light rain`, `sunny`. A good day gets a why too.
-- Name every place that has colored hours, in the order of the table: Reno, Rose, Donner, SF. Join neighbors with the same story: `Rose+Donner`.
-- No full sentences, no advice, no scene setting. Aim for 150 characters. The limit is 240.
+- **Headline:** the first line, two to five words on the big picture, good or bad. No colon. Leave it out if there is none.
+- **Verdict:** `good` is green, `unclear` is yellow, `bad` is red. The words must match the squares, and the script checks. For a great ski day write `bluebird day`.
+- **When:** `all day`, `until 5pm`, `after 4am`, `4-10am`. Give the turn if there is one: `good until 7pm, then unclear (rain, snow)`.
+- **Why:** one to three short reasons in parentheses, with commas between them. A good day gets a reason too. No dashes and no plus signs.
+- Name every place that has colored hours, in the order of the table: Reno, Rose, Donner, SF. Join neighbors with the same story: `Rose and Donner`.
+- No full sentences and no advice. No jargon: say `chains required`, not `R2`. Keep a line under 95 characters. Aim for 60.
 - Praise must be earned. `bluebird` needs a clear sky, low wind and mostly green hours. Call San Francisco sunny only when NWS does.
 - Leave out the alerts, which the line below already shows. Do mention chain controls or a hold on I-80 now.
 - From the fifth day on, put `likely` in the headline. Do not promise.
