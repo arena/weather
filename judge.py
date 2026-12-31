@@ -348,7 +348,7 @@ def check_review(rv,f,C):
             elif c["to"]==old["color"]: e.append(t+": that is already the color")
     return e
 MARK={G:"●",Y:"▲",R:"■"}; WORD={G:"Go",Y:"Unclear",R:"No"}
-INTRO="Four questions a Northern California local asks every day, answered for the next 7 days."
+INTRO="Four questions a Tahoe-area local asks every day, answered for the next 7 days."
 def render(f,C,rules,rv):
     E=lambda s:html.escape(str(s)); hh=lambda h:f"{h%12 or 12} {'am' if h<12 else 'pm'}"; ch={}
     for c in (rv or {}).get("changes",[]):
