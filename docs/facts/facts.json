@@ -1,20 +1,19 @@
 {
- "fetched": "2026-12-31T09:07:55-08:00",
+ "fetched": "2026-12-31T13:11:11-08:00",
  "resort": {
   "RESORT-NEWSNOW": "26-28 in",
   "RESORT-STORM": "53-58 in",
   "RESORT-BASE": "64 in-80 in",
   "RESORT-SEASON": "178-208 in",
   "RESORT-SKY": "Snowing Heavily",
-  "RESORT-TEMP": "21°F",
+  "RESORT-TEMP": "22°F",
   "RESORT-WIND": "SW 15 – 20",
-  "RESORT-LIFTS-OPEN": "Magic",
-  "RESORT-LIFTS-DELAY": "Northwest Express, Zephyr Express, Lakeview Express, Wizard, Galena",
-  "RESORT-LIFTS-CLOSED": "Chuter",
+  "RESORT-LIFTS-OPEN": "Northwest Express, Lakeview Express, Wizard, Magic",
+  "RESORT-LIFTS-CLOSED": "Zephyr Express, Chuter, Galena",
   "RESORT-CHUTES": "Closed",
   "RESORT-PARKS": "Unknown",
-  "RESORT-PARKING": "Main Lot: Open; Winters Creek: Caution",
-  "RESORT-NOTE": "All parking at Main Lodge. Slide access road is being cleared. Delayed"
+  "RESORT-PARKING": "Main Lot: Caution; Winters Creek: Closed",
+  "RESORT-NOTE": "Check NVROADS.COM for the latest road conditions and requirements. Zephyr and Galena"
  },
  "roads": {
   "ROAD-I80-STATUS": "Open — chains required both directions",
@@ -22,10 +21,17 @@
   "ROAD-I80-WB-CHAINS": "R2: Floriston On-ramp to Alta",
   "ROAD-267-CHAINS": "R2 chain controls",
   "ROAD-89-CHAINS": "R2 chain controls",
-  "ROAD-I80-SUMMARY": "As of Thu 9:06 AM PT, I-80 over Donner Pass is open with R2 chain controls in effect — R2 eastbound from Alta to Floriston On-ramp, R2 westbound from Floriston On-ramp to Alta (Caltrans).",
+  "ROAD-I80-SUMMARY": "As of Thu 1:09 PM PT, I-80 over Donner Pass is open with R2 chain controls in effect — R2 eastbound from Alta to Floriston On-ramp, R2 westbound from Floriston On-ramp to Alta (Caltrans).",
   "ROAD-I80-NOTICE1": "Truck chain requirements are maximum for all trucks using Donner Summit. (Truckee, eastbound)",
   "ROAD-I80-NOTICE2": "All truck trailer combinations are being turned around at the chain control camper due to traction problems over Donner Summit. (Applegate, eastbound)",
-  "ROAD-I80-WIND": "No Caltrans high-wind advisory is in effect on I-80 over Donner Summit as of 9:06 AM PT.",
+  "ROAD-I80-NOTICE3": "Is closed eastbound to all tractor-semitrailer combinations from Applegate (Placer Co) to the Nevada State Line - Due to traction concerns",
+  "ROAD-I80-NOTICE4": "For Eastbound Traffic: Chains are required on all vehicles except 4-wheel-drive vehicles with snow tires on all 4 wheels from 3.4 mi east of Gold Run (Placer Co) to the Nevada State Line",
+  "ROAD-I80-NOTICE5": "Eastbound trucks are being screened at Applegate (Placer Co) - Drivers must have maximum chains in their possession in order to proceed - Permit loads are prohibited",
+  "ROAD-I80-NOTICE6": "For Westbound Traffic: Chains are required on all vehicles except 4-wheel-drive vehicles with snow tires on all 4 wheels from the Nevada State line to 3.4 mi east of Gold Run (Placer Co)",
+  "ROAD-I80-NOTICE7": "Westbound trucks are being screened 5 mi west of Reno /at Mogul/ (Washoe Co) - Drivers must have maximum chains in their possession in order to proceed - Permit loads are prohibited",
+  "ROAD-I80-NOTICE8": "Please research chain control locations as Caltrans is currently working to update chain control descriptions for consistency with quickmap.dot.ca.gov",
+  "ROAD-I80-NOTICE9": "All westbound trucks are required to stop at the brake check area 0.5 mi west of Nyack (Placer Co) - To reduced the risk of brake fires",
+  "ROAD-I80-WIND": "No Caltrans high-wind advisory is in effect on I-80 over Donner Summit as of 1:09 PM PT.",
   "ROAD-OLD40": "none listed when we last checked, September 8, 2026",
   "ROAD-431": "Unknown"
  },
@@ -38,18 +44,18 @@
    "end": "2027-01-01T16:00:00-08:00"
   },
   {
-   "id": "ALERT-LODGE-AW",
-   "place": "LODGE",
-   "name": "Avalanche Warning",
-   "start": null,
-   "end": "2027-01-01T04:00:00-08:00"
-  },
-  {
    "id": "ALERT-LODGE-BW",
    "place": "LODGE",
    "name": "Blizzard Warning",
    "start": null,
    "end": "2027-01-02T04:00:00-08:00"
+  },
+  {
+   "id": "ALERT-LODGE-AW",
+   "place": "LODGE",
+   "name": "Avalanche Warning",
+   "start": null,
+   "end": "2027-01-01T04:00:00-08:00"
   },
   {
    "id": "ALERT-ROSE-BW",
@@ -104,15 +110,8 @@
    "id": "ALERT-SF-HSW",
    "place": "SF",
    "name": "High Surf Warning",
-   "start": "2026-12-31T10:00:00-08:00",
-   "end": "2027-01-01T10:00:00-08:00"
-  },
-  {
-   "id": "ALERT-SF-HSA",
-   "place": "SF",
-   "name": "High Surf Advisory",
    "start": null,
-   "end": "2026-12-31T10:00:00-08:00"
+   "end": "2027-01-01T10:00:00-08:00"
   },
   {
    "id": "ALERT-SF-CFA",
@@ -125,55 +124,55 @@
  "stations": {
   "OBS-RENO": {
    "station": "EW6216 RENO (E6216), 4,698 ft",
-   "temp": "32°F",
-   "wind": "ENE 0 mph",
-   "read_at": "Thu Dec 31 8:56 am",
+   "temp": "34°F",
+   "wind": "SSW 0 mph",
+   "read_at": "Thu Dec 31 12:56 pm",
    "flag": "None"
   },
   "OBS-LODGE": {
    "station": "SLIDE MOUNTAIN (SLIDE), 9,650 ft",
-   "temp": "20°F",
+   "temp": "22°F",
    "wind": "SE 8 mph",
-   "read_at": "Thu Dec 31 8:20 am",
+   "read_at": "Thu Dec 31 12:10 pm",
    "flag": "Station is 1,786 ft above the forecast point"
   },
   "OBS-ROSE": {
    "station": "SLIDE MOUNTAIN (SLIDE), 9,650 ft",
-   "temp": "20°F",
+   "temp": "22°F",
    "wind": "SE 8 mph",
-   "read_at": "Thu Dec 31 8:20 am",
+   "read_at": "Thu Dec 31 12:10 pm",
    "flag": "None"
   },
   "OBS-SUMMIT": {
    "station": "HELL HOLE (HLLC1), 5,240 ft",
-   "temp": "32°F",
-   "wind": "SW 5 mph",
-   "read_at": "Thu Dec 31 8:09 am",
+   "temp": "31°F",
+   "wind": "W 5 mph",
+   "read_at": "Thu Dec 31 12:09 pm",
    "flag": "Station is 1,955 ft below the forecast point"
   },
   "OBS-BLUE": {
    "station": "Emigrant Gap, Blue Canyon Nyack Airport (KBLU), 5,282 ft",
    "temp": "30°F",
-   "wind": "S 12 mph",
-   "read_at": "Thu Dec 31 8:52 am",
+   "wind": "SW 12 mph",
+   "read_at": "Thu Dec 31 12:52 pm",
    "flag": "None"
   },
   "OBS-DONNER": {
    "station": "TAHOE DONNER (TADC1), 7,399 ft",
-   "temp": "24°F",
-   "wind": "SSW 19 mph",
-   "read_at": "Thu Dec 31 8:33 am",
+   "temp": "25°F",
+   "wind": "SSW 13 mph",
+   "read_at": "Thu Dec 31 12:33 pm",
    "flag": "Station is 962 ft above the forecast point"
   },
   "OBS-SF": {
    "station": "SAN FRANCISCO DOWNTOWN (SFOC1), 150 ft",
-   "temp": "54°F",
+   "temp": "55°F",
    "wind": "Not given",
-   "read_at": "Thu Dec 31 8:43 am",
+   "read_at": "Thu Dec 31 12:43 pm",
    "flag": "None"
   }
  },
- "resort_updated": "Thu Dec 31 9:07 am",
+ "resort_updated": "Thu Dec 31 1:09 pm",
  "days": {
   "RENO-THU31-DAY": {
    "high_or_low": "High 41",
@@ -181,62 +180,62 @@
    "weather": "Rain/Snow"
   },
   "RENO-THU31-NIGHT": {
-   "high_or_low": "Low 24",
-   "new": "Snow: less than a half inch",
+   "high_or_low": "Low 22",
+   "new": "Snow: less than one inch",
    "weather": "Chance Snow then Snow Likely"
   },
   "RENO-FRI01-DAY": {
    "high_or_low": "High 37",
-   "new": "Snow: less than one inch",
-   "weather": "Snow then Rain/Snow"
+   "new": "Snow: 1 to 2 inches",
+   "weather": "Snow"
   },
   "RENO-FRI01-NIGHT": {
-   "high_or_low": "Low 24",
+   "high_or_low": "Low 22",
    "new": "Snow: less than a half inch",
-   "weather": "Snow Likely then Chance Snow"
+   "weather": "Chance Snow"
   },
   "RENO-SAT02-DAY": {
-   "high_or_low": "High 39",
+   "high_or_low": "High 38",
    "new": "Not given",
    "weather": "Mostly Sunny"
   },
   "RENO-SAT02-NIGHT": {
    "high_or_low": "Low 21",
-   "new": "Snow: less than a half inch",
-   "weather": "Partly Cloudy then Snow Likely"
+   "new": "Not given",
+   "weather": "Increasing Clouds"
   },
   "RENO-SUN03-DAY": {
-   "high_or_low": "High 43",
-   "new": "Snow: less than a half inch",
-   "weather": "Snow then Rain/Snow"
+   "high_or_low": "High 44",
+   "new": "Snow: less than one inch",
+   "weather": "Rain/Snow"
   },
   "RENO-SUN03-NIGHT": {
    "high_or_low": "Low 25",
    "new": "Not given",
-   "weather": "Chance Rain/Snow then Mostly Cloudy"
+   "weather": "Chance Rain/Snow then Slight Chance Snow"
   },
   "RENO-MON04-DAY": {
-   "high_or_low": "High 41",
+   "high_or_low": "High 44",
    "new": "Not given",
-   "weather": "Partly Sunny"
+   "weather": "Chance Rain/Snow"
   },
   "RENO-MON04-NIGHT": {
-   "high_or_low": "Low 26",
+   "high_or_low": "Low 29",
    "new": "Not given",
    "weather": "Chance Rain/Snow"
   },
   "RENO-TUE05-DAY": {
-   "high_or_low": "High 45",
+   "high_or_low": "High 48",
    "new": "Not given",
-   "weather": "Chance Rain/Snow then Chance Rain"
+   "weather": "Rain/Snow Likely then Rain Likely"
   },
   "RENO-TUE05-NIGHT": {
-   "high_or_low": "Low 32",
+   "high_or_low": "Low 34",
    "new": "Not given",
-   "weather": "Chance Rain"
+   "weather": "Rain Likely"
   },
   "RENO-WED06-DAY": {
-   "high_or_low": "High 48",
+   "high_or_low": "High 49",
    "new": "Not given",
    "weather": "Chance Rain"
   },
@@ -253,32 +252,32 @@
   "LODGE-THU31-DAY": {
    "high_or_low": "High 29",
    "new": "Not given",
-   "weather": "Heavy Snow and Breezy"
+   "weather": "Snow"
   },
   "LODGE-THU31-NIGHT": {
-   "high_or_low": "Low 19",
-   "new": "Snow: less than one inch",
-   "weather": "Snow Likely"
+   "high_or_low": "Low 17",
+   "new": "Snow: around an inch",
+   "weather": "Chance Snow then Snow"
   },
   "LODGE-FRI01-DAY": {
    "high_or_low": "High 24",
-   "new": "Snow: 3 to 5 inches",
+   "new": "Snow: 2 to 4 inches",
    "weather": "Snow"
   },
   "LODGE-FRI01-NIGHT": {
-   "high_or_low": "Low 18",
-   "new": "Snow: 1 to 3 inches",
-   "weather": "Snow Likely"
+   "high_or_low": "Low 17",
+   "new": "Snow: around an inch",
+   "weather": "Chance Snow"
   },
   "LODGE-SAT02-DAY": {
-   "high_or_low": "High 27",
+   "high_or_low": "High 26",
    "new": "Not given",
-   "weather": "Slight Chance Snow then Sunny"
+   "weather": "Mostly Sunny"
   },
   "LODGE-SAT02-NIGHT": {
    "high_or_low": "Low 17",
-   "new": "Not given",
-   "weather": "Slight Chance Snow and Breezy"
+   "new": "Snow: 1 to 3 inches",
+   "weather": "Slight Chance Snow and Breezy then Snow and Windy"
   },
   "LODGE-SUN03-DAY": {
    "high_or_low": "High 30",
@@ -288,32 +287,32 @@
   "LODGE-SUN03-NIGHT": {
    "high_or_low": "Low 22",
    "new": "Not given",
-   "weather": "Snow Likely and Windy"
+   "weather": "Chance Snow and Windy"
   },
   "LODGE-MON04-DAY": {
-   "high_or_low": "High 30",
+   "high_or_low": "High 31",
    "new": "Not given",
-   "weather": "Slight Chance Snow"
+   "weather": "Chance Snow and Breezy"
   },
   "LODGE-MON04-NIGHT": {
-   "high_or_low": "Low 24",
+   "high_or_low": "Low 27",
    "new": "Not given",
-   "weather": "Snow Likely"
+   "weather": "Chance Snow and Breezy"
   },
   "LODGE-TUE05-DAY": {
-   "high_or_low": "High 34",
+   "high_or_low": "High 36",
    "new": "Not given",
-   "weather": "Snow Likely then Rain/Snow Likely"
+   "weather": "Snow Likely and Breezy then Rain/Snow Likely"
   },
   "LODGE-TUE05-NIGHT": {
-   "high_or_low": "Low 32",
+   "high_or_low": "Low 34",
    "new": "Not given",
-   "weather": "Rain/Snow Likely"
+   "weather": "Rain/Snow Likely and Breezy"
   },
   "LODGE-WED06-DAY": {
    "high_or_low": "High 37",
    "new": "Not given",
-   "weather": "Chance Rain/Snow and Breezy"
+   "weather": "Chance Rain/Snow and Windy"
   },
   "LODGE-WED06-NIGHT": {
    "high_or_low": "Not given",
@@ -328,67 +327,67 @@
   "ROSE-THU31-DAY": {
    "high_or_low": "High 30",
    "new": "Not given",
-   "weather": "Heavy Snow and Very Windy"
+   "weather": "Snow and Windy"
   },
   "ROSE-THU31-NIGHT": {
-   "high_or_low": "Low 17",
-   "new": "Snow: less than one inch",
-   "weather": "Snow Likely and Windy"
+   "high_or_low": "Low 15",
+   "new": "Snow: around an inch",
+   "weather": "Breezy. Chance Snow then Snow"
   },
   "ROSE-FRI01-DAY": {
-   "high_or_low": "High 24",
-   "new": "Snow: 3 to 5 inches",
-   "weather": "Snow and Blustery"
+   "high_or_low": "High 21",
+   "new": "Snow: 2 to 4 inches",
+   "weather": "Snow and Breezy"
   },
   "ROSE-FRI01-NIGHT": {
-   "high_or_low": "Low 18",
-   "new": "Snow: 1 to 2 inches",
-   "weather": "Snow Likely and Breezy"
+   "high_or_low": "Low 16",
+   "new": "Snow: around an inch",
+   "weather": "Chance Snow"
   },
   "ROSE-SAT02-DAY": {
-   "high_or_low": "High 23",
+   "high_or_low": "High 22",
    "new": "Not given",
-   "weather": "Breezy. Slight Chance Snow then Sunny"
+   "weather": "Mostly Sunny and Windy"
   },
   "ROSE-SAT02-NIGHT": {
-   "high_or_low": "Low 17",
-   "new": "Not given",
-   "weather": "Slight Chance Snow and Very Windy"
+   "high_or_low": "Low 16",
+   "new": "Snow: 1 to 2 inches",
+   "weather": "Slight Chance Snow and Windy then Snow and Very Windy"
   },
   "ROSE-SUN03-DAY": {
    "high_or_low": "High 29",
-   "new": "Snow: 2 to 4 inches",
+   "new": "Snow: 3 to 5 inches",
    "weather": "Snow and Very Windy"
   },
   "ROSE-SUN03-NIGHT": {
-   "high_or_low": "Low 21",
+   "high_or_low": "Low 22",
    "new": "Not given",
-   "weather": "Snow Likely and Windy"
+   "weather": "Chance Snow and Windy"
   },
   "ROSE-MON04-DAY": {
-   "high_or_low": "High 27",
+   "high_or_low": "High 28",
    "new": "Not given",
-   "weather": "Slight Chance Snow"
+   "weather": "Chance Snow and Breezy"
   },
   "ROSE-MON04-NIGHT": {
-   "high_or_low": "Low 24",
+   "high_or_low": "Low 26",
    "new": "Not given",
-   "weather": "Chance Snow"
+   "weather": "Chance Snow and Breezy"
   },
   "ROSE-TUE05-DAY": {
-   "high_or_low": "High 36",
+   "high_or_low": "High 37",
    "new": "Not given",
-   "weather": "Snow Likely then Rain/Snow Likely"
+   "weather": "Rain/Snow Likely and Breezy"
   },
   "ROSE-TUE05-NIGHT": {
-   "high_or_low": "Low 31",
+   "high_or_low": "Low 33",
    "new": "Not given",
-   "weather": "Rain/Snow Likely"
+   "weather": "Rain/Snow Likely and Breezy"
   },
   "ROSE-WED06-DAY": {
    "high_or_low": "High 37",
    "new": "Not given",
-   "weather": "Chance Rain/Snow"
+   "weather": "Chance Rain/Snow and Windy"
   },
   "ROSE-WED06-NIGHT": {
    "high_or_low": "Not given",
@@ -401,69 +400,69 @@
    "weather": "Not given"
   },
   "SUMMIT-THU31-DAY": {
-   "high_or_low": "High 28",
+   "high_or_low": "High 25",
    "new": "Not given",
-   "weather": "Heavy Snow"
+   "weather": "Snow"
   },
   "SUMMIT-THU31-NIGHT": {
-   "high_or_low": "Low 19",
+   "high_or_low": "Low 17",
    "new": "Snow: less than one inch",
    "weather": "Chance Snow"
   },
   "SUMMIT-FRI01-DAY": {
    "high_or_low": "High 28",
-   "new": "Snow: 1 to 3 inches",
+   "new": "Snow: 2 to 4 inches",
    "weather": "Snow"
   },
   "SUMMIT-FRI01-NIGHT": {
-   "high_or_low": "Low 19",
-   "new": "Snow: 1 to 3 inches",
-   "weather": "Snow Likely"
+   "high_or_low": "Low 18",
+   "new": "Snow: 1 to 2 inches",
+   "weather": "Chance Snow"
   },
   "SUMMIT-SAT02-DAY": {
    "high_or_low": "High 27",
-   "new": "Snow: less than a half inch",
-   "weather": "Chance Snow"
+   "new": "Little or no snow",
+   "weather": "Chance Snow then Mostly Sunny"
   },
   "SUMMIT-SAT02-NIGHT": {
-   "high_or_low": "Low 18",
-   "new": "Snow: 1 to 3 inches",
-   "weather": "Snow Likely"
+   "high_or_low": "Low 19",
+   "new": "Snow: 3 to 5 inches",
+   "weather": "Heavy Snow"
   },
   "SUMMIT-SUN03-DAY": {
-   "high_or_low": "High 28",
-   "new": "Snow: 7 to 11 inches",
-   "weather": "Snow"
+   "high_or_low": "High 29",
+   "new": "Snow: 6 to 10 inches",
+   "weather": "Heavy Snow and Breezy"
   },
   "SUMMIT-SUN03-NIGHT": {
-   "high_or_low": "Low 22",
+   "high_or_low": "Low 23",
    "new": "Not given",
-   "weather": "Snow"
+   "weather": "Snow and Breezy"
   },
   "SUMMIT-MON04-DAY": {
    "high_or_low": "High 31",
    "new": "Not given",
-   "weather": "Snow Likely"
+   "weather": "Snow"
   },
   "SUMMIT-MON04-NIGHT": {
-   "high_or_low": "Low 24",
+   "high_or_low": "Low 26",
    "new": "Not given",
-   "weather": "Snow Likely"
+   "weather": "Snow"
   },
   "SUMMIT-TUE05-DAY": {
-   "high_or_low": "High 35",
+   "high_or_low": "High 36",
    "new": "Not given",
    "weather": "Rain/Snow"
   },
   "SUMMIT-TUE05-NIGHT": {
-   "high_or_low": "Low 30",
+   "high_or_low": "Low 32",
    "new": "Not given",
-   "weather": "Rain"
+   "weather": "Rain/Snow then Rain Likely"
   },
   "SUMMIT-WED06-DAY": {
-   "high_or_low": "High 38",
+   "high_or_low": "High 37",
    "new": "Not given",
-   "weather": "Rain Likely then Rain/Snow Likely"
+   "weather": "Rain then Rain/Snow"
   },
   "SUMMIT-WED06-NIGHT": {
    "high_or_low": "Not given",
@@ -476,59 +475,59 @@
    "weather": "Not given"
   },
   "BLUE-THU31-DAY": {
-   "high_or_low": "High 32",
+   "high_or_low": "High 36",
    "new": "Not given",
-   "weather": "Heavy Snow"
+   "weather": "Snow"
   },
   "BLUE-THU31-NIGHT": {
-   "high_or_low": "Low 30",
-   "new": "Snow: 1 to 2 inches",
+   "high_or_low": "Low 28",
+   "new": "Snow: less than one inch",
    "weather": "Chance Snow"
   },
   "BLUE-FRI01-DAY": {
    "high_or_low": "High 35",
-   "new": "Snow: less than one inch",
-   "weather": "Snow Likely"
+   "new": "Snow: 1 to 2 inches",
+   "weather": "Snow"
   },
   "BLUE-FRI01-NIGHT": {
-   "high_or_low": "Low 30",
+   "high_or_low": "Low 29",
    "new": "Snow: 1 to 2 inches",
-   "weather": "Snow Likely"
+   "weather": "Chance Snow"
   },
   "BLUE-SAT02-DAY": {
    "high_or_low": "High 33",
    "new": "Snow: less than a half inch",
-   "weather": "Chance Snow"
+   "weather": "Chance Snow then Mostly Sunny"
   },
   "BLUE-SAT02-NIGHT": {
    "high_or_low": "Low 30",
-   "new": "Snow: 2 to 4 inches",
-   "weather": "Snow Likely"
+   "new": "Snow: 3 to 7 inches",
+   "weather": "Heavy Snow"
   },
   "BLUE-SUN03-DAY": {
-   "high_or_low": "High 36",
+   "high_or_low": "High 35",
    "new": "Snow: 6 to 10 inches",
-   "weather": "Snow then Rain/Snow"
+   "weather": "Heavy Snow"
   },
   "BLUE-SUN03-NIGHT": {
-   "high_or_low": "Low 33",
+   "high_or_low": "Low 32",
    "new": "Not given",
    "weather": "Rain/Snow"
   },
   "BLUE-MON04-DAY": {
-   "high_or_low": "High 36",
+   "high_or_low": "High 38",
    "new": "Not given",
-   "weather": "Rain/Snow Likely"
+   "weather": "Rain/Snow"
   },
   "BLUE-MON04-NIGHT": {
-   "high_or_low": "Low 35",
+   "high_or_low": "Low 36",
    "new": "Not given",
    "weather": "Rain/Snow"
   },
   "BLUE-TUE05-DAY": {
    "high_or_low": "High 42",
    "new": "Not given",
-   "weather": "Rain"
+   "weather": "Rain/Snow then Rain"
   },
   "BLUE-TUE05-NIGHT": {
    "high_or_low": "Low 39",
@@ -553,12 +552,12 @@
   "DONNER-THU31-DAY": {
    "high_or_low": "High 31",
    "new": "Not given",
-   "weather": "Heavy Snow"
+   "weather": "Snow"
   },
   "DONNER-THU31-NIGHT": {
-   "high_or_low": "Low 21",
-   "new": "Snow: less than a half inch",
-   "weather": "Snow"
+   "high_or_low": "Low 19",
+   "new": "Snow: less than one inch",
+   "weather": "Snow Likely"
   },
   "DONNER-FRI01-DAY": {
    "high_or_low": "High 31",
@@ -566,54 +565,54 @@
    "weather": "Snow"
   },
   "DONNER-FRI01-NIGHT": {
-   "high_or_low": "Low 21",
-   "new": "Snow: 1 to 2 inches",
+   "high_or_low": "Low 20",
+   "new": "Snow: around an inch",
    "weather": "Snow Likely"
   },
   "DONNER-SAT02-DAY": {
    "high_or_low": "High 31",
-   "new": "Snow: less than a half inch",
-   "weather": "Chance Snow then Mostly Sunny"
+   "new": "Not given",
+   "weather": "Slight Chance Snow then Mostly Sunny"
   },
   "DONNER-SAT02-NIGHT": {
-   "high_or_low": "Low 20",
+   "high_or_low": "Low 21",
    "new": "Snow: 1 to 3 inches",
-   "weather": "Chance Snow"
+   "weather": "Snow Likely"
   },
   "DONNER-SUN03-DAY": {
-   "high_or_low": "High 33",
-   "new": "Snow: 5 to 9 inches",
+   "high_or_low": "High 34",
+   "new": "Snow: 3 to 7 inches",
    "weather": "Snow"
   },
   "DONNER-SUN03-NIGHT": {
-   "high_or_low": "Low 24",
+   "high_or_low": "Low 25",
    "new": "Not given",
-   "weather": "Snow"
+   "weather": "Snow and Breezy"
   },
   "DONNER-MON04-DAY": {
    "high_or_low": "High 35",
    "new": "Not given",
-   "weather": "Snow Likely"
+   "weather": "Snow"
   },
   "DONNER-MON04-NIGHT": {
-   "high_or_low": "Low 26",
+   "high_or_low": "Low 28",
    "new": "Not given",
-   "weather": "Snow Likely"
+   "weather": "Snow Likely then Rain/Snow"
   },
   "DONNER-TUE05-DAY": {
-   "high_or_low": "High 39",
+   "high_or_low": "High 40",
    "new": "Not given",
    "weather": "Rain/Snow"
   },
   "DONNER-TUE05-NIGHT": {
-   "high_or_low": "Low 32",
+   "high_or_low": "Low 33",
    "new": "Not given",
-   "weather": "Rain Likely"
+   "weather": "Rain"
   },
   "DONNER-WED06-DAY": {
    "high_or_low": "High 41",
    "new": "Not given",
-   "weather": "Rain Likely"
+   "weather": "Rain Likely then Rain/Snow Likely"
   },
   "DONNER-WED06-NIGHT": {
    "high_or_low": "Not given",
@@ -627,68 +626,68 @@
   },
   "SF-THU31-DAY": {
    "high_or_low": "High 57",
-   "new": "Rain or liquid: less than a tenth of an inch",
-   "weather": "Chance Rain"
+   "new": "Not given",
+   "weather": "Mostly Cloudy"
   },
   "SF-THU31-NIGHT": {
    "high_or_low": "Low 45",
-   "new": "Rain or liquid: between a tenth and quarter of an inch",
-   "weather": "Slight Chance Rain then Rain Likely"
+   "new": "Rain or liquid: less than a tenth of an inch",
+   "weather": "Chance Rain"
   },
   "SF-FRI01-DAY": {
    "high_or_low": "High 54",
-   "new": "Rain or liquid: between a tenth and quarter of an inch",
-   "weather": "Chance Rain then Slight Chance Rain"
+   "new": "Rain or liquid: less than a tenth of an inch",
+   "weather": "Chance Rain"
   },
   "SF-FRI01-NIGHT": {
    "high_or_low": "Low 46",
-   "new": "Rain or liquid: less than a tenth of an inch",
-   "weather": "Slight Chance Rain then Mostly Clear"
+   "new": "Not given",
+   "weather": "Partly Cloudy"
   },
   "SF-SAT02-DAY": {
-   "high_or_low": "High 57",
+   "high_or_low": "High 56",
    "new": "Not given",
    "weather": "Sunny"
   },
   "SF-SAT02-NIGHT": {
    "high_or_low": "Low 48",
    "new": "Rain or liquid: between a half and three quarters of an inch",
-   "weather": "Rain"
+   "weather": "Showers"
   },
   "SF-SUN03-DAY": {
    "high_or_low": "High 59",
    "new": "Not given",
-   "weather": "Rain"
+   "weather": "Showers then Rain Likely"
   },
   "SF-SUN03-NIGHT": {
-   "high_or_low": "Low 48",
+   "high_or_low": "Low 49",
    "new": "Not given",
    "weather": "Chance Rain"
   },
   "SF-MON04-DAY": {
-   "high_or_low": "High 57",
+   "high_or_low": "High 59",
    "new": "Not given",
-   "weather": "Chance Rain"
+   "weather": "Rain Likely"
   },
   "SF-MON04-NIGHT": {
-   "high_or_low": "Low 50",
+   "high_or_low": "Low 52",
    "new": "Not given",
    "weather": "Rain Likely"
   },
   "SF-TUE05-DAY": {
-   "high_or_low": "High 60",
+   "high_or_low": "High 61",
    "new": "Not given",
    "weather": "Rain"
   },
   "SF-TUE05-NIGHT": {
-   "high_or_low": "Low 52",
+   "high_or_low": "Low 54",
    "new": "Not given",
    "weather": "Rain Likely"
   },
   "SF-WED06-DAY": {
    "high_or_low": "High 62",
    "new": "Not given",
-   "weather": "Rain Likely"
+   "weather": "Rain"
   },
   "SF-WED06-NIGHT": {
    "high_or_low": "Not given",
@@ -712,7 +711,6 @@
   "ALERT-ROSE-BW",
   "ALERT-SF-CFA",
   "ALERT-SF-FW",
-  "ALERT-SF-HSA",
   "ALERT-SF-HSW",
   "ALERT-SUMMIT-BW",
   "BLUE-7DAY",
@@ -730,8 +728,7 @@
   "BLUE-SUN03-DAY",
   "BLUE-SUN03-NIGHT",
   "BLUE-THU07-DAY",
-  "BLUE-THU31-09H",
-  "BLUE-THU31-10H",
+  "BLUE-THU31-13H",
   "BLUE-THU31-16H",
   "BLUE-THU31-22H",
   "BLUE-THU31-DAY",
@@ -755,8 +752,7 @@
   "DONNER-SUN03-DAY",
   "DONNER-SUN03-NIGHT",
   "DONNER-THU07-DAY",
-  "DONNER-THU31-09H",
-  "DONNER-THU31-10H",
+  "DONNER-THU31-13H",
   "DONNER-THU31-16H",
   "DONNER-THU31-22H",
   "DONNER-THU31-DAY",
@@ -781,8 +777,7 @@
   "LODGE-SUN03-DAY",
   "LODGE-SUN03-NIGHT",
   "LODGE-THU07-DAY",
-  "LODGE-THU31-09H",
-  "LODGE-THU31-10H",
+  "LODGE-THU31-13H",
   "LODGE-THU31-16H",
   "LODGE-THU31-22H",
   "LODGE-THU31-DAY",
@@ -813,8 +808,7 @@
   "RENO-SUN03-DAY",
   "RENO-SUN03-NIGHT",
   "RENO-THU07-DAY",
-  "RENO-THU31-09H",
-  "RENO-THU31-10H",
+  "RENO-THU31-13H",
   "RENO-THU31-16H",
   "RENO-THU31-22H",
   "RENO-THU31-DAY",
@@ -827,7 +821,6 @@
   "RESORT-BASE",
   "RESORT-CHUTES",
   "RESORT-LIFTS-CLOSED",
-  "RESORT-LIFTS-DELAY",
   "RESORT-LIFTS-OPEN",
   "RESORT-NEWSNOW",
   "RESORT-NOTE",
@@ -845,6 +838,13 @@
   "ROAD-I80-EB-CHAINS",
   "ROAD-I80-NOTICE1",
   "ROAD-I80-NOTICE2",
+  "ROAD-I80-NOTICE3",
+  "ROAD-I80-NOTICE4",
+  "ROAD-I80-NOTICE5",
+  "ROAD-I80-NOTICE6",
+  "ROAD-I80-NOTICE7",
+  "ROAD-I80-NOTICE8",
+  "ROAD-I80-NOTICE9",
   "ROAD-I80-STATUS",
   "ROAD-I80-SUMMARY",
   "ROAD-I80-WB-CHAINS",
@@ -865,8 +865,7 @@
   "ROSE-SUN03-DAY",
   "ROSE-SUN03-NIGHT",
   "ROSE-THU07-DAY",
-  "ROSE-THU31-09H",
-  "ROSE-THU31-10H",
+  "ROSE-THU31-13H",
   "ROSE-THU31-16H",
   "ROSE-THU31-22H",
   "ROSE-THU31-DAY",
@@ -891,8 +890,7 @@
   "SF-SUN03-DAY",
   "SF-SUN03-NIGHT",
   "SF-THU07-DAY",
-  "SF-THU31-09H",
-  "SF-THU31-10H",
+  "SF-THU31-13H",
   "SF-THU31-16H",
   "SF-THU31-22H",
   "SF-THU31-DAY",
@@ -916,8 +914,7 @@
   "SUMMIT-SUN03-DAY",
   "SUMMIT-SUN03-NIGHT",
   "SUMMIT-THU07-DAY",
-  "SUMMIT-THU31-09H",
-  "SUMMIT-THU31-10H",
+  "SUMMIT-THU31-13H",
   "SUMMIT-THU31-16H",
   "SUMMIT-THU31-22H",
   "SUMMIT-THU31-DAY",
@@ -940,10 +937,6 @@
    "Terrain parks could not be read from the resort page."
   ],
   [
-   "ROAD",
-   "The road report's time could not be read."
-  ],
-  [
    "ROAD-OLD40",
    "The inn last checked Old 40 closures on September 8, 2026."
   ],
@@ -956,16 +949,8 @@
    "Road facts are Caltrans data as shown by the inn's page. The Caltrans site itself was not read."
   ],
   [
-   "ROSE-THU31-NIGHT",
-   "Low is 17°F in the 7-day forecast, but the hourly low from 6 pm to 6 am is 22°F."
-  ],
-  [
-   "ROSE-SUN03-NIGHT",
-   "Low is 21°F in the 7-day forecast, but the hourly low from 6 pm to 6 am is 25°F."
-  ],
-  [
    "ROSE-TUE05-DAY",
-   "High is 36°F in the 7-day forecast, but the hourly peak from 6 am to 6 pm is 31°F."
+   "High is 37°F in the 7-day forecast, but the hourly peak from 6 am to 6 pm is 33°F."
   ],
   [
    "OBS-LODGE",
@@ -981,7 +966,7 @@
   ],
   [
    "SCOPE",
-   "The hourly forecast ends Thu Jan 7 9:00 am. NWS gives snow and rain totals only for the first few days."
+   "The hourly forecast ends Thu Jan 7 1:00 pm. NWS gives snow and rain totals only for the first few days."
   ]
  ]
 }
