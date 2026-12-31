@@ -348,7 +348,7 @@ def check_review(rv,f,C):
             elif c["to"]==old["color"]: e.append(t+": that is already the color")
     return e
 MARK={G:"●",Y:"▲",R:"■"}; WORD={G:"Go",Y:"Unclear",R:"No"}
-INTRO="Four questions a Tahoe-area local asks every day, answered for the next 7 days."
+INTRO="Weather and road conditions, turned into answers to four questions Tahoe-area locals ask every day."
 def render(f,C,rules,rv):
     E=lambda s:html.escape(str(s)); hh=lambda h:f"{h%12 or 12} {'am' if h<12 else 'pm'}"; ch={}
     for c in (rv or {}).get("changes",[]):
@@ -403,7 +403,7 @@ def render(f,C,rules,rv):
                 k,hs=x; d0,h0=hs[0]; why=reasons(p,d0,[h for d,h in hs if d==d0])
                 o+=f' title="{E(rules[p]["short"])}, {datetime.fromisoformat(iso):%a} {n if n!="Night" else "night"}: {WORD[k].lower()}. {E(why)}">{mark(k,(datetime.fromisoformat(iso).date()-at.date()).days>=FAR)}</td>'
             o+="</tr>"
-        return o+f'</tbody></table><p class="fine why">Each square shows the worst hour in that stretch. Night (gray) runs from 8 pm the evening before to 8 am. A dot means past, or does not matter.</p><p class="fine why">Based on <a href="facts/">weather and road reports</a>, updated every morning. Last update: {at:%A}, {at:%B} {at.day}, {hh(at.hour).replace(" ",f":{at:%M} ")}. <b>One local&rsquo;s rules, not official advice.</b> <a href="#rules" id="how">How it decides</a></p></section>'
+        return o+f'</tbody></table><p class="fine why">Each square shows the worst hour of that period. Dots are times already past, or when the ski lifts are closed.</p><p class="fine why">Updated <span id="upd" data-date="{at.date().isoformat()}">{at:%A}</span> at {hh(at.hour).replace(" ",f":{at:%M} ")} from <a href="facts/">weather and road reports</a>. <b>One local&rsquo;s rules, not official advice.</b> <a href="#rules" id="how">How it decides</a></p></section>'
     def top():
         near=[d for d in dates if (datetime.fromisoformat(d).date()-at.date()).days<2]; rest=[d for d in dates if d not in near]
         o="".join(day(n,d) for n,d in enumerate(near))
@@ -458,11 +458,11 @@ h1{font-size:34px;line-height:1.1;margin:0 0 4px}h2{font-size:22px;margin:36px 0
 {top()}
 <section class="notes">{note}</section>
 {b}
-<details class="rules" id="rules"><summary>How it decides</summary><p>The worst color wins. Missing data is never green.</p>{drive(rules["reno"])}{pas(rules["donner"])}{drive(rules["sf"])}
+<details class="rules" id="rules"><summary>How it decides</summary><p>The worst color wins. Missing data is never green. In the 7-day table, night runs from 8 pm the evening before to 8 am, AM to noon, and PM to 8 pm.</p>{drive(rules["reno"])}{pas(rules["donner"])}{drive(rules["sf"])}
 <h3>{E(q["title"])}</h3><div class="scroll"><table>{hd}<tbody>{rose}</tbody></table></div><p>Fresh snow with gusts of {q['blowing_snow']['gust_mph']} mph or more drops an hour one step. Red alerts: {E(', '.join(q['red_alerts']).lower())}. Wind chill and summit wind are shown but do not count.</p></details>
 </main><script>{{const p=document.getElementById('old'),h=(Date.now()-Date.parse(document.body.dataset.at))/36e5;if(h>26){{p.hidden=false;p.textContent=`This page is ${{Math.floor(h)}} hours old. The latest run was missed or failed.`}}}}
 {{const f=(o)=>new Intl.DateTimeFormat('en-CA',{{timeZone:'America/Los_Angeles',...o}}),day=t=>f({{year:'numeric',month:'2-digit',day:'2-digit'}}).format(t);
-const mark=()=>{{const now=new Date(),d=day(now),h=+f({{hour:'2-digit',hourCycle:'h23'}}).format(now);for(const t of document.querySelectorAll('.day')){{const x=t.dataset.date,b=t.querySelector('h2 b'),n=Math.round((Date.parse(x)-Date.parse(d))/864e5);const l=['Today','Tomorrow'][n];t.hidden=n<0;b.textContent=l??b.dataset.w;b.nextElementSibling.textContent=(l?b.dataset.w+', ':'')+b.dataset.d;for(const c of t.querySelectorAll('[data-h]')){{const k=n*24-h,a=+c.dataset.h,z=+c.dataset.z;c.classList.toggle('past',k+z<=0);c.classList.toggle('now',z-a===1&&k+a===0)}}}}for(const c of document.querySelectorAll('.wk [data-h]')){{const k=Math.round((Date.parse(c.dataset.date)-Date.parse(d))/864e5)*24-h,a=+c.dataset.h,z=+c.dataset.z;c.classList.toggle('past',k+z<=0);c.classList.toggle('now',k+a<=0&&k+z>0)}}}};mark();setInterval(mark,6e4)}}document.getElementById('how').onclick=()=>{{document.getElementById('rules').open=true}}</script></body></html>"""
+const mark=()=>{{const now=new Date(),d=day(now),u=document.getElementById('upd'),h=+f({{hour:'2-digit',hourCycle:'h23'}}).format(now);if(u.dataset.date===d)u.textContent='today';else if(u.textContent==='today')u.textContent='yesterday';for(const t of document.querySelectorAll('.day')){{const x=t.dataset.date,b=t.querySelector('h2 b'),n=Math.round((Date.parse(x)-Date.parse(d))/864e5);const l=['Today','Tomorrow'][n];t.hidden=n<0;b.textContent=l??b.dataset.w;b.nextElementSibling.textContent=(l?b.dataset.w+', ':'')+b.dataset.d;for(const c of t.querySelectorAll('[data-h]')){{const k=n*24-h,a=+c.dataset.h,z=+c.dataset.z;c.classList.toggle('past',k+z<=0);c.classList.toggle('now',z-a===1&&k+a===0)}}}}for(const c of document.querySelectorAll('.wk [data-h]')){{const k=Math.round((Date.parse(c.dataset.date)-Date.parse(d))/864e5)*24-h,a=+c.dataset.h,z=+c.dataset.z;c.classList.toggle('past',k+z<=0);c.classList.toggle('now',k+a<=0&&k+z>0)}}}};mark();setInterval(mark,6e4)}}document.getElementById('how').onclick=()=>{{document.getElementById('rules').open=true}}</script></body></html>"""
 def main(a):
     f,H,rules=load(); f["alerts"]=bounded(f["alerts"],datetime.fromisoformat(f["fetched"])); LOG.mkdir(exist_ok=True); C=colors(f,H,rules,remember(H),remember(H,path=LOG/"temps.json",col="Temp °F")); P=C["places"]
     if not all(v["days"] for v in P.values()): print("ERROR no hours to color in the forecast"); return 1
