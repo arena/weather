@@ -356,7 +356,7 @@ FRESH="""const b=document.getElementById('fresh'),say=document.getElementById('f
 const check=async asked=>{if(busy||(!asked&&Date.now()-last<3e4))return;busy=true;last=Date.now();let word='No connection';if(asked)say.textContent='Checking';
 try{const r=await fetch(location.pathname+location.search,{cache:'reload',signal:AbortSignal.timeout?.(15000)});if(!r.ok)throw 0;const v=(await r.text()).match(/<body data-v="(\\w+)"/)?.[1];if(!v)throw 0;word='Up to date';
 if(v!==mine){let seen;try{seen=sessionStorage.getItem('v');sessionStorage.setItem('v',v)}catch{}if(asked||seen!==v){location.reload();return}}}catch{}
-busy=false;if(asked){say.textContent=word;setTimeout(()=>{say.textContent='Refresh'},3000)}};
+busy=false;if(asked){say.textContent=word;setTimeout(()=>{say.textContent='Check for update'},3000)}};
 const wake=()=>{if(document.visibilityState==='visible'){mark();old();check()}};b.onclick=()=>check(true);document.addEventListener('visibilitychange',wake);addEventListener('pageshow',wake)"""
 AP=("Jan.","Feb.","March","April","May","June","July","Aug.","Sept.","Oct.","Nov.","Dec.")   # Month names in AP style.
 INTRO="Conditions to consider, at a glance"
@@ -415,7 +415,7 @@ def render(f,C,rules,rv):
                 k,hs=x; d0,h0=hs[0]; why=reasons(p,d0,[h for d,h in hs if d==d0])
                 o+=f' title="{E(rules[p]["short"])}, {datetime.fromisoformat(iso):%a} {n if n!="Night" else "night"}: {WORD[k].lower()}. {E(why)}">{mark(k,(datetime.fromisoformat(iso).date()-at.date()).days>=FAR)}</td>'
             o+="</tr>"
-        return o+f'</tbody></table><p class="fine why">Each box shows the conditions of the worst hour from <span class="nw">8pm–8am</span>, <span class="nw">8am–noon</span>, or <span class="nw">noon–8pm</span>.</p><p class="fine why">Updated <span id="upd" data-date="{at.date().isoformat()}">{AP[at.month-1]} {at.day}, {at.year}</span> at {at.hour%12 or 12}:{at:%M}{"am" if at.hour<12 else "pm"}<br><a href="facts/">Weather and Road Reports</a><br><a href="#rules" id="how">Visualization Criteria</a> <button id="fresh" type="button"><span aria-hidden="true">↻</span> <span id="fresh-say" role="status">Refresh</span></button></p></section>'
+        return o+f'</tbody></table><p class="fine why">Each box shows the conditions of the worst hour from <span class="nw">8pm–8am</span>, <span class="nw">8am–noon</span>, or <span class="nw">noon–8pm</span>.</p><p class="fine why">Updated <span id="upd" data-date="{at.date().isoformat()}">{AP[at.month-1]} {at.day}, {at.year}</span> at {at.hour%12 or 12}:{at:%M}{"am" if at.hour<12 else "pm"}<br><a href="facts/">Weather and Road Reports</a><br><a href="#rules" id="how">Visualization Criteria</a> <button id="fresh" type="button"><span aria-hidden="true">↻</span> <span id="fresh-say" role="status">Check for update</span></button></p></section>'
     def top():
         near=[d for d in dates if (datetime.fromisoformat(d).date()-at.date()).days<2]; rest=[d for d in dates if d not in near]
         o="".join(day(n,d) for n,d in enumerate(near))
