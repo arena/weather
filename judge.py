@@ -214,8 +214,8 @@ def caption_errors(s,day):
         for n in re.findall(names,m[1]):
             cs=day.get(SAY[n],[]); seen.append(n)
             if not cs: e.append(f"{n} has no colored hours that day"); continue
-            if not re.search(r"\b(good|unclear|bad|bluebird)\b",said,re.I): e.append(f"{n} needs a verdict: good, unclear or bad")
-            for w,k in(("good",G),("unclear",Y),("bad",R)):
+            if not re.search(r"\b(good|caution|bad|bluebird)\b",said,re.I): e.append(f"{n} needs a verdict: good, caution or bad")
+            for w,k in(("good",G),("caution",Y),("bad",R)):
                 if re.search(rf"\b{w}\b",said,re.I) and k not in cs: e.append(f"{n} is called {w}, but has no {k} hour")
                 if re.search(rf"\b{w} all day\b",said,re.I) and set(cs)!={k}: e.append(f"{n} is called {w} all day, but not every hour is {k}")
     miss=[n for n,p in SAY.items() if day.get(p) and n not in seen]
@@ -347,7 +347,7 @@ def check_review(rv,f,C):
             elif RANK[c["to"]]<RANK[old["color"]] and (c["kind"]!="data_error" or c["to"]==G): e.append(t+": a color may be raised only to yellow, and only for a data_error")
             elif c["to"]==old["color"]: e.append(t+": that is already the color")
     return e
-MARK={G:"●",Y:"▲",R:"■"}; WORD={G:"Go",Y:"Unclear",R:"No"}
+MARK={G:"●",Y:"▲",R:"■"}; WORD={G:"Go",Y:"Caution",R:"No"}
 NIGHT='<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14.5A9.5 9.5 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5z"/></svg><span class="sr">Night</span>'
 TITLE="Steve&#39;s Weather Webpage"
 # Saved to a phone's home screen, the page has no reload button and wakes up as it was left. So it looks for a newer copy of itself.
@@ -438,7 +438,7 @@ def render(f,C,rules,rv):
         if rv["concerns"] or rv["proposals"]: note+="<ul>"+"".join(f"<li>{E(x)}</li>" for x in rv["concerns"])+"".join(f"<li>Suggested rule change: {E(x)}</li>" for x in rv["proposals"])+"</ul>"
     else: note='<p class="by">Colors come from the rules alone. Claude has not reviewed this run, so the days have no captions yet.</p>'
     when=at.strftime("%A, %B ")+f"{at.day}, "+at.strftime("%I:%M %p").lstrip("0").lower()
-    q=rules["rose"]; B=q["base_inches"]; tr=lambda *c:"<tr><th scope=row>"+c[0]+"</th>"+"".join(f"<td>{x}</td>" for x in c[1:])+"</tr>"; hd="<thead><tr><th></th><th>Go</th><th>Unclear</th><th>No</th></tr></thead>"
+    q=rules["rose"]; B=q["base_inches"]; tr=lambda *c:"<tr><th scope=row>"+c[0]+"</th>"+"".join(f"<td>{x}</td>" for x in c[1:])+"</tr>"; hd="<thead><tr><th></th><th>Go</th><th>Caution</th><th>No</th></tr></thead>"
     rose="".join(tr(E(x["label"]),f"{x['green_max']}{'%' if x['unit']=='%' else ' mph'} or less",f"{x['green_max']+1} to {x['red_min']-1}",f"{x['red_min']} or more") for x in q["limits"].values())+tr("Base depth",f"{B['green_min']} in or more",f"{B['red_below']} to {B['green_min']-1}",f"Under {B['red_below']}")+tr("Core lifts","All open or scheduled","Some closed or unknown","All closed")
     def drive(n):
         w,g=n["limits"]["wind"],n["limits"]["gusts"]; k=n["snow"]; hr=n["heavy_rain_inches_per_hour"]; I=n.get("ice_temp"); W=n.get("wet_road")
@@ -465,14 +465,14 @@ h1{font-size:34px;line-height:1.1;margin:0 0 4px}h2{font-size:22px;margin:36px 0
 .key{color:var(--mute);font-size:14px;margin:10px 0 0;max-width:none}.key .m,.nk{display:inline-block;width:20px;height:18px;line-height:18px;border-radius:3px;font-size:9px}.key>span:not(:first-child){margin-left:12px}.key .x{font-size:18px}.nk{vertical-align:-4px}
 @media(max-width:640px){.gl thead td,.gl tbody th{width:58px}.gl tbody th{font-size:13px;padding-right:0}.gl tbody td{padding:3px 0 3px 1px}.gl td.s{border-left:0}.m{font-size:7px;border-radius:2px}.gl thead th{font-size:11px;padding:4px 1px}.wk thead td,.wk tbody th{width:58px}.wk tbody th{line-height:1.2;white-space:normal}.wk thead th{font-size:8px;letter-spacing:-.2px}.moon{width:12px;height:12px}.wk thead tr:first-child th{font-size:12px;letter-spacing:0;line-height:1.25}.wk thead a span{display:block;font-weight:500}.wk td.s{border-left:1px solid var(--line)}.wk .big{display:none}.wk .tiny{display:inline}}"""
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{TITLE}</title><meta name="apple-mobile-web-app-title" content="{TITLE}"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png"><link rel="manifest" href="manifest.json"><meta name="description" content="{INTRO}"><meta property="og:title" content="{TITLE}"><meta property="og:description" content="{INTRO}"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><style>{css}</style></head><body data-at="{E(f['fetched'])}"><main>
-<header><div><h1>Should I go?</h1><p class="intro">{INTRO}</p></div><ul class="key" aria-label="What the colors mean"><li><span class="m g" aria-hidden="true">{MARK[G]}</span> go</li><li><span class="m y" aria-hidden="true">{MARK[Y]}</span> unclear</li><li><span class="m r" aria-hidden="true">{MARK[R]}</span> no</li></ul></header><p id="old" hidden></p>{warn}
+<header><div><h1>Should I go?</h1><p class="intro">{INTRO}</p></div><ul class="key" aria-label="What the colors mean"><li><span class="m g" aria-hidden="true">{MARK[G]}</span> go</li><li><span class="m y" aria-hidden="true">{MARK[Y]}</span> caution</li><li><span class="m r" aria-hidden="true">{MARK[R]}</span> no</li></ul></header><p id="old" hidden></p>{warn}
 {ahead()}
 {top()}
 <section class="notes">{note}</section>
 {b}
 <details class="rules" id="rules"><summary>Visualization Criteria</summary><p>The worst color wins. Missing data is never green. In the 7-day table, night (the moon) runs from 8 pm the evening before to 8 am, AM to noon, and PM to 8 pm.</p>{drive(rules["reno"])}{pas(rules["donner"])}{drive(rules["sf"])}
 <h3>{E(q["title"])}</h3><div class="scroll"><table>{hd}<tbody>{rose}</tbody></table></div><p>Fresh snow with gusts of {q['blowing_snow']['gust_mph']} mph or more drops an hour one step. Red alerts: {E(', '.join(q['red_alerts']).lower())}. Wind chill and summit wind are shown but do not count.</p></details>
-<section class="legend"><h2><b>Legend</b></h2><ul class="full"><li><span class="m g" aria-hidden="true">{MARK[G]}</span><span><b>Go.</b> Very likely fine: dry roads, or a calm, clear ski day.</span></li><li><span class="m y" aria-hidden="true">{MARK[Y]}</span><span><b>Unclear.</b> Could go either way. Think first, and check the details before you head out.</span></li><li><span class="m r" aria-hidden="true">{MARK[R]}</span><span><b>No.</b> Very likely bad: ice, snow, chain controls, or a stormy ski day.</span></li><li><span class="m na" aria-hidden="true">–</span><span><b>Dash.</b> No color for that time. Either it has already passed, or it is outside ski hours (10 am to 4 pm), when the lifts are closed.</span></li></ul></section>
+<section class="legend"><h2><b>Legend</b></h2><ul class="full"><li><span class="m g" aria-hidden="true">{MARK[G]}</span><span><b>Go.</b> Very likely fine: dry roads, or a calm, clear ski day.</span></li><li><span class="m y" aria-hidden="true">{MARK[Y]}</span><span><b>Caution.</b> Could go either way. Think first, and check the details before you head out.</span></li><li><span class="m r" aria-hidden="true">{MARK[R]}</span><span><b>No.</b> Very likely bad: ice, snow, chain controls, or a stormy ski day.</span></li><li><span class="m na" aria-hidden="true">–</span><span><b>Dash.</b> No color for that time. Either it has already passed, or it is outside ski hours (10 am to 4 pm), when the lifts are closed.</span></li></ul></section>
 <p class="fine">Disclaimer: This is a data visualization derived from a limited set of sources and is not a professional weather forecast. Check the data at its source and make your own decisions before finalizing your travel plans.</p>
 </main><script>function old(){{const p=document.getElementById('old'),h=(Date.now()-Date.parse(document.body.dataset.at))/36e5;if(h>26){{p.hidden=false;p.textContent=`This page is ${{Math.floor(h)}} hours old. The latest run was missed or failed.`}}}}old();
 {{const f=(o)=>new Intl.DateTimeFormat('en-CA',{{timeZone:'America/Los_Angeles',...o}}),day=t=>f({{year:'numeric',month:'2-digit',day:'2-digit'}}).format(t);
