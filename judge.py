@@ -405,7 +405,7 @@ def render(f,C,rules,rv):
         return o+"</section>"
     def ahead():
         first=at.date().isoformat(); ds=[at.date()+timedelta(days=i) for i in range(7)]
-        o='<section class="week"><h2><b>This week</b></h2><table class="gl wk"><thead><tr><td></td>'+"".join(f'<th colspan="3" scope="colgroup" class="s"><a href="#d{d.isoformat()}">{d:%a} <span>{d.day}</span></a></th>' for d in ds)+"</tr><tr><td></td>"
+        o=f'<section class="week"><h2><b>Next 7 Days</b> <span>{AP[ds[0].month-1]} {ds[0].day} – {AP[ds[-1].month-1]} {ds[-1].day}</span></h2>'+'<table class="gl wk"><thead><tr><td></td>'+"".join(f'<th colspan="3" scope="colgroup" class="s"><a href="#d{d.isoformat()}">{d:%a} <span>{d.day}</span></a></th>' for d in ds)+"</tr><tr><td></td>"
         o+="".join(f'<th scope="col" class="{"n s" if n=="Night" else ""}">{NIGHT if n=="Night" else n}</th>' for _ in ds for n,_,_ in PERIODS)+"</tr></thead><tbody>"
         for p,P in C["places"].items():
             o+=f'<tr><th scope="row"><a href="#{p}"><span class="big">{E(rules[p]["title"])}</span><span class="tiny">{E(rules[p]["short_title"])}</span></a></th>'
