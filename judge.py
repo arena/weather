@@ -214,10 +214,10 @@ def caption_errors(s,day):
         for n in re.findall(names,m[1]):
             cs=day.get(SAY[n],[]); seen.append(n)
             if not cs: e.append(f"{n} has no colored hours that day"); continue
-            if not re.search(r"\b(good|ok|bad|bluebird)\b",said,re.I): e.append(f"{n} needs a verdict: good, ok or bad")
-            for w,k in(("good",G),("ok",Y),("bad",R)):
-                if re.search(rf"\b{w}\b",said,re.I) and k not in cs: e.append(f"{n} is called {w}, but has no {k} hour")
-                if re.search(rf"\b{w} all day\b",said,re.I) and set(cs)!={k}: e.append(f"{n} is called {w} all day, but not every hour is {k}")
+            if not re.search(r"(?<!\S)(good|\?\?|bad|bluebird)(?!\w)",said,re.I): e.append(f"{n} needs a verdict: good, ?? or bad")
+            for w,k in(("good",G),("??",Y),("bad",R)):
+                if re.search(rf"(?<!\S){re.escape(w)}(?!\w)",said,re.I) and k not in cs: e.append(f"{n} is called {w}, but has no {k} hour")
+                if re.search(rf"(?<!\S){re.escape(w)} all day\b",said,re.I) and set(cs)!={k}: e.append(f"{n} is called {w} all day, but not every hour is {k}")
     miss=[n for n,p in SAY.items() if day.get(p) and n not in seen]
     if miss: e.append("no verdict for "+", ".join(miss))
     if len(seen)!=len(set(seen)): e.append("a place appears twice")
@@ -347,7 +347,8 @@ def check_review(rv,f,C):
             elif RANK[c["to"]]<RANK[old["color"]] and (c["kind"]!="data_error" or c["to"]==G): e.append(t+": a color may be raised only to yellow, and only for a data_error")
             elif c["to"]==old["color"]: e.append(t+": that is already the color")
     return e
-MARK={G:"●",Y:"▲",R:"■"}; WORD={G:"Go",Y:"OK",R:"No"}
+MARK={G:"●",Y:"▲",R:"■"}; WORD={G:"Go",Y:"??",R:"No"}; SAID={**WORD,Y:"Maybe"}   # A screen reader may skip "??", so it hears "maybe".
+aloud=lambda s:s.replace("??",'<span aria-hidden="true">??</span><span class="sr">maybe</span>')
 NIGHT='<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14.5A9.5 9.5 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5z"/></svg><span class="sr">Night</span>'
 TITLE="Steve&#39;s Weather Webpage"
 # Saved to a phone's home screen, the page has no reload button and wakes up as it was left. So it looks for a newer copy of itself.
@@ -363,7 +364,7 @@ def render(f,C,rules,rv):
     for c in (rv or {}).get("changes",[]):
         for h in c["hours"]: ch[(c["place"],c["day"],h)]=c
     fin=lambda p,d,h: ch[(p,d["date"],h["hour"])]["to"] if (p,d["date"],h["hour"]) in ch else h["color"]
-    chip=lambda c,extra="":f'<span class="c {c}" title="{WORD[c]}"><span aria-hidden="true">{MARK[c]}</span><span class="sr">{WORD[c]}</span>{extra}</span>'
+    chip=lambda c,extra="":f'<span class="c {c}" title="{WORD[c]}"><span aria-hidden="true">{MARK[c]}</span><span class="sr">{SAID[c]}</span>{extra}</span>'
     calm=dict(donner="dry road, light wind",reno="roads look fine",sf="roads look fine",rose="sunny, calm enough, open")
     def runs(p,d):
         o=[]
@@ -380,7 +381,7 @@ def render(f,C,rules,rv):
     val=lambda v:"–" if v is None else f"{v:.2f}" if isinstance(v,float) else v
     at=datetime.fromisoformat(f["fetched"])
     dates=days_shown(C); caps=(rv or {}).get("captions",{}); al=day_alerts(f["alerts"],rules,dates,datetime.fromisoformat(f["fetched"]).replace(tzinfo=None))
-    def mark(k,far): return f'<span class="m {k[0]}{" far" if far else ""}" aria-hidden="true">{MARK[k]}</span><span class="sr">{WORD[k]}</span>'
+    def mark(k,far): return f'<span class="m {k[0]}{" far" if far else ""}" aria-hidden="true">{MARK[k]}</span><span class="sr">{SAID[k]}</span>'
     def reasons(p,iso,hs):
         w=[("Claude: "+ch[(p,iso,h["hour"])]["why"]) if (p,iso,h["hour"]) in ch else ", ".join(h["why"]) or calm[p] for h in hs]; return "; ".join(list({re.sub(r"\d+","#",x):x for x in reversed(w)}.values())[::-1][:2])
     def day(n,iso):
@@ -399,7 +400,7 @@ def render(f,C,rules,rv):
             o+="</tr>"
         o+="</tbody></table>"
         if al[iso]: o+='<p class="al"><a href="facts/#alerts">NWS</a>: '+" ".join(f'<span class="a {k}">{E(pl)}: <b>{E(nm)}</b>{" "+E(w) if w else ""}</span>' for k,pl,nm,w in al[iso])+"</p>"
-        if caps.get(iso): o+='<div class="cap">'+"".join(f"<p><b>{E(x)}</b></p>" if ":" not in x else f"<p><b>{E(x.split(':',1)[0])}:</b>{E(x.split(':',1)[1])}</p>" for x in caps[iso].split("\n"))+"</div>"
+        if caps.get(iso): o+='<div class="cap">'+"".join(f"<p><b>{E(x)}</b></p>" if ":" not in x else f"<p><b>{E(x.split(':',1)[0])}:</b>{aloud(E(x.split(':',1)[1]))}</p>" for x in caps[iso].split("\n"))+"</div>"
         return o+"</section>"
     def ahead():
         first=at.date().isoformat(); ds=[at.date()+timedelta(days=i) for i in range(7)]
@@ -436,7 +437,7 @@ def render(f,C,rules,rv):
         if rv["concerns"] or rv["proposals"]: note+="<ul>"+"".join(f"<li>{E(x)}</li>" for x in rv["concerns"])+"".join(f"<li>Suggested rule change: {E(x)}</li>" for x in rv["proposals"])+"</ul>"
     else: note='<p class="by">Colors come from the rules alone. Claude has not reviewed this run, so the days have no captions yet.</p>'
     when=at.strftime("%A, %B ")+f"{at.day}, "+at.strftime("%I:%M %p").lstrip("0").lower()
-    q=rules["rose"]; B=q["base_inches"]; tr=lambda *c:"<tr><th scope=row>"+c[0]+"</th>"+"".join(f"<td>{x}</td>" for x in c[1:])+"</tr>"; hd="<thead><tr><th></th><th>Go</th><th>OK</th><th>No</th></tr></thead>"
+    q=rules["rose"]; B=q["base_inches"]; tr=lambda *c:"<tr><th scope=row>"+c[0]+"</th>"+"".join(f"<td>{x}</td>" for x in c[1:])+"</tr>"; hd=f"<thead><tr><th></th><th>Go</th><th>{aloud('??')}</th><th>No</th></tr></thead>"
     rose="".join(tr(E(x["label"]),f"{x['green_max']}{'%' if x['unit']=='%' else ' mph'} or less",f"{x['green_max']+1} to {x['red_min']-1}",f"{x['red_min']} or more") for x in q["limits"].values())+tr("Base depth",f"{B['green_min']} in or more",f"{B['red_below']} to {B['green_min']-1}",f"Under {B['red_below']}")+tr("Core lifts","All open or scheduled","Some closed or unknown","All closed")
     def drive(n):
         w,g=n["limits"]["wind"],n["limits"]["gusts"]; k=n["snow"]; hr=n["heavy_rain_inches_per_hour"]; I=n.get("ice_temp"); W=n.get("wet_road")
@@ -464,14 +465,14 @@ h1{font-size:34px;line-height:1.1;margin:0 0 4px}h2{font-size:22px;margin:36px 0
 .key{color:var(--mute);font-size:14px;margin:10px 0 0;max-width:none}.key .m,.nk{display:inline-block;width:20px;height:18px;line-height:18px;border-radius:3px;font-size:9px}.key>span:not(:first-child){margin-left:12px}.key .x{font-size:18px}.nk{vertical-align:-4px}
 @media(max-width:640px){.gl thead td,.gl tbody th{width:58px}.gl tbody th{font-size:13px;padding-right:0}.gl tbody td{padding:3px 0 3px 1px}.gl td.s{border-left:0}.m{font-size:7px;border-radius:2px}.gl thead th{font-size:11px;padding:4px 1px}.wk thead td,.wk tbody th{width:58px}.wk tbody th{line-height:1.2;white-space:normal}.wk thead th{font-size:8px;letter-spacing:-.2px}.moon{width:12px;height:12px}.wk thead tr:first-child th{font-size:12px;letter-spacing:0;line-height:1.25}.wk thead a span{display:block;font-weight:500}.wk td.s{border-left:1px solid var(--line)}.wk .big{display:none}.wk .tiny{display:inline}}"""
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{TITLE}</title><meta name="apple-mobile-web-app-title" content="{TITLE}"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png"><link rel="manifest" href="manifest.json"><meta name="description" content="{INTRO}"><meta property="og:title" content="{TITLE}"><meta property="og:description" content="{INTRO}"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><style>{css}</style></head><body data-at="{E(f['fetched'])}"><main>
-<header><div><h1>Should I go?</h1><p class="intro">{INTRO}</p></div><ul class="key" aria-label="What the colors mean"><li><span class="m g" aria-hidden="true">{MARK[G]}</span> go</li><li><span class="m y" aria-hidden="true">{MARK[Y]}</span> ok</li><li><span class="m r" aria-hidden="true">{MARK[R]}</span> no</li></ul></header>{src}<p id="old" hidden></p>{warn}
+<header><div><h1>Should I go?</h1><p class="intro">{INTRO}</p></div><ul class="key" aria-label="What the colors mean"><li><span class="m g" aria-hidden="true">{MARK[G]}</span> go</li><li><span class="m y" aria-hidden="true">{MARK[Y]}</span> {aloud("??")}</li><li><span class="m r" aria-hidden="true">{MARK[R]}</span> no</li></ul></header>{src}<p id="old" hidden></p>{warn}
 {ahead()}
 {top()}
 <section class="notes">{note}</section>
 {b}
 <details class="rules" id="rules"><summary>Criteria</summary><p>The worst color wins. Missing data is never green. In the 7-day table, night (the moon) runs from 8 pm the evening before to 8 am, AM to noon, and PM to 8 pm.</p>{drive(rules["reno"])}{pas(rules["donner"])}{drive(rules["sf"])}
 <h3>{E(q["title"])}</h3><div class="scroll"><table>{hd}<tbody>{rose}</tbody></table></div><p>Fresh snow with gusts of {q['blowing_snow']['gust_mph']} mph or more drops an hour one step. Red alerts: {E(', '.join(q['red_alerts']).lower())}. Wind chill and summit wind are shown but do not count.</p></details>
-<section class="legend"><h2><b>Legend</b></h2><ul class="full"><li><span class="m g" aria-hidden="true">{MARK[G]}</span><span><b>Go.</b> Very likely fine: dry roads, or a calm, clear ski day.</span></li><li><span class="m y" aria-hidden="true">{MARK[Y]}</span><span><b>OK.</b> Could go either way. Think first, and check the details before you head out.</span></li><li><span class="m r" aria-hidden="true">{MARK[R]}</span><span><b>No.</b> Very likely bad: ice, snow, chain controls, or a stormy ski day.</span></li><li><span class="m na" aria-hidden="true">–</span><span><b>Dash.</b> No color for that time. Either it has already passed, or it is outside ski hours (10 am to 4 pm), when the lifts are closed.</span></li></ul></section>
+<section class="legend"><h2><b>Legend</b></h2><ul class="full"><li><span class="m g" aria-hidden="true">{MARK[G]}</span><span><b>Go.</b> Very likely fine: dry roads, or a calm, clear ski day.</span></li><li><span class="m y" aria-hidden="true">{MARK[Y]}</span><span><b>{aloud("??")}</b> Maybe. Could go either way. Think first, and check the details before you head out.</span></li><li><span class="m r" aria-hidden="true">{MARK[R]}</span><span><b>No.</b> Very likely bad: ice, snow, chain controls, or a stormy ski day.</span></li><li><span class="m na" aria-hidden="true">–</span><span><b>Dash.</b> No color for that time. Either it has already passed, or it is outside ski hours (10 am to 4 pm), when the lifts are closed.</span></li></ul></section>
 <p class="fine">Disclaimer: This is a data visualization derived from a limited set of sources and is not a professional weather forecast. Check the data at its source and make your own decisions before finalizing your travel plans.</p>
 </main><script>function old(){{const p=document.getElementById('old'),h=(Date.now()-Date.parse(document.body.dataset.at))/36e5;if(h>26){{p.hidden=false;p.textContent=`This page is ${{Math.floor(h)}} hours old. The latest run was missed or failed.`}}}}old();
 {{const f=(o)=>new Intl.DateTimeFormat('en-CA',{{timeZone:'America/Los_Angeles',...o}}),day=t=>f({{year:'numeric',month:'2-digit',day:'2-digit'}}).format(t);
