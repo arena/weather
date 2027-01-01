@@ -359,7 +359,7 @@ if(v!==mine){let seen;try{seen=sessionStorage.getItem('v');sessionStorage.setIte
 busy=false;if(asked){say.textContent=word;setTimeout(()=>{say.textContent='Refresh'},3000)}};
 const wake=()=>{if(document.visibilityState==='visible'){mark();old();check()}};b.onclick=()=>check(true);document.addEventListener('visibilitychange',wake);addEventListener('pageshow',wake)"""
 AP=("Jan.","Feb.","March","April","May","June","July","Aug.","Sept.","Oct.","Nov.","Dec.")   # Month names in AP style.
-INTRO="Conditions you care about, at a glance"
+INTRO="Conditions to consider, at a glance"
 def render(f,C,rules,rv):
     E=lambda s:html.escape(str(s)); hh=lambda h:f"{h%12 or 12} {'am' if h<12 else 'pm'}"; ch={}
     for c in (rv or {}).get("changes",[]):
