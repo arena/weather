@@ -359,7 +359,7 @@ if(v!==mine){let seen;try{seen=sessionStorage.getItem('v');sessionStorage.setIte
 busy=false;if(asked){say.textContent=word;setTimeout(()=>{say.textContent='Refresh'},3000)}};
 const wake=()=>{if(document.visibilityState==='visible'){mark();old();check()}};b.onclick=()=>check(true);document.addEventListener('visibilitychange',wake);addEventListener('pageshow',wake)"""
 AP=("Jan.","Feb.","March","April","May","June","July","Aug.","Sept.","Oct.","Nov.","Dec.")   # Month names in AP style.
-INTRO="Plan around road and weather conditions"
+INTRO="Selected road and weather conditions at a glance"
 def render(f,C,rules,rv):
     E=lambda s:html.escape(str(s)); hh=lambda h:f"{h%12 or 12} {'am' if h<12 else 'pm'}"; ch={}
     for c in (rv or {}).get("changes",[]):
@@ -415,7 +415,7 @@ def render(f,C,rules,rv):
                 k,hs=x; d0,h0=hs[0]; why=reasons(p,d0,[h for d,h in hs if d==d0])
                 o+=f' title="{E(rules[p]["short"])}, {datetime.fromisoformat(iso):%a} {n if n!="Night" else "night"}: {WORD[k].lower()}. {E(why)}">{mark(k,(datetime.fromisoformat(iso).date()-at.date()).days>=FAR)}</td>'
             o+="</tr>"
-        return o+f'</tbody></table><p class="fine why">Each square shows the worst hour of that night, morning, or afternoon. A dash means the time has passed or the lifts are closed.</p><p class="fine why">Updated <span id="upd" data-date="{at.date().isoformat()}">{AP[at.month-1]} {at.day}, {at.year}</span> at {at.hour%12 or 12}:{at:%M}{"am" if at.hour<12 else "pm"}<br><a href="facts/">Weather and Road Reports</a><br><a href="#rules" id="how">Visualization Criteria</a> <button id="fresh" type="button"><span aria-hidden="true">↻</span> <span id="fresh-say" role="status">Refresh</span></button></p></section>'
+        return o+f'</tbody></table><p class="fine why">Each square shows the worst hour of that night, morning, or afternoon.</p><p class="fine why">Updated <span id="upd" data-date="{at.date().isoformat()}">{AP[at.month-1]} {at.day}, {at.year}</span> at {at.hour%12 or 12}:{at:%M}{"am" if at.hour<12 else "pm"}<br><a href="facts/">Weather and Road Reports</a><br><a href="#rules" id="how">Visualization Criteria</a> <button id="fresh" type="button"><span aria-hidden="true">↻</span> <span id="fresh-say" role="status">Refresh</span></button></p></section>'
     def top():
         near=[d for d in dates if (datetime.fromisoformat(d).date()-at.date()).days<2]; rest=[d for d in dates if d not in near]
         o="".join(day(n,d) for n,d in enumerate(near))
