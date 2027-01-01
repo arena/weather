@@ -56,7 +56,7 @@ Review file:
 One caption sits under each day's table, after the alerts. Strangers scan it, so give each place its own line. In the JSON, put `\n` between lines.
 
     Severe storm
-    Reno: unclear all day (wet, some snow)
+    Reno: ?? all day (wet, some snow)
     Rose and Donner: bad all day (snow, wind, chains required on I-80)
     SF: good after 4am (light rain)
 
@@ -67,8 +67,8 @@ One caption sits under each day's table, after the alerts. Strangers scan it, so
     SF: good all day (sunny, mild)
 
 - **Headline:** the first line, two to five words on the big picture, good or bad. No colon. Leave it out if there is none.
-- **Verdict:** `good` is green, `unclear` is yellow, `bad` is red. The words must match the squares, and the script checks. For a great ski day write `bluebird day`.
-- **When:** `all day`, `until 5pm`, `after 4am`, `4-10am`. Give the turn if there is one: `good until 7pm, then unclear (rain, snow)`.
+- **Verdict:** `good` is green, `??` is yellow, a maybe, `bad` is red. The words must match the squares, and the script checks. For a great ski day write `bluebird day`.
+- **When:** `all day`, `until 5pm`, `after 4am`, `4-10am`. Give the turn if there is one: `good until 7pm, then ?? (rain, snow)`.
 - **Why:** one to three short reasons in parentheses, with commas between them. A good day gets a reason too. No dashes and no plus signs.
 - Name every place that has colored hours, in the order of the table: Reno, Rose, Donner, SF. Join neighbors with the same story: `Rose and Donner`.
 - No full sentences and no advice. No jargon: say `chains required`, not `R2`. Keep a line under 95 characters. Aim for 60.

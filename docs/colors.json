@@ -1,5 +1,5 @@
 {
- "facts_fetched": "2027-01-01T05:07:56-08:00",
+ "facts_fetched": "2027-01-01T09:08:00-08:00",
  "places": {
   "reno": {
    "days": [
@@ -7,110 +7,6 @@
      "date": "2027-01-01",
      "label": "Friday, January 1",
      "hours": [
-      {
-       "hour": 5,
-       "color": "red",
-       "parts": {
-        "snow": "red",
-        "ice": "red",
-        "rain": "green",
-        "wind": "green",
-        "gusts": "green",
-        "alert": "yellow"
-       },
-       "why": [
-        "ice likely, wet roads at 27\u00b0F",
-        "snow likely"
-       ],
-       "temp": 27,
-       "chill": 27,
-       "wind": 1,
-       "gust": null,
-       "clouds": 93,
-       "precip": 89,
-       "liquid": 0.0217,
-       "weather": "snow",
-       "wet": 0.058,
-       "frozen": true
-      },
-      {
-       "hour": 6,
-       "color": "red",
-       "parts": {
-        "snow": "red",
-        "ice": "red",
-        "rain": "green",
-        "wind": "green",
-        "gusts": "green",
-        "alert": "yellow"
-       },
-       "why": [
-        "ice likely, wet roads at 24\u00b0F",
-        "snow likely"
-       ],
-       "temp": 24,
-       "chill": 24,
-       "wind": 1,
-       "gust": null,
-       "clouds": 93,
-       "precip": 89,
-       "liquid": 0.0217,
-       "weather": "snow",
-       "wet": 0.079,
-       "frozen": true
-      },
-      {
-       "hour": 7,
-       "color": "red",
-       "parts": {
-        "snow": "red",
-        "ice": "red",
-        "rain": "green",
-        "wind": "green",
-        "gusts": "green",
-        "alert": "yellow"
-       },
-       "why": [
-        "ice likely, wet roads at 27\u00b0F",
-        "snow likely"
-       ],
-       "temp": 27,
-       "chill": 27,
-       "wind": 1,
-       "gust": null,
-       "clouds": 97,
-       "precip": 95,
-       "liquid": 0.0217,
-       "weather": "snow",
-       "wet": 0.099,
-       "frozen": true
-      },
-      {
-       "hour": 8,
-       "color": "red",
-       "parts": {
-        "snow": "red",
-        "ice": "red",
-        "rain": "green",
-        "wind": "green",
-        "gusts": "green",
-        "alert": "yellow"
-       },
-       "why": [
-        "ice likely, wet roads at 27\u00b0F",
-        "snow likely"
-       ],
-       "temp": 27,
-       "chill": 27,
-       "wind": 1,
-       "gust": null,
-       "clouds": 97,
-       "precip": 95,
-       "liquid": 0.0217,
-       "weather": "snow",
-       "wet": 0.118,
-       "frozen": true
-      },
       {
        "hour": 9,
        "color": "red",
@@ -3932,6 +3828,94 @@
        "weather": "",
        "wet": 0.02,
        "frozen": false
+      },
+      {
+       "hour": 5,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "ice": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 29,
+       "chill": 24,
+       "wind": 5,
+       "gust": null,
+       "clouds": 27,
+       "precip": 10,
+       "liquid": 0.0,
+       "weather": "",
+       "wet": 0.017,
+       "frozen": false
+      },
+      {
+       "hour": 6,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "ice": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 29,
+       "chill": 24,
+       "wind": 5,
+       "gust": null,
+       "clouds": 27,
+       "precip": 10,
+       "liquid": 0.0,
+       "weather": "",
+       "wet": 0.013,
+       "frozen": false
+      },
+      {
+       "hour": 7,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "ice": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 30,
+       "chill": 30,
+       "wind": 2,
+       "gust": null,
+       "clouds": 27,
+       "precip": 10,
+       "liquid": 0.0,
+       "weather": "",
+       "wet": 0.01,
+       "frozen": false
+      },
+      {
+       "hour": 8,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "ice": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 33,
+       "chill": 33,
+       "wind": 2,
+       "gust": null,
+       "clouds": 27,
+       "precip": 10,
+       "liquid": 0.0,
+       "weather": "",
+       "wet": 0.007,
+       "frozen": false
       }
      ],
      "color": "green",
@@ -3955,7 +3939,7 @@
         "precip": "red",
         "gusts": "green",
         "base": "green",
-        "lifts": "green"
+        "lifts": "yellow"
        },
        "why": [
         "gray, 98% cloud",
@@ -3981,7 +3965,7 @@
         "precip": "red",
         "gusts": "green",
         "base": "green",
-        "lifts": "green"
+        "lifts": "yellow"
        },
        "why": [
         "gray, 98% cloud",
@@ -4007,7 +3991,7 @@
         "precip": "red",
         "gusts": "green",
         "base": "green",
-        "lifts": "green"
+        "lifts": "yellow"
        },
        "why": [
         "gray, 98% cloud",
@@ -4033,7 +4017,7 @@
         "precip": "red",
         "gusts": "green",
         "base": "green",
-        "lifts": "green"
+        "lifts": "yellow"
        },
        "why": [
         "gray, 90% cloud",
@@ -4059,7 +4043,7 @@
         "precip": "red",
         "gusts": "green",
         "base": "green",
-        "lifts": "green"
+        "lifts": "yellow"
        },
        "why": [
         "gray, 90% cloud",
@@ -4085,7 +4069,7 @@
         "precip": "red",
         "gusts": "green",
         "base": "green",
-        "lifts": "green"
+        "lifts": "yellow"
        },
        "why": [
         "gray, 90% cloud",
@@ -5062,12 +5046,12 @@
      "nws": "Snow Likely and Windy"
     }
    ],
-   "base": 64,
+   "base": 70,
    "lifts": {
     "Northwest Express": "open",
-    "Zephyr Express": "open"
+    "Zephyr Express": "closed"
    },
-   "resort_updated": "Thu Dec 31 6:32 pm"
+   "resort_updated": "Fri Jan 1 9:02 am"
   },
   "donner": {
    "days": [
@@ -5075,146 +5059,6 @@
      "date": "2027-01-01",
      "label": "Friday, January 1",
      "hours": [
-      {
-       "hour": 5,
-       "color": "red",
-       "parts": {
-        "alert": "red",
-        "precip": "red",
-        "ice": "red",
-        "wind": "green",
-        "gusts": "green",
-        "low_precip": "yellow",
-        "low_ice": "red",
-        "low_wind": "green",
-        "low_gusts": "green"
-       },
-       "why": [
-        "Caltrans now: Closed eastbound, Closed westbound",
-        "winter storm warning",
-        "snow that could stick",
-        "ice likely from recent snow or rain"
-       ],
-       "temp": 20,
-       "chill": 11,
-       "wind": 7,
-       "gust": null,
-       "clouds": 86,
-       "precip": 61,
-       "liquid": 0.0117,
-       "weather": "snow likely",
-       "frozen": true,
-       "wet12": 0.052,
-       "wet24": 1.064,
-       "low_temp": 30,
-       "low_precip": 18,
-       "low_liquid": 0.005
-      },
-      {
-       "hour": 6,
-       "color": "red",
-       "parts": {
-        "alert": "red",
-        "precip": "red",
-        "ice": "red",
-        "wind": "green",
-        "gusts": "green",
-        "low_precip": "yellow",
-        "low_ice": "red",
-        "low_wind": "green",
-        "low_gusts": "green"
-       },
-       "why": [
-        "Caltrans now: Closed eastbound, Closed westbound",
-        "winter storm warning",
-        "snow that could stick",
-        "ice likely from recent snow or rain"
-       ],
-       "temp": 19,
-       "chill": 9,
-       "wind": 8,
-       "gust": 18,
-       "clouds": 89,
-       "precip": 72,
-       "liquid": 0.0117,
-       "weather": "snow likely",
-       "frozen": true,
-       "wet12": 0.062,
-       "wet24": 0.946,
-       "low_temp": 29,
-       "low_precip": 30,
-       "low_liquid": 0.005
-      },
-      {
-       "hour": 7,
-       "color": "red",
-       "parts": {
-        "alert": "red",
-        "precip": "red",
-        "ice": "red",
-        "wind": "green",
-        "gusts": "green",
-        "low_precip": "yellow",
-        "low_ice": "red",
-        "low_wind": "green",
-        "low_gusts": "green"
-       },
-       "why": [
-        "Caltrans now: Closed eastbound, Closed westbound",
-        "winter storm warning",
-        "snow that could stick",
-        "ice likely from recent snow or rain"
-       ],
-       "temp": 21,
-       "chill": 11,
-       "wind": 9,
-       "gust": 21,
-       "clouds": 89,
-       "precip": 81,
-       "liquid": 0.0117,
-       "weather": "snow",
-       "frozen": true,
-       "wet12": 0.072,
-       "wet24": 0.827,
-       "low_temp": 31,
-       "low_precip": 35,
-       "low_liquid": 0.005
-      },
-      {
-       "hour": 8,
-       "color": "red",
-       "parts": {
-        "alert": "red",
-        "precip": "red",
-        "ice": "red",
-        "wind": "green",
-        "gusts": "green",
-        "low_precip": "yellow",
-        "low_ice": "red",
-        "low_wind": "green",
-        "low_gusts": "green"
-       },
-       "why": [
-        "Caltrans now: Closed eastbound, Closed westbound",
-        "winter storm warning",
-        "snow that could stick",
-        "ice likely from recent snow or rain"
-       ],
-       "temp": 21,
-       "chill": 11,
-       "wind": 9,
-       "gust": 22,
-       "clouds": 89,
-       "precip": 83,
-       "liquid": 0.0117,
-       "weather": "snow",
-       "frozen": true,
-       "wet12": 0.082,
-       "wet24": 0.709,
-       "low_temp": 31,
-       "low_precip": 45,
-       "low_liquid": 0.005
-      },
       {
        "hour": 9,
        "color": "red",
@@ -5230,7 +5074,7 @@
         "low_gusts": "green"
        },
        "why": [
-        "Caltrans now: Closed eastbound, Closed westbound",
+        "Caltrans now: R2 eastbound, R2 westbound",
         "winter storm warning",
         "snow that could stick",
         "ice likely from recent snow or rain"
@@ -5265,7 +5109,7 @@
         "low_gusts": "green"
        },
        "why": [
-        "Caltrans now: Closed eastbound, Closed westbound",
+        "Caltrans now: R2 eastbound, R2 westbound",
         "winter storm warning",
         "snow that could stick",
         "ice likely from recent snow or rain"
@@ -5300,6 +5144,7 @@
         "low_gusts": "green"
        },
        "why": [
+        "Caltrans now: R2 eastbound, R2 westbound",
         "winter storm warning",
         "snow that could stick",
         "ice likely from recent snow or rain"
@@ -5334,6 +5179,7 @@
         "low_gusts": "green"
        },
        "why": [
+        "Caltrans now: R2 eastbound, R2 westbound",
         "winter storm warning",
         "snow that could stick",
         "ice likely from recent snow or rain"
@@ -5368,6 +5214,7 @@
         "low_gusts": "green"
        },
        "why": [
+        "Caltrans now: R2 eastbound, R2 westbound",
         "winter storm warning",
         "snow that could stick",
         "ice likely from recent snow or rain"
@@ -5402,6 +5249,7 @@
         "low_gusts": "green"
        },
        "why": [
+        "Caltrans now: R2 eastbound, R2 westbound",
         "winter storm warning",
         "snow that could stick",
         "ice likely from recent snow or rain"
@@ -10520,6 +10368,130 @@
        "low_temp": 37,
        "low_precip": 26,
        "low_liquid": 0.005
+      },
+      {
+       "hour": 5,
+       "color": "red",
+       "parts": {
+        "precip": "yellow",
+        "ice": "red",
+        "wind": "green",
+        "gusts": "green",
+        "low_precip": "yellow",
+        "low_ice": "yellow",
+        "low_wind": "green",
+        "low_gusts": "green"
+       },
+       "why": [
+        "ice likely from recent snow or rain"
+       ],
+       "temp": 27,
+       "chill": 19,
+       "wind": 8,
+       "gust": 23,
+       "clouds": 43,
+       "precip": 22,
+       "liquid": 0.0033,
+       "weather": "slight chance of snow",
+       "frozen": true,
+       "wet12": 0.17,
+       "wet24": 0.95,
+       "low_temp": 36,
+       "low_precip": 26,
+       "low_liquid": 0.005
+      },
+      {
+       "hour": 6,
+       "color": "red",
+       "parts": {
+        "precip": "yellow",
+        "ice": "red",
+        "wind": "green",
+        "gusts": "green",
+        "low_precip": "yellow",
+        "low_ice": "yellow",
+        "low_wind": "green",
+        "low_gusts": "green"
+       },
+       "why": [
+        "ice likely from recent snow or rain"
+       ],
+       "temp": 26,
+       "chill": 18,
+       "wind": 8,
+       "gust": 23,
+       "clouds": 43,
+       "precip": 22,
+       "liquid": 0.0033,
+       "weather": "slight chance of snow",
+       "frozen": true,
+       "wet12": 0.147,
+       "wet24": 0.857,
+       "low_temp": 36,
+       "low_precip": 26,
+       "low_liquid": 0.005
+      },
+      {
+       "hour": 7,
+       "color": "red",
+       "parts": {
+        "precip": "yellow",
+        "ice": "red",
+        "wind": "green",
+        "gusts": "green",
+        "low_precip": "yellow",
+        "low_ice": "yellow",
+        "low_wind": "green",
+        "low_gusts": "green"
+       },
+       "why": [
+        "ice likely from recent snow or rain"
+       ],
+       "temp": 27,
+       "chill": 19,
+       "wind": 8,
+       "gust": null,
+       "clouds": 43,
+       "precip": 22,
+       "liquid": 0.0033,
+       "weather": "slight chance of snow",
+       "frozen": true,
+       "wet12": 0.123,
+       "wet24": 0.763,
+       "low_temp": 36,
+       "low_precip": 26,
+       "low_liquid": 0.005
+      },
+      {
+       "hour": 8,
+       "color": "red",
+       "parts": {
+        "precip": "yellow",
+        "ice": "red",
+        "wind": "green",
+        "gusts": "green",
+        "low_precip": "yellow",
+        "low_ice": "yellow",
+        "low_wind": "green",
+        "low_gusts": "green"
+       },
+       "why": [
+        "ice likely from recent snow or rain"
+       ],
+       "temp": 29,
+       "chill": 21,
+       "wind": 8,
+       "gust": null,
+       "clouds": 43,
+       "precip": 22,
+       "liquid": 0.0033,
+       "weather": "slight chance of snow",
+       "frozen": true,
+       "wet12": 0.1,
+       "wet24": 0.67,
+       "low_temp": 37,
+       "low_precip": 26,
+       "low_liquid": 0.005
       }
      ],
      "color": "red",
@@ -10529,7 +10501,7 @@
    ],
    "chains": [
     "red",
-    "Closed eastbound, Closed westbound"
+    "R2 eastbound, R2 westbound"
    ],
    "weather_now": "red"
   },
@@ -10539,90 +10511,6 @@
      "date": "2027-01-01",
      "label": "Friday, January 1",
      "hours": [
-      {
-       "hour": 5,
-       "color": "green",
-       "parts": {
-        "snow": "green",
-        "rain": "green",
-        "wind": "green",
-        "gusts": "green"
-       },
-       "why": [],
-       "temp": 46,
-       "chill": 42,
-       "wind": 8,
-       "gust": null,
-       "clouds": 88,
-       "precip": 18,
-       "liquid": 0.0,
-       "weather": "slight chance of rain",
-       "wet": null,
-       "frozen": false
-      },
-      {
-       "hour": 6,
-       "color": "green",
-       "parts": {
-        "snow": "green",
-        "rain": "green",
-        "wind": "green",
-        "gusts": "green"
-       },
-       "why": [],
-       "temp": 46,
-       "chill": 41,
-       "wind": 9,
-       "gust": null,
-       "clouds": 89,
-       "precip": 20,
-       "liquid": 0.0,
-       "weather": "slight chance of rain",
-       "wet": null,
-       "frozen": false
-      },
-      {
-       "hour": 7,
-       "color": "green",
-       "parts": {
-        "snow": "green",
-        "rain": "green",
-        "wind": "green",
-        "gusts": "green"
-       },
-       "why": [],
-       "temp": 46,
-       "chill": 42,
-       "wind": 9,
-       "gust": 18,
-       "clouds": 92,
-       "precip": 23,
-       "liquid": 0.0,
-       "weather": "slight chance of rain",
-       "wet": null,
-       "frozen": false
-      },
-      {
-       "hour": 8,
-       "color": "green",
-       "parts": {
-        "snow": "green",
-        "rain": "green",
-        "wind": "green",
-        "gusts": "green"
-       },
-       "why": [],
-       "temp": 46,
-       "chill": 42,
-       "wind": 9,
-       "gust": null,
-       "clouds": 91,
-       "precip": 25,
-       "liquid": 0.0,
-       "weather": "chance of rain",
-       "wet": null,
-       "frozen": false
-      },
       {
        "hour": 9,
        "color": "green",
@@ -14130,6 +14018,111 @@
        "precip": 17,
        "liquid": 0.0,
        "weather": "slight chance of rain",
+       "wet": null,
+       "frozen": false
+      },
+      {
+       "hour": 4,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 53,
+       "chill": null,
+       "wind": 6,
+       "gust": null,
+       "clouds": 51,
+       "precip": 26,
+       "liquid": 0.0083,
+       "weather": "chance of rain",
+       "wet": null,
+       "frozen": false
+      },
+      {
+       "hour": 5,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 53,
+       "chill": null,
+       "wind": 6,
+       "gust": null,
+       "clouds": 51,
+       "precip": 26,
+       "liquid": 0.0083,
+       "weather": "chance of rain",
+       "wet": null,
+       "frozen": false
+      },
+      {
+       "hour": 6,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 52,
+       "chill": null,
+       "wind": 6,
+       "gust": null,
+       "clouds": 51,
+       "precip": 26,
+       "liquid": 0.0083,
+       "weather": "chance of rain",
+       "wet": null,
+       "frozen": false
+      },
+      {
+       "hour": 7,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 52,
+       "chill": null,
+       "wind": 7,
+       "gust": null,
+       "clouds": 51,
+       "precip": 26,
+       "liquid": 0.0083,
+       "weather": "chance of rain",
+       "wet": null,
+       "frozen": false
+      },
+      {
+       "hour": 8,
+       "color": "green",
+       "parts": {
+        "snow": "green",
+        "rain": "green",
+        "wind": "green",
+        "gusts": "green"
+       },
+       "why": [],
+       "temp": 54,
+       "chill": null,
+       "wind": 7,
+       "gust": null,
+       "clouds": 51,
+       "precip": 26,
+       "liquid": 0.0083,
+       "weather": "chance of rain",
        "wet": null,
        "frozen": false
       }
