@@ -347,7 +347,7 @@ def check_review(rv,f,C):
             elif RANK[c["to"]]<RANK[old["color"]] and (c["kind"]!="data_error" or c["to"]==G): e.append(t+": a color may be raised only to yellow, and only for a data_error")
             elif c["to"]==old["color"]: e.append(t+": that is already the color")
     return e
-MARK={G:"●",Y:"▲",R:"■"}; WORD={G:"Go",Y:"??",R:"No"}; SAID={**WORD,Y:"Maybe"}   # A screen reader may skip "??", so it hears "maybe".
+MARK={G:"●",Y:"▲",R:"■"}; WORD={G:"Go",Y:"??",R:"No"}; SAID={**WORD,Y:"Maybe"}; SAY_IT={**WORD,Y:"Unclear"}   # In sentences and tooltips, yellow reads as "unclear".   # A screen reader may skip "??", so it hears "maybe".
 aloud=lambda s:s.replace("??",'<span aria-hidden="true">??</span><span class="sr">maybe</span>')
 NIGHT='<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14.5A9.5 9.5 0 0 1 9.5 3 9.5 9.5 0 1 0 21 14.5z"/></svg><span class="sr">Night</span>'
 TITLE="Steve&#39;s Weather Webpage"
@@ -366,7 +366,7 @@ def render(f,C,rules,rv):
     for c in (rv or {}).get("changes",[]):
         for h in c["hours"]: ch[(c["place"],c["day"],h)]=c
     fin=lambda p,d,h: ch[(p,d["date"],h["hour"])]["to"] if (p,d["date"],h["hour"]) in ch else h["color"]
-    chip=lambda c,extra="":f'<span class="c {c}" title="{WORD[c]}"><span aria-hidden="true">{MARK[c]}</span><span class="sr">{SAID[c]}</span>{extra}</span>'
+    chip=lambda c,extra="":f'<span class="c {c}" title="{SAY_IT[c]}"><span aria-hidden="true">{MARK[c]}</span><span class="sr">{SAID[c]}</span>{extra}</span>'
     calm=dict(donner="dry road, light wind",reno="roads look fine",sf="roads look fine",rose="sunny, calm enough, open")
     def runs(p,d):
         o=[]
@@ -402,11 +402,11 @@ def render(f,C,rules,rv):
                 o+=f'<td class="{cls}" colspan="{z-a}" data-h="{a}" data-z="{z}"'+(f' style="background:{g}"' if g else "")
                 if not x: o+='><span class="x" aria-hidden="true">–</span><span class="sr">not covered</span></td>'; continue
                 k,hs=x; own=[h["hour"] for h in hs]; at_=f" (from {hh(own[0])} to {hh(own[-1]+1)})" if len(own)<z-a else ""
-                o+=f' title="{E(rules[p]["short"])}, {hh(a)}{"" if z-a==1 else " to "+hh(z)}: {"bluebird" if bluebird(p,k,hs) else WORD[k].lower()}{at_}. {E(reasons(p,iso,hs))}">{mark(k,far,bluebird(p,k,hs))}</td>'
+                o+=f' title="{E(rules[p]["short"])}, {hh(a)}{"" if z-a==1 else " to "+hh(z)}: {"bluebird" if bluebird(p,k,hs) else SAY_IT[k].lower()}{at_}. {E(reasons(p,iso,hs))}">{mark(k,far,bluebird(p,k,hs))}</td>'
             o+="</tr>"
         o+="</tbody></table>"
         if al[iso]: o+='<p class="al"><a href="facts/#alerts">NWS</a>: '+" ".join(f'<span class="a {k}">{E(pl)}: <b>{E(nm)}</b>{" "+E(w) if w else ""}</span>' for k,pl,nm,w in al[iso])+"</p>"
-        if caps.get(iso): o+='<div class="cap">'+"".join(f"<p><b>{E(x)}</b></p>" if ":" not in x else f"<p><b>{E(x.split(':',1)[0])}:</b>{aloud(E(x.split(':',1)[1]))}</p>" for x in caps[iso].split("\n"))+"</div>"
+        if caps.get(iso): o+='<div class="cap">'+"".join(f"<p><b>{E(x)}</b></p>" if ":" not in x else f"<p><b>{E(x.split(':',1)[0])}:</b>{re.sub(r"(?<!\S)\?\?(?!\w)","unclear",E(x.split(':',1)[1]))}</p>" for x in caps[iso].split("\n"))+"</div>"
         return o+"</section>"
     def ahead():
         first=at.date().isoformat(); ds=[at.date()+timedelta(days=i) for i in range(7)]
@@ -418,7 +418,7 @@ def render(f,C,rules,rv):
                 o+=f'<td class="{"n s" if n=="Night" else ""}" data-date="{iso}" data-h="{a}" data-z="{z}"'
                 if not x: o+='><span class="x" aria-hidden="true">–</span><span class="sr">not covered</span></td>'; continue
                 k,hs=x; d0,h0=hs[0]; why=reasons(p,d0,[h for d,h in hs if d==d0])
-                o+=f' title="{E(rules[p]["short"])}, {datetime.fromisoformat(iso):%a} {n if n!="Night" else "night"}: {"bluebird" if bluebird(p,k,[h for d,h in hs]) else WORD[k].lower()}. {E(why)}">{mark(k,(datetime.fromisoformat(iso).date()-at.date()).days>=FAR,bluebird(p,k,[h for d,h in hs]))}</td>'
+                o+=f' title="{E(rules[p]["short"])}, {datetime.fromisoformat(iso):%a} {n if n!="Night" else "night"}: {"bluebird" if bluebird(p,k,[h for d,h in hs]) else SAY_IT[k].lower()}. {E(why)}">{mark(k,(datetime.fromisoformat(iso).date()-at.date()).days>=FAR,bluebird(p,k,[h for d,h in hs]))}</td>'
             o+="</tr>"
         return o+f'</tbody></table><p class="fine why">Each box shows the conditions of the worst hour from <span class="nw">8pm–8am</span>, <span class="nw">8am–noon</span>, or <span class="nw">noon–8pm</span>.</p></section>'
     def top():
